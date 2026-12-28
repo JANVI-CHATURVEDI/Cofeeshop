@@ -1,815 +1,315 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Shop</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+﻿<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a100b" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sāra Coffee Roasters — Small-batch Indian coffee, roasted slowly</title>
+    <meta
+      name="description"
+      content="Sāra Coffee Roasters is a fictional specialty coffee house in Bengaluru. Shop single-estate Indian coffee, brew-bar classics, bakery and brewing tools — roasted in small batches, poured without hurry."
+    />
+    <meta name="author" content="Sāra Coffee Roasters (portfolio concept)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sāra Coffee Roasters" />
+    <meta property="og:title" content="Sāra Coffee Roasters — Slow mornings, poured properly." />
+    <meta
+      property="og:description"
+      content="Small-batch Indian coffee, roasted in Bengaluru. Explore single-estate lots, brew-bar classics and the Sāra Journal."
+    />
+    <meta property="og:image" content="/images/hero-espresso-960.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sāra Coffee Roasters — Slow mornings, poured properly." />
+    <meta
+      name="twitter:description"
+      content="Small-batch Indian coffee, roasted in Bengaluru. A fictional coffee house, built as a portfolio concept."
+    />
+    <meta name="twitter:image" content="/images/hero-espresso-960.webp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Roboto', sans-serif;
-        }
-
-        body {
-            background-color: #f3eee6;
-            color: #333;
-            scroll-behavior: smooth;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        header {
-            background: url('bg.png') center/cover no-repeat;
-            height: 75vh;
-            display: flex;
-            {% comment %} flex-direction: column;
-            justify-content: center; {% endcomment %}
-            color: white;
-            position: relative;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top:0; left:0; width:100%; height:100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 0;
-        }
-
-        nav {
-            position: absolute;
-            top: 0;
-            width: 100%;
-            z-index: 10;
-            display: flex;
-            justify-content: space-between;
-            padding: 20px;
-            
-        }
-
-        nav h2 {
-            color: white;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-            margin-top: 10px;
-        }
-
-        nav ul li a {
-            color: white;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: #d5c7b5;
-        }
-
-        .text {
-            position: relative;
-            z-index: 1;
-            margin-left: 5%;
-        }
-
-        
-
-        header h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            background: linear-gradient(90deg, #f8d8c2, #d5c7b5);
-            color: #333;
-            padding: 12px 25px;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
-        }
-
-        .icons {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            padding: 50px 0;
-            background-color: #e5ded4;
-        }
-
-        .icons div {
-            text-align: center;
-            transition: transform 0.3s;
-        }
-
-        .icons div:hover {
-            transform: translateY(-5px);
-        }
-
-        .icons img {
-            width: 60px;
-            margin-bottom: 10px;
-        }
-
-        section {
-            padding: 80px 5%;
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 50px;
-            font-size: 2.5rem;
-        }
-
-        .products, .desserts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
-
-        .product-card, .dessert-card {
-            background: #fff;
-            border-radius: 20px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .product-card:hover, .dessert-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-        }
-
-        .product-card img, .dessert-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-        }
-
-        .info {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .info h3 {
-            margin-bottom: 10px;
-            font-size: 1.3rem;
-        }
-
-        .info p {
-            font-size: 0.95rem;
-            color: #666;
-            margin-bottom: 10px;
-        }
-
-        .info .price {
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .info .btn {
-            margin-top: auto;
-            align-self: flex-start;
-        }
-
-        .banner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 50px 5%;
-            background-color: #e5ded4;
-            border-radius: 20px;
-            margin: 60px 0;
-            flex-wrap: wrap;
-        }
-
-        .banner h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        .banner button {
-            background: #333;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 30px;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .banner button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
-        }
-
-.reviews {
-    text-align: center;
-    padding: 80px 5%;
-    background: #f8f2eb; /* subtle background */
-}
-
-.reviews h2 {
-    font-size: 2.5rem;
-    margin-bottom: 50px;
-    color: #5a3921;
-}
-
-.review-cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
-}
-
-.review-card {
-    background: linear-gradient(145deg, #ffffff, #f1ede8);
-    padding: 30px;
-    border-radius: 25px;
-    width: 270px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    transition: transform 0.4s, box-shadow 0.4s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.review-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-}
-
-.review-card img {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    margin-bottom: 15px;
-    border: 3px solid #d5c7b5;
-}
-
-.review-card h4 {
-    margin-bottom: 8px;
-    color: #5a3921;
-    font-size: 1.2rem;
-}
-
-.review-card .stars {
-    color: #ffb400; /* golden stars */
-    margin-bottom: 15px;
-    font-size: 1.1rem;
-}
-
-.review-card .review-text {
-    font-size: 0.95rem;
-    color: #4b4b4b;
-    line-height: 1.5;
-    text-align: center;
-}
-
-
-        .newsletter {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 50px 5%;
-            background-color: #e5ded4;
-            border-radius: 20px;
-            margin-bottom: 60px;
-        }
-
-        .newsletter input {
-            padding: 12px 20px;
-            border-radius: 30px 0 0 30px;
-            border: none;
-            width: 300px;
-            outline: none;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        .newsletter button {
-            border-radius: 0 30px 30px 0;
-            padding: 12px 25px;
-            border: none;
-            background: linear-gradient(90deg, #f8d8c2, #d5c7b5);
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-
-        .newsletter button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
-        }
-
-footer {
-    background-color: #1f1f1f;
-    color: #f8f2eb;
-    padding: 60px 5%;
-}
-
-.footer-container {
-    display: grid;
-    grid-template-columns: 1fr 4fr;
-    gap: 40px;
-}
-
-.footer-logo h3 {
-    color: #f8d8c2;
-    margin-bottom: 20px;
-}
-
-.footer-links {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr); /* 5 columns on desktop */
-    gap: 20px;
-}
-
-.footer-links h4 {
-    margin-bottom: 10px;
-    color: #f8d8c2;
-}
-
-.footer-links a {
-    display: block;
-    color: #f8f2eb;
-    margin-bottom: 8px;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-}
-
-.footer-links a:hover {
-    color: #d5c7b5;
-    transform: translateX(3px);
-}
-
-.social-icons {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.social-icons a {
-    position: relative;
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    line-height: 40px;
-    text-align: center;
-    background: #333;
-    color: white;
-    border-radius: 50%;
-    margin: 0 5px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.social-icons a::before {
-    content: attr(aria-label);
-    position: absolute;
-    bottom: 120%; /* above the icon */
-    left: 50%;
-    transform: translateX(-50%);
-    background: #000;
-    color: #fff;
-    padding: 4px 8px;
-    font-size: 12px;
-    border-radius: 4px;
-    opacity: 0;
-    pointer-events: none;
-    white-space: nowrap;
-    transition: opacity 0.2s;
-}
-
-/* Small arrow */
-.social-icons a::after {
-    content: '';
-    position: absolute;
-    bottom: 110%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 5px;
-    border-style: solid;
-    border-color: #000 transparent transparent transparent;
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-
-/* Show tooltip on hover */
-.social-icons a:hover::before,
-.social-icons a:hover::after {
-    opacity: 1;
-}
-
-
-.footer-copy {
-    grid-column: 1 / -1;
-    text-align: center;
-    margin-top: 30px;
-    color: #ccc;
-    font-size: 0.85rem;
-}
-
-/* Responsive adjustments */
-@media(max-width: 1024px){
-    .footer-links {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media(max-width: 768px){
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 30px;
-    }
-
-    .footer-links {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-    }
-
-    .social-icons {
-        justify-content: center;
-    }
-}
-
-@media(max-width: 480px){
-    .footer-links {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-        @media(max-width: 768px){
-            .banner {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
-
-        /* Responsive adjustments for tablets and mobile */
-@media(max-width: 1024px) {
-    .icons {
-        flex-wrap: wrap;
-        gap: 35px;
-        padding: 40px 5%;
-    }
-
-    .products, .desserts {
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 20px;
-    }
-
-    .review-cards {
-        gap: 20px;
-    }
-
-    .review-card {
-        width: 240px;
-        padding: 25px;
-    }
-
-    .newsletter input {
-        width: 250px;
-    }
-
-    .banner h3 {
-        font-size: 1.8rem;
-    }
-
-    .banner button {
-        margin-top: 20px;
-    }
-}
-
-@media(max-width: 768px) {
-    nav ul {
-        display: none;
-    }
-
-    .text {
-        margin-left: 5%;
-        text-align: center;
-    }
-
-    header h1 {
-        font-size: 2rem;
-    }
-
-    .icons {
-        gap: 25px;
-    }
-
-    .products, .desserts {
-        grid-template-columns: 1fr;
-    }
-
-    .review-cards {
+      /* Brand boot screen: painted from the first HTML byte, before JS arrives.
+         The React Suspense fallback reuses the same classes so the hand-off is seamless. */
+      .sara-boot {
+        display: flex;
+        min-height: 100svh;
         flex-direction: column;
         align-items: center;
-    }
-
-    .review-card {
-        width: 90%;
-    }
-
-    .newsletter input {
-        width: 100%;
-        margin-bottom: 15px;
-        border-radius: 30px;
-    }
-
-    .newsletter button {
-        width: 100%;
-        border-radius: 30px;
-    }
-
-       
-
- .foot {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr); /* 5 columns on desktop */
-    gap: 20px;
-}
-
-    .social-icons {
         justify-content: center;
-    }
-}
-
-@media(max-width: 480px) {
-    header h1 {
-        font-size: 1.5rem;
-    }
-
-    .btn, .banner button, .newsletter button {
-        padding: 10px 20px;
-    }
-
-    .banner h3 {
-        font-size: 1.5rem;
-    }
-
-    .info h3 {
-        font-size: 1.1rem;
-    }
-
-    .info p, .info .price {
-        font-size: 0.85rem;
-    }
-
-    .review-card {
-        padding: 20px;
-    }
-
-    .review-card h4 {
-        font-size: 1rem;
-    }
-
-    .review-card .review-text {
-        font-size: 0.9rem;
-    }
-}
-
+        gap: 1.5rem;
+        background: #f4eee2;
+        color: #1e1510;
+      }
+      html.dark .sara-boot {
+        background: #150d09;
+        color: #f2e8d8;
+      }
+      .sara-boot-lockup {
+        display: flex;
+        align-items: baseline;
+        gap: 0.65rem;
+        line-height: 1;
+      }
+      .sara-boot-mark {
+        font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+        font-size: 2.25rem;
+        line-height: 0.8;
+        letter-spacing: 0.06em;
+      }
+      .sara-boot-sub {
+        font-family: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 8.5px;
+        font-weight: 700;
+        line-height: 1.45;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        opacity: 0.68;
+      }
+      .sara-boot-bar {
+        position: relative;
+        display: block;
+        width: 104px;
+        height: 1px;
+        overflow: hidden;
+        background: rgba(30, 21, 16, 0.16);
+      }
+      html.dark .sara-boot-bar {
+        background: rgba(242, 232, 216, 0.18);
+      }
+      .sara-boot-bar > span {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 42%;
+        background: #9a4f24;
+        animation: sara-boot-slide 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+      html.dark .sara-boot-bar > span {
+        background: #d99a63;
+      }
+      @keyframes sara-boot-slide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(250%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sara-boot-bar > span {
+          animation: none;
+          width: 100%;
+          opacity: 0.55;
+        }
+      }
     </style>
-</head>
-<body>
+    <script>
+      (function () {
+        // Apply the saved colour theme before first paint to avoid a flash.
+        try {
+          var raw = localStorage.getItem('sara-ui');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.state && parsed.state.theme === 'dark') {
+              document.documentElement.classList.add('dark');
+            }
+          }
+        } catch (e) {}
 
-    <!-- Header -->
-    <header>
-        <nav>
-            <div><h2>Coffee</h2></div>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Coffee</a></li>
-                <li><a href="#">Bakery</a></li>
-                <li><a href="#">Shop</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Login</a></li>
-            </ul>
-        </nav>
-
-        <div class="text">
-            <h1>Welcome! <br> We serve the richest coffee in the city!</h1>
-            <a class="btn" href="#">Order Now</a>
+        // The hero photo belongs to the home route only. Queue it at parse time
+        // on "/" (and nowhere else) so other pages never download it.
+        var path = window.location.pathname;
+        if (path === '/' || path === '/index.html') {
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.setAttribute('fetchpriority', 'high');
+          if (window.matchMedia('(max-width: 767px)').matches) {
+            link.href = '/images/hero-espresso-mobile-720.webp';
+          } else {
+            link.href = '/images/hero-espresso-1920.webp';
+            link.setAttribute(
+              'imagesrcset',
+              '/images/hero-espresso-960.webp 960w, /images/hero-espresso-1440.webp 1440w, /images/hero-espresso-1920.webp 1920w',
+            );
+            link.setAttribute('imagesizes', '100vw');
+          }
+          document.head.appendChild(link);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="sara-boot" role="status" aria-label="Loading Sāra Coffee Roasters">
+        <div class="sara-boot-lockup" aria-hidden="true">
+          <span class="sara-boot-mark">SĀRA</span>
+          <span class="sara-boot-sub">Coffee<br />Roasters</span>
         </div>
-    </header>
-
-    <!-- Icons Section -->
-    <div class="icons">
-        <div>
-            <img src="https://img.icons8.com/ios-filled/50/000000/coffee.png"/>
-            <p>Hot Coffee</p>
-        </div>
-        <div>
-            <img src="https://img.icons8.com/ios-filled/50/000000/iced-coffee.png"/>
-            <p>Cold Coffee</p>
-        </div>
-        <div>
-            <img src="https://img.icons8.com/ios-filled/50/000000/cup.png"/>
-            <p>Cup Coffee</p>
-        </div>
-        <div>
-            <img src="https://img.icons8.com/ios-filled/50/000000/cake.png"/>
-            <p>Dessert</p>
-        </div>
+        <span class="sara-boot-bar" aria-hidden="true"><span></span></span>
+      </div>
     </div>
 
-    <!-- Special Coffee -->
-    <section>
-        <h2>Our Special Coffee</h2>
-        <div class="products">
-            <div class="product-card">
-                <img src="https://i.pinimg.com/736x/9b/e9/fd/9be9fd6056cdb205cf638bdb33fb986f.jpg" alt="">
-                <div class="info">
-                    <h3>Lungo Coffee</h3>
-                    <p>An espresso drink with milk, topped with a swirl</p>
-                    <p class="price">Rs. 199</p>
-                    <a class="btn" href="#">Order Now</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="https://i.pinimg.com/736x/63/2b/36/632b36a11ba6129820f272dd4f7f564c.jpg" alt="">
-                <div class="info">
-                    <h3>Dalgona Coffee</h3>
-                    <p>Whipped coffee made using instant coffee</p>
-                    <p class="price">Rs. 159</p>
-                    <a class="btn" href="#">Order Now</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="https://i.pinimg.com/736x/35/32/ca/3532ca198f8a6b74e9d11a1890bdf0fe.jpg" alt="">
-                <div class="info">
-                    <h3>Iced Coffee</h3>
-                    <p>Iced coffee is a coffee beverage served cold</p>
-                    <p class="price">Rs. 149</p>
-                    <a class="btn" href="#">Order Now</a>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="https://i.pinimg.com/1200x/b3/2b/19/b32b19517b778f20435dd5a071ee7ebd.jpg" alt="">
-                <div class="info">
-                    <h3>Filter Coffee</h3>
-                    <p>Hot coffee and filter, richly roasted</p>
-                    <p class="price">Rs. 59</p>
-                    <a class="btn" href="#">Order Now</a>
-                </div>
-            </div>
+    <!--
+      First-paint home shell: on small screens the real hero is painted as soon
+      as the stylesheet arrives, instead of waiting for the React bundle. React
+      replaces it in place and skips the entrance animation (see Hero.tsx).
+      Only used for "/" in production builds, where a stylesheet link exists.
+    -->
+    <template id="sara-home-shell">
+      <header class="fixed inset-x-0 top-0 z-50 text-ivory transition-colors duration-500">
+        <div class="max-h-10 overflow-hidden bg-espresso text-ivory opacity-100 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+          <div class="wrap flex h-9 items-center justify-between gap-4 text-[9.5px] font-semibold uppercase tracking-[0.19em] text-ivory/78">
+            <span class="truncate">Complimentary shipping over ₹999</span>
+            <span class="hidden shrink-0 items-center gap-2.5 whitespace-nowrap lg:inline-flex">
+              <span class="info-dot"></span>
+              Roasted Tuesdays &amp; Fridays in Bengaluru
+              <span class="info-dot"></span>
+            </span>
+            <span class="hidden shrink-0 whitespace-nowrap md:inline">Small-batch · Single-estate · Slow</span>
+          </div>
         </div>
-    </section>
+        <div class="border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-500">
+          <div class="wrap flex h-16 items-center justify-between gap-5 lg:h-20">
+            <a href="/" aria-label="Sāra Coffee Roasters — home" class="group relative z-10 inline-flex shrink-0 items-baseline gap-2.5 leading-none">
+              <span class="font-serif text-[2rem] leading-[0.8] tracking-[0.055em] transition-opacity duration-300 group-hover:opacity-75">SĀRA</span>
+              <span class="hidden text-[8.5px] font-bold uppercase leading-[1.45] tracking-[0.24em] opacity-70 sm:block">Coffee<br />Roasters</span>
+            </a>
+            <nav aria-label="Primary" class="hidden items-center gap-8 lg:flex xl:gap-10">
+              <a href="/shop" class="nav-link gap-1.5">Shop
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </a>
+              <a href="/story" class="nav-link">Our Story</a>
+              <a href="/journal" class="nav-link">Journal</a>
+            </nav>
+            <div class="flex items-center gap-0.5 text-ivory">
+              <a href="/account" aria-label="Account — sign in" title="Account" class="icon-btn relative hidden lg:inline-flex">
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
+              </a>
+              <a href="/wishlist" aria-label="Wishlist, 0 items" title="Wishlist" class="icon-btn relative hidden lg:inline-flex">
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+              </a>
+              <button type="button" aria-label="Open bag, 0 items" title="Your bag" class="icon-btn relative">
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+              </button>
+              <button type="button" aria-label="Open menu" class="icon-btn lg:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
 
-    <!-- Desserts Section -->
-    <section>
-        <h2>Our Special Dessert</h2>
-        <div class="desserts">
-            <div class="dessert-card">
-                <img src="https://i.pinimg.com/736x/9c/64/1f/9c641f34a51c3d39c254f34acfb25011.jpg" alt="">
-                <div class="info">
-                    <h3>Gulab Jamun</h3>
-                    <p>Made with milk solids, sugar, rose water & card</p>
-                    <p class="price">Rs. 199</p>
-                    <a class="btn" href="#">Order Now</a>
+      <section aria-labelledby="hero-heading" class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-espresso text-ivory">
+        <div aria-hidden="true" class="absolute inset-0 -z-20 will-change-transform">
+          <div class="hero-image-in absolute inset-0">
+            <picture>
+              <source media="(max-width: 767px)" srcset="/images/hero-espresso-mobile-720.webp" />
+              <img
+                src="/images/hero-espresso-1920.webp"
+                srcset="/images/hero-espresso-960.webp 960w, /images/hero-espresso-1440.webp 1440w, /images/hero-espresso-1920.webp 1920w"
+                sizes="100vw"
+                alt="Espresso being poured slowly into a dark cup"
+                width="1920"
+                height="3022"
+                fetchpriority="high"
+                decoding="async"
+                class="h-full w-full object-cover object-[58%_42%] md:object-[62%_46%]"
+              />
+            </picture>
+          </div>
+        </div>
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,10,6,0.92)_0%,rgba(18,10,6,0.7)_36%,rgba(18,10,6,0.22)_68%,rgba(18,10,6,0.32)_100%)]"></div>
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,10,6,0.58)_0%,rgba(18,10,6,0.06)_26%,rgba(18,10,6,0.12)_55%,rgba(18,10,6,0.92)_100%)]"></div>
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,transparent_0%,rgba(18,10,6,0.35)_100%)]"></div>
+
+        <div class="hero-copy wrap relative z-10 w-full pb-7 pt-32 sm:pb-9 sm:pt-36 lg:pb-[clamp(1.75rem,4.4svh,2.75rem)] lg:pt-[clamp(6.5rem,15.5svh,10rem)]">
+          <div>
+            <div class="flex items-end justify-between gap-6">
+              <p class="hero-fade-up eyebrow text-ivory/78" style="--hero-delay: 40ms">
+                <span class="h-1.5 w-1.5 rounded-full bg-caramel" aria-hidden="true"></span>
+                Small-batch Indian coffee · Bengaluru
+              </p>
+              <p class="hero-fade-up hidden max-w-[190px] text-right text-[10px] font-semibold uppercase leading-[1.7] tracking-[0.19em] text-ivory/55 xl:block" style="--hero-delay: 100ms">
+                Roastery &amp; brew bar<br />Church Street, Bengaluru
+              </p>
+            </div>
+
+            <h1 id="hero-heading" class="display mt-5 text-[clamp(3.55rem,min(10.6vw,14.5svh),9.6rem)] text-ivory sm:mt-6 lg:mt-[clamp(1rem,2.4svh,1.75rem)]">
+              <span class="block overflow-hidden pb-[0.035em]">
+                <span class="hero-line block" style="--hero-delay: 110ms">Slow mornings,</span>
+              </span>
+              <span class="block overflow-hidden pb-[0.06em]">
+                <span class="hero-line block italic text-clay" style="--hero-delay: 170ms">poured properly.</span>
+              </span>
+            </h1>
+
+            <div class="hero-body mt-7 flex flex-col gap-7 sm:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:mt-[clamp(1.25rem,3.2svh,2.25rem)]">
+              <div class="hero-rise max-w-[410px]" style="--hero-delay: 230ms">
+                <p class="hero-lead text-[15px] leading-[1.75] text-ivory/78 sm:text-base">
+                  Single-estate coffee from four southern Indian hills, roasted in small batches in Bengaluru and sent
+                  to your kitchen within forty-eight hours.
+                </p>
+                <div class="hero-actions mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a href="/shop?category=coffee" class="btn btn-caramel">
+                    Shop the coffee
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+                  </a>
+                  <a href="#brew-compass" class="btn btn-outline-light">Find your brew</a>
                 </div>
+              </div>
+              <div class="hero-fade-up hidden lg:block" style="--hero-delay: 300ms">
+                <svg viewBox="0 0 160 160" class="h-[148px] w-[148px] opacity-90" role="img" aria-label="Sāra Coffee Roasters seal: small batch, slow roasted, Bengaluru" style="color: #f4eee2">
+                  <defs>
+                    <path id="seal-path-static" d="M 80,80 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"></path>
+                  </defs>
+                  <circle cx="80" cy="80" r="77" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"></circle>
+                  <circle cx="80" cy="80" r="41" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"></circle>
+                  <text fill="currentColor" font-size="8.6" font-weight="700" letter-spacing="1.9" font-family="Manrope Variable, Arial, sans-serif"><textPath href="#seal-path-static" startOffset="0">SĀRA COFFEE ROASTERS · BENGALURU · SMALL BATCH · SLOW ROASTED · </textPath></text>
+                  <text x="80" y="94" text-anchor="middle" fill="currentColor" font-size="50" font-family="Instrument Serif, Georgia, serif" font-style="italic">ā</text>
+                  <circle cx="80" cy="34" r="2.2" fill="currentColor"></circle>
+                  <circle cx="80" cy="126" r="2.2" fill="currentColor"></circle>
+                </svg>
+              </div>
             </div>
-            <div class="dessert-card">
-                <img src="https://i.pinimg.com/1200x/51/8a/ee/518aeeae96e41df39b5274c40aa63619.jpg" alt="">
-                <div class="info">
-                    <h3>Chocolate Tiramisu</h3>
-                    <p>Made with layers of mascarpone cream, choc</p>
-                    <p class="price">Rs. 250</p>
-                    <a class="btn" href="#">Order Now</a>
-                </div>
+
+            <div class="hero-meta hero-fade-up mt-9 flex flex-col gap-3 border-t border-ivory/22 pt-5 text-[9.5px] font-bold uppercase tracking-[0.19em] text-ivory/62 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-[clamp(1.5rem,3.4svh,2.75rem)]" style="--hero-delay: 340ms">
+              <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7">
+                <li class="flex items-center gap-2.5"><span class="text-ivory/35">01</span>Single-estate Indian coffee</li>
+                <li class="flex items-center gap-2.5"><span class="text-ivory/35">02</span>Roasted Tuesdays &amp; Fridays</li>
+                <li class="flex items-center gap-2.5"><span class="text-ivory/35">03</span>Plastic-free by default</li>
+              </ul>
+              <span class="hidden items-center gap-2 text-ivory/55 md:inline-flex">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="animate-bounce"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+                Scroll to explore
+              </span>
             </div>
-            <div class="dessert-card">
-                <img src="https://i.pinimg.com/736x/24/06/9d/24069d8854706d6f0eda7692f23572f8.jpg" alt="">
-                <div class="info">
-                    <h3>Churros</h3>
-                    <p>Hot chocolate made with bittersweet chocolate</p>
-                    <p class="price">Rs. 170</p>
-                    <a class="btn" href="#">Order Now</a>
-                </div>
-            </div>
-            <div class="dessert-card">
-                <img src="https://i.pinimg.com/736x/dc/ab/9e/dcab9e76ff986daa0052c6ef4bb60211.jpg" alt="">
-                <div class="info">
-                    <h3>Australian Lamingtons</h3>
-                    <p>Made with a delicious sponge cake</p>
-                    <p class="price">Rs. 280</p>
-                    <a class="btn" href="#">Order Now</a>
-                </div>
-            </div>
+          </div>
         </div>
-    </section>
-
-    <!-- Banner -->
-    <div class="banner">
-        <h3>Check out our best coffee beans</h3>
-        <button>Explore our products</button>
-    </div>
-
-    <!-- Reviews Section -->
-<section class="reviews">
-    <h2>Our Happy Customers</h2>
-    <div class="review-cards">
-        <div class="review-card">
-            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Jane Adams">
-            <h4>Jane Adams</h4>
-            <p class="stars">⭐⭐⭐⭐⭐</p>
-            <p class="review-text">I dropped by to have a cappuccino and honestly, after 30 days here we did not have high expectations, but this cappuccino was served perfectly.</p>
-        </div>
-        <div class="review-card">
-            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Sam Williams">
-            <h4>Sam Williams</h4>
-            <p class="stars">⭐⭐⭐⭐⭐</p>
-            <p class="review-text">I've been ordering beans from you for ten years. The quality of the product is consistently high!</p>
-        </div>
-        <div class="review-card">
-            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Angela Gonzales">
-            <h4>Angela Gonzales</h4>
-            <p class="stars">⭐⭐⭐⭐⭐</p>
-            <p class="review-text">Excellent customer service, your beans give way to the best cups of coffee.</p>
-        </div>
-    </div>
-</section>
-
-
-    <!-- Newsletter -->
-    <div class="newsletter">
-        <h2>Join in and get 15% Off!</h2>
-        <div>
-            <input type="email" placeholder="Email address">
-            <button>Subscribe</button>
-        </div>
-    </div>
-
-    <!-- Footer -->
-   <footer>
-    <div class="footer-container">
-        <div class="footer-logo">
-            <h3>Coffee</h3>
-        </div>
-
-        <div class="footer-links">
-            <div>
-                <h4>Privacy</h4>
-                <p><a href="#">Terms of use</a></p>
-                <p><a href="#">Privacy Policy</a></p>
-                <p><a href="#">Cookies</a></p>
-            </div>
-            <div>
-                <h4>Services</h4>
-                <p><a href="#">Shop</a></p>
-                <p><a href="#">Order ahead</a></p>
-                <p><a href="#">Menu</a></p>
-            </div>
-            <div>
-                <h4>About Us</h4>
-                <p><a href="#">Find a location</a></p>
-                <p><a href="#">About us</a></p>
-                <p><a href="#">Our story</a></p>
-            </div>
-            <div>
-                <h4>Information</h4>
-                <p><a href="#">Plans & pricing</a></p>
-                <p><a href="#">Contact us</a></p>
-                <p><a href="#">Support</a></p>
-            </div>
-            <div>
-                <h4>Follow Us</h4>
-                <div class="social-icons">
-                    <a href="#" aria-label="Facebook">F</a>
-                    <a href="#" aria-label="Twitter">T</a>
-                    <a href="#" aria-label="Instagram">I</a>
-                    <a href="#" aria-label="LinkedIn">L</a>
-                </div>
-            </div>
-        </div>
-
-        <p class="footer-copy">&copy; 2024 Coffee. All rights reserved.</p>
-    </div>
-</footer>
-
-</body>
+      </section>
+    </template>
+    <script>
+      (function () {
+        try {
+          var path = window.location.pathname;
+          if (path !== '/' && path !== '/index.html') return;
+          if (!window.matchMedia('(max-width: 1023px)').matches) return;
+          // Production builds ship a render-blocking stylesheet link; the dev
+          // server injects CSS through JS, so the shell is production-only.
+          if (!document.querySelector('link[rel="stylesheet"]')) return;
+          var tpl = document.getElementById('sara-home-shell');
+          var root = document.getElementById('root');
+          if (!tpl || !root || !('content' in tpl)) return;
+          root.replaceChildren(tpl.content.cloneNode(true));
+          document.documentElement.dataset.staticHero = '1';
+        } catch (e) {}
+      })();
+    </script>
+    <noscript>This experience needs JavaScript enabled to let you browse the shop, customise drinks and build a bag.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
-
