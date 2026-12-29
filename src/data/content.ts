@@ -66,49 +66,6 @@ export const brewMethods: BrewMethod[] = [
   },
 ];
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-  initials: string;
-  product: string;
-}
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      'I have finally stopped buying coffee on autopilot. The subscription-free bag arrives with a roast date, a rest-until date and a recipe that actually works in my kitchen.',
-    name: 'Meera K.',
-    role: 'Home brewer · Bengaluru',
-    initials: 'MK',
-    product: 'House Blend No. 1',
-  },
-  {
-    quote:
-      'Sunday mornings have a new centre. The filter coffee goes on, the cardamom buns come out of the oven, and nobody looks at their phone for half an hour.',
-    name: 'Rohan & Dev',
-    role: 'Weekend regulars · Pune',
-    initials: 'RD',
-    product: 'Cardamom Bun',
-  },
-  {
-    quote:
-      'Winter Bloom arrived in the most beautiful packaging I have received all year. I brewed it for friends who “don’t like black coffee” and had to make a second pot.',
-    name: 'Riya M.',
-    role: 'Graphic designer · Mumbai',
-    initials: 'RM',
-    product: 'Winter Bloom',
-  },
-  {
-    quote:
-      'The brew kit is the first piece of coffee gear I have owned that does not feel like homework. One card, four steps, and a noticeably better cup by the weekend.',
-    name: 'Aditi G.',
-    role: 'New pour-over convert · Hyderabad',
-    initials: 'AG',
-    product: 'Slow Morning Brew Kit',
-  },
-];
-
 export interface GalleryItem {
   name: string;
   alt: string;
@@ -261,22 +218,6 @@ export const valuePillars: ValuePillar[] = [
     title: 'Roast to order',
     body: 'We plan each roast around the orders we have, so fewer bags sit on the shelf.',
   },
-];
-
-export const brandStats = [
-  { value: 12, suffix: '', label: 'Partner growers across three southern states' },
-  { value: 15, suffix: ' kg', label: 'Maximum batch size on our drum roaster' },
-  { value: 48, suffix: ' hrs', label: 'From roast day to courier hand-off' },
-  { value: 100, suffix: '%', label: 'Plastic-free packaging on every order' },
-];
-
-export const marqueePrinciples = [
-  'Single-estate',
-  'Small-batch',
-  'Roasted to order',
-  'Traceable to the lot',
-  'Packed plastic-free',
-  'Poured without hurry',
 ];
 
 export interface FaqItem {

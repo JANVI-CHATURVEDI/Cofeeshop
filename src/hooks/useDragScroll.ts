@@ -10,15 +10,6 @@ import {
 const DRAG_THRESHOLD = 6;
 const FLICK_DISTANCE = 40;
 
-/**
- * Makes a horizontal overflow container draggable with a mouse or pen.
- * Touch input keeps native momentum scrolling. A drag swallows the click that
- * follows it so cards and buttons inside the rail still work normally.
- *
- * On release the rail glides to a frame boundary: a directional drag advances
- * at least one frame (so big feature cards never snap back to where they
- * started), while a small drag settles on the nearest frame.
- */
 export function useDragScroll<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const lastDragEnd = useRef(0);
@@ -77,8 +68,6 @@ export function useDragScroll<T extends HTMLElement>() {
         detach();
         if (!dragging) return;
 
-        // Swap classes before reading layout: removing the drag class alone
-        // would let native snap immediately yank the rail back.
         el.classList.add('is-settling');
         el.classList.remove('is-dragging');
         lastDragEnd.current = performance.now();
@@ -118,8 +107,6 @@ export function useDragScroll<T extends HTMLElement>() {
         }
         target = Math.max(0, Math.min(max, target));
 
-        // Keep native snap off while our glide runs so it cannot yank the
-        // rail back to the frame the drag started from.
         el.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
         settleTimer.current = window.setTimeout(
           () => {

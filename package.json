@@ -14,12 +14,7 @@
   "dependencies": {
     "@fontsource-variable/baloo-2": "^6.0.1",
     "@fontsource-variable/caveat": "^6.0.1",
-    "@fontsource-variable/dm-sans": "^6.0.1",
-    "@fontsource-variable/fraunces": "^6.0.2",
-    "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource-variable/nunito": "^6.0.1",
-    "@fontsource/anton": "^6.0.1",
-    "@fontsource/instrument-serif": "^6.0.0",
     "@hookform/resolvers": "^7.0.29",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",

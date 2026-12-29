@@ -7,7 +7,6 @@ interface RevealProps {
   className?: string;
   delay?: number;
   y?: number;
-  /** How far into the viewport the element must travel before revealing. */
   amount?: number | 'some' | 'all';
   once?: boolean;
 }

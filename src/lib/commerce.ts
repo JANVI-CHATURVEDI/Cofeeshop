@@ -48,8 +48,8 @@ export const CATEGORY_META: Record<
 export const CATEGORY_ORDER: CategoryId[] = ['coffee', 'brew-bar', 'bakery', 'tools'];
 
 export const FREE_DELIVERY_THRESHOLD = 999;
-export const STANDARD_DELIVERY_FEE = 79;
-export const EXPRESS_DELIVERY_FEE = 149;
+const STANDARD_DELIVERY_FEE = 79;
+const EXPRESS_DELIVERY_FEE = 149;
 
 export const DELIVERY_METHODS: DeliveryMethod[] = [
   {
@@ -116,7 +116,6 @@ function selectedChoices(group: OptionGroup, value: string | string[] | undefine
   const ids = Array.isArray(value) ? value : [];
   return group.choices.filter((c) => ids.includes(c.id));
 }
-
 
 export function computeUnitPrice(product: Product, selected: SelectedOptions): number {
   let total = product.price;
@@ -191,12 +190,7 @@ export function calculateTotals(
     return { subtotal: 0, discount: 0, delivery: 0, total: 0, itemCount: 0 };
   }
   const payableGoods = subtotal - discount;
-  const delivery =
-    deliveryMethod === 'express'
-      ? EXPRESS_DELIVERY_FEE
-      : payableGoods >= FREE_DELIVERY_THRESHOLD
-        ? 0
-        : STANDARD_DELIVERY_FEE;
+  const delivery = deliveryPriceFor(deliveryMethod, payableGoods);
   return {
     subtotal,
     discount,

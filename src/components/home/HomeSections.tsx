@@ -7,11 +7,6 @@ import { JournalPreview } from '@/components/home/JournalPreview';
 import { Gallery } from '@/components/home/Gallery';
 import { Newsletter } from '@/components/home/Newsletter';
 
-/**
- * Everything below the first screen mounts in small idle-time batches.
- * The hero paints immediately (great for LCP) while the rest of the long
- * page is built in slices that never block the main thread for long.
- */
 const DEFERRED_BATCHES: Array<() => ReactNode> = [
   () => <Cafe />,
   () => <Counter />,

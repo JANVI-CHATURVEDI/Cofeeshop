@@ -15,8 +15,6 @@ export default defineConfig({
     cssCodeSplit: true,
     rolldownOptions: {
       output: {
-        // Keep long-lived framework libraries in their own cacheable chunks
-        // so page-level code splitting stays small and predictable.
         codeSplitting: {
           groups: [
             {

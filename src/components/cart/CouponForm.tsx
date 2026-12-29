@@ -9,7 +9,6 @@ interface CouponFormProps {
   className?: string;
 }
 
-/** Coupon entry with real validation against the shared cart totals. */
 export function CouponForm({ className }: CouponFormProps) {
   const couponCode = useCartStore((state) => state.couponCode);
   const applyCoupon = useCartStore((state) => state.applyCoupon);

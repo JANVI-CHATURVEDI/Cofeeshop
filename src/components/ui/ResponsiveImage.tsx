@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface ResponsiveImageProps {
-  /** Base name in /public/images, without the -640/-1280 suffix. */
   name: string;
   alt: string;
   sizes?: string;
-  widths?: number[];
   className?: string;
   imgClassName?: string;
   priority?: boolean;
@@ -16,17 +14,14 @@ export function ResponsiveImage({
   name,
   alt,
   sizes = '(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw',
-  widths = [640, 1280],
   className,
   imgClassName,
   priority = false,
 }: ResponsiveImageProps) {
   const [loaded, setLoaded] = useState(priority);
   const imgRef = useRef<HTMLImageElement>(null);
-  const largest = widths[widths.length - 1];
-  const srcSet = widths.map((width) => `/images/${name}-${width}.webp ${width}w`).join(', ');
+  const src = `/images/${name}-1280.webp`;
 
-  // Cached images can finish before React attaches onLoad, leaving them at opacity 0.
   useEffect(() => {
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) setLoaded(true);
@@ -35,8 +30,8 @@ export function ResponsiveImage({
   return (
     <img
       ref={imgRef}
-      src={`/images/${name}-${largest}.webp`}
-      srcSet={srcSet}
+      src={src}
+      srcSet={`/images/${name}-640.webp 640w, ${src} 1280w`}
       sizes={sizes}
       alt={alt}
       loading={priority ? 'eager' : 'lazy'}

@@ -24,7 +24,7 @@ export function useSeo({ title, description, image, type = 'website', noSuffix =
     const fullTitle = noSuffix ? title : `${title} — ${BRAND}`;
     const absoluteImage = image
       ? new URL(image, window.location.origin).toString()
-      : `${window.location.origin}/images/hero-espresso-960.webp`;
+      : `${window.location.origin}/images/community-cheers-1280.webp`;
     document.title = fullTitle;
 
     upsertMeta('meta[name="description"]', { name: 'description', content: description });

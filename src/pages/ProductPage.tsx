@@ -130,7 +130,6 @@ function ProductDetail({ product }: { product: Product }) {
 
       <section aria-labelledby="product-heading" className="pb-16 pt-4 lg:pb-20 lg:pt-6">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-          {/* Gallery */}
           <div className="grid self-start gap-3 lg:sticky lg:top-24 lg:col-span-6">
             <div className="order-2 flex gap-2.5 items-center">
               {product.images.map((img, index) => (
@@ -203,11 +202,9 @@ function ProductDetail({ product }: { product: Product }) {
                 />
               </button>
 
-
             </div>
           </div>
 
-          {/* Buy box */}
           <div className="lg:col-span-6">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted">
               <Link to={`/shop?category=${product.category}`} className="text-accent transition-colors hover:text-fg">
@@ -319,7 +316,6 @@ function ProductDetail({ product }: { product: Product }) {
         </div>
       </section>
 
-      {/* Story, details & ingredients */}
       <section aria-labelledby="story-heading" className="border-t border-line bg-surface py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-6 xl:col-span-6">
@@ -437,7 +433,6 @@ function ProductDetail({ product }: { product: Product }) {
         )}
       </section>
 
-      {/* Reviews */}
       <details id="reviews" className="wrap group scroll-mt-24 py-7">
         <summary className="flex items-center justify-between font-semibold">
           Sample reviews ({reviewCount})
@@ -515,7 +510,6 @@ function ProductDetail({ product }: { product: Product }) {
         </div>
       </details>
 
-      {/* Related */}
       <section aria-labelledby="related-heading" className="border-t border-line bg-surface py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-10">

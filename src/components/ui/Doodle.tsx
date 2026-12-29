@@ -67,7 +67,6 @@ function Smile({ x, y, angle = 0 }: {x: number; y: number; angle?: number}) {
   );
 }
 
-/** Coordinates follow each photograph's crop, so the ink moves with the subject. */
 export function PhotoInk({ image }: {image: string}) {
   const height = image === 'latte-pour' ? 190 : image === 'butter-croissant' ? 272 : 227;
   return (

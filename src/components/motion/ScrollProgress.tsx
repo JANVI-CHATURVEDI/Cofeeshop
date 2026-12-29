@@ -1,10 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * Ultra-fine caramel scroll-progress hairline pinned to the top viewport edge.
- * Uses a passive scroll listener + rAF so it stays off the Framer Motion chunk
- * and out of the critical path.
- */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
 

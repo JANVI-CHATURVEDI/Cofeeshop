@@ -21,17 +21,15 @@ export type PageKey = keyof typeof pageLoaders;
 
 const prefetched = new Set<PageKey>();
 
-/** Warm a route's JS chunk (and its dependencies) without navigating. */
 export function prefetchPage(key: PageKey) {
   if (prefetched.has(key)) return;
   prefetched.add(key);
   pageLoaders[key]().catch(() => {
-    // A failed prefetch is harmless; the router will retry on navigation.
     prefetched.delete(key);
   });
 }
 
-export function pageKeyForPath(pathname: string): PageKey | null {
+function pageKeyForPath(pathname: string): PageKey | null {
   if (pathname === '/' || pathname === '') return null;
   if (pathname === '/shop') return 'shop';
   if (pathname.startsWith('/shop/')) return 'product';

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export interface Crumb {
+interface Crumb {
   label: string;
   to?: string;
 }

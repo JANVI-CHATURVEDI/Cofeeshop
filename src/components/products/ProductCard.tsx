@@ -12,9 +12,7 @@ import { useUIStore } from '@/store/uiStore';
 interface ProductCardProps {
   product: Product;
   className?: string;
-  /** Hide the quick-view button when a card appears inside an already modal context. */
   hideQuickView?: boolean;
-  /** Tighter home-shelf treatment: landscape media on desktop, shorter copy. */
   compact?: boolean;
 }
 

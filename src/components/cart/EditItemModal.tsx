@@ -21,7 +21,6 @@ interface EditItemModalProps {
   onClose: () => void;
 }
 
-/** Lets a shopper change the options or quantity of an existing bag line. */
 export function EditItemModal({ itemKey, onClose }: EditItemModalProps) {
   const items = useCartStore((state) => state.items);
   const updateOptions = useCartStore((state) => state.updateOptions);
@@ -36,7 +35,6 @@ export function EditItemModal({ itemKey, onClose }: EditItemModalProps) {
     if (!item || !product) return;
     setSelected(normalizeOptions(product, item.options));
     setQuantity(item.quantity);
-    // Only reset when a different bag line is opened.
   }, [itemKey, item?.productId]);
 
   const unitPrice = useMemo(

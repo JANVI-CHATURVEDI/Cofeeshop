@@ -1,4 +1,4 @@
-﻿@import 'tailwindcss';
+@import 'tailwindcss';
 @import '@fontsource-variable/caveat';
 
 @import '@fontsource-variable/baloo-2';
@@ -73,12 +73,10 @@
 
   html {
     -webkit-text-size-adjust: 100%;
-    /* Anchors reserve their own clearance below the sticky navigation. */
     scroll-padding-top: 0;
     background-color: var(--bg);
   }
 
-  /* Replace the browser's blue native clear button with our own controls. */
   input[type='search']::-webkit-search-cancel-button,
   input[type='search']::-webkit-search-decoration {
     -webkit-appearance: none;
@@ -179,18 +177,6 @@
 
   @media (min-width: 1024px) {
     .home-panel { scroll-margin-top: 5rem; }
-  }
-
-  /* Secondary copy that steps aside on short viewports so a chapter can stay
-     within a single screen without clipping anything. */
-  .short-viewport-hide {
-    display: block;
-  }
-
-  @media (max-height: 759px) {
-    .short-viewport-hide {
-      display: none;
-    }
   }
 
   @media (min-width: 640px) {
@@ -513,8 +499,6 @@
     opacity: 0.3;
   }
 
-  /* Horizontal rails: draggable with a mouse, native swipe on touch, and
-     keyboard-scrollable when focused (see useDragScroll). */
   .drag-scroll {
     cursor: grab;
   }
@@ -608,12 +592,6 @@
     display: none;
   }
 
-  .fine-grid {
-    background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-    background-size: 100% 96px;
-    opacity: 0.22;
-  }
-
   .media-zoom img {
     transition: transform 0.9s var(--ease-sara);
   }
@@ -634,7 +612,6 @@
   }
 }
 
-/* Range slider — used for the price filter. */
 input[type='range'].range {
   -webkit-appearance: none;
   appearance: none;
@@ -664,7 +641,6 @@ input[type='range'].range::-moz-range-thumb {
   box-shadow: 0 0 0 1px var(--fg);
 }
 
-/* Hide number-input spinners inside quantity controls. */
 input[type='number']::-webkit-outer-spin-button,
 input[type='number']::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -676,26 +652,6 @@ input[type='number'] {
   appearance: textfield;
 }
 
-@keyframes sara-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: sara-marquee 38s linear infinite;
-  will-change: transform;
-}
-
-.marquee-track.marquee-reverse {
-  animation-direction: reverse;
-}
-
-/* Lightweight CSS-driven entrance / micro animations.
-   These replace animation-library work on the critical first screen. */
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -726,25 +682,6 @@ input[type='number'] {
   animation: theme-icon-in 0.2s ease both;
 }
 
-@keyframes badge-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.badge-pop {
-  animation: badge-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
 @keyframes toast-in {
   from {
     opacity: 0;
@@ -764,14 +701,8 @@ input[type='number'] {
   .scene-copy h1,
   .page-enter,
   .theme-icon-in,
-  .badge-pop,
   .toast-in {
     animation: none !important;
-  }
-
-  .marquee-track {
-    animation: none;
-    transform: none;
   }
 
   html {
@@ -788,7 +719,6 @@ input[type='number'] {
   }
 }
 
-/* Masthead and opening spread */
 .cafe-logo {
   display: inline-block;
   font: 800 clamp(1.95rem,3.2vw,3rem)/1 var(--font-display);
@@ -823,7 +753,6 @@ input[type='number'] {
   .search-trigger { margin-right:auto; }
 }
 
-/* Landscape plate and still lifes for quiet states */
 .lost-page::before {
   content: '';
   position: absolute;
@@ -861,7 +790,6 @@ input[type='number'] {
   #shop-search { padding-right: 2rem; padding-left: 2.1rem; }
 }
 
-/* Home cover */
 .opening {
   --mast: 81px;
   isolation: isolate;
@@ -892,15 +820,10 @@ header .nav-link::after { background: currentColor; }
 .finder-result h3 { margin: .35rem 0; font-size: 1.7rem; }
 .finder-result .btn { margin-top: 1.25rem; }
 
-
-
-
-/* Shared shop and journal typography */
 main :is(h2,h3).font-serif, footer address .font-serif { font-family:var(--font-display); font-weight:680; letter-spacing:-.03em; }
-.product-card-media, .gallery-card, .journal-feature-media, [aria-labelledby="product-heading"] .order-1 { border-radius: 8px; }
+.product-card-media, .gallery-card, [aria-labelledby="product-heading"] .order-1 { border-radius: 8px; }
 @media (width < 1024px) { #visit { scroll-margin-top: 64px; } }
 
-/* Paper prints and café sketches */
 .handwritten, .photo-ink text, .scene-copy h1 span {
   font-family: 'Caveat Variable', cursive;
   font-weight: 650;
@@ -1030,7 +953,6 @@ main :is(h2,h3).font-serif, footer address .font-serif { font-family:var(--font-
 @media (width < 1100px) { .page-cup, .page-heart { display:none; } }
 @media (width < 370px) { .logo-flower { display:none; } }
 
-/* Café stationery */
 .cafe-header .nav-link, .utilities, .btn, .link-line, .field-label {
   font-family:var(--font-sans);
   font-weight:750;
@@ -1106,7 +1028,6 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
   #newsletter .btn { white-space:normal; }
 }
 
-/* A stack of prints. The ink stays in the photo's coordinate system. */
 .opening { --swash:#d87f39; --tilt:4deg; user-select:none; }
 .opening[data-slide="1"] { --tilt:-4deg; --swash:#b7591a; background:#f2cba9; }
 .opening[data-slide="2"] { --tilt:2deg; --swash:#ce7131; background:#ffe8c8; }
@@ -1182,7 +1103,6 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
   .scene-controls > button:not(.scene-choice) svg { width:18px; }
 }
 
-/* Prints, notes and form controls on the inner pages */
 .empty-bag, .empty-wishlist, .empty-receipt { overflow:hidden; border-radius:22px; }
 .empty-sketch { position:relative; width:76px; color:var(--latte); rotate:-9deg; }
 .missing-cup { position:relative; display:inline-block; width:.85em; color:var(--latte); rotate:-8deg; }
@@ -1217,7 +1137,6 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
 
 .bloom-cherries, .brew-kettle, .account-cat { filter: drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white) drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white); }
 
-/* The café's roast illustration */
 .cafe-header { background:linear-gradient(100deg,#2b1006,#38180a 52%,#2b1006); }
 .opening { background-image:linear-gradient(180deg,#fff5e847 46%,#4525152e 100%); }
 .roast-frame { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
@@ -1300,7 +1219,6 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
   @keyframes bean-float { to { translate:0 -9px; transform:rotate(9deg); } }
 }
 
-/* Secondary pages keep the roast motif outside the reading column. */
 .page-intro:has(img) > div > div::after,
 #newsletter::after, .journal-mast::after {
   content:"";

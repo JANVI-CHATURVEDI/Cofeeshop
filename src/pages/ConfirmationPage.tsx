@@ -260,8 +260,6 @@ export default function ConfirmationPage() {
                   </dl>
                 </div>
 
-
-
                 <div className="flex flex-col gap-2.5">
                   <Link to="/shop" className="btn btn-ink w-full">
                     Continue shopping

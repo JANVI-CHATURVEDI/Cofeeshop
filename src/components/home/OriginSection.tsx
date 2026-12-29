@@ -14,7 +14,6 @@ const REGION_IMAGES = [
   { slug: 'wayanad-peaberry', name: 'wayanad-peaberry', alt: 'Dark-roasted Wayanad peaberry beans on a slate surface' },
 ];
 
-/** Interactive sourcing map preview for the story page. */
 export function OriginSection() {
   const [activeIndex, setActiveIndex] = useState(2);
   const reduce = useReducedMotion();

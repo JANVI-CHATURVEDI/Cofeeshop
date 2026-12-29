@@ -44,10 +44,6 @@ function makeOrderId() {
   return `SR-${stamp}-${suffix}`;
 }
 
-/**
- * Demo-only account store. No password is ever stored or sent anywhere and
- * no server-side authentication is implied.
- */
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({

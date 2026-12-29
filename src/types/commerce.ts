@@ -1,8 +1,8 @@
 export type CategoryId = 'coffee' | 'brew-bar' | 'bakery' | 'tools';
 
-export type ProductType = 'beans' | 'drink' | 'food' | 'tool';
+type ProductType = 'beans' | 'drink' | 'food' | 'tool';
 
-export type BadgeId = 'bestseller' | 'new' | 'limited';
+type BadgeId = 'bestseller' | 'new' | 'limited';
 
 export interface OptionChoice {
   id: string;
@@ -31,12 +31,12 @@ export interface Review {
   body: string;
 }
 
-export interface ProductImage {
+interface ProductImage {
   name: string;
   alt: string;
 }
 
-export interface BrewStep {
+interface BrewStep {
   method: string;
   dose: string;
   water: string;
@@ -44,7 +44,7 @@ export interface BrewStep {
   temp: string;
 }
 
-export interface ProductDetailRow {
+interface ProductDetailRow {
   label: string;
   value: string;
 }
@@ -153,7 +153,7 @@ export interface Order {
   isSample?: boolean;
 }
 
-export interface JournalSection {
+interface JournalSection {
   heading?: string;
   paragraphs?: string[];
   list?: string[];

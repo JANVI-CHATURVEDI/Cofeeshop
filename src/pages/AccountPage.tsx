@@ -59,10 +59,6 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-
-/* Signed-out experience: local demo auth                              */
-
-
 const signInSchema = z.object({
   email: z.email('Enter a valid email address, like name@example.com.'),
   password: z.string().min(6, 'Use at least 6 characters — any password works in this demo.'),
@@ -515,10 +511,6 @@ function AuthPanel() {
     </>
   );
 }
-
-
-/* Signed-in dashboard                                                */
-
 
 function OrderCard({ order, defaultOpen = false }: { order: Order; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);

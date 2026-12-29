@@ -22,11 +22,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/**
- * Open dialogs, oldest first. Only the top-most dialog reacts to Escape and
- * traps Tab, so closing an editor stacked on top of the bag drawer leaves
- * the drawer underneath open.
- */
 const dialogStack: symbol[] = [];
 
 export function Dialog({
@@ -58,8 +53,6 @@ export function Dialog({
     const focusTimer = window.setTimeout(() => panel?.focus(), 30);
 
     const onKeyDown = (event: KeyboardEvent) => {
-      // A nested dialog (for example the bag-line editor over the drawer)
-      // owns Escape and focus while it is open.
       if (dialogStack[dialogStack.length - 1] !== stackId) return;
       if (event.key === 'Escape') {
         event.preventDefault();

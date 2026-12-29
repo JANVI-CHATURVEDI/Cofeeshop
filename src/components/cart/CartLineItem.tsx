@@ -15,7 +15,6 @@ interface CartLineItemProps {
   onEdit: (key: string) => void;
 }
 
-/** A single bag line, shared by the drawer and the full bag page. */
 export function CartLineItem({ item, variant = 'drawer', onEdit }: CartLineItemProps) {
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);

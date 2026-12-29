@@ -8,7 +8,6 @@ import { useUIStore } from '@/store/uiStore';
 const DARK_THEME_COLOR = '#170d09';
 const LIGHT_THEME_COLOR = '#ffffff';
 
-
 function applyTheme(theme: 'light' | 'dark') {
   const dark = theme === 'dark';
   document.documentElement.classList.toggle('dark', dark);

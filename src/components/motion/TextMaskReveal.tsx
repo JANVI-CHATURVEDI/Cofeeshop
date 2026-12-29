@@ -8,12 +8,6 @@ interface TextMaskRevealProps {
   delay?: number;
 }
 
-/**
- * Architectural editorial headline reveal sliding out of an overflow mask.
- * The observer lives on the untransformed outer frame: the inner line starts
- * fully below the mask, so observing it directly would report zero intersection
- * and never trigger the reveal.
- */
 export function TextMaskReveal({ children, className, delay = 0 }: TextMaskRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });

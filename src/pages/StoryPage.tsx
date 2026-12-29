@@ -23,7 +23,6 @@ export default function StoryPage() {
         description="We sold our first bag of coffee at a Bengaluru farmers’ market in 2019."
       />
 
-      {/* Timeline */}
       <section aria-labelledby="timeline-heading" className="py-20 sm:py-24 lg:py-32">
         <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

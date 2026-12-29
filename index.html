@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
@@ -18,18 +18,16 @@
       property="og:description"
       content="Small-batch Indian coffee, roasted in Bengaluru. Explore single-estate lots, brew-bar classics and the Sāra Journal."
     />
-    <meta property="og:image" content="/images/community-cheers-1280.webp" />
+    <meta property="og:image" content="https://cofeeshop-kappa.vercel.app/images/community-cheers-1280.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sāra Coffee Roasters — South Indian coffee roasted in Bengaluru" />
     <meta
       name="twitter:description"
       content="Small-batch Indian coffee, roasted in Bengaluru. A fictional coffee house, built as a portfolio concept."
     />
-    <meta name="twitter:image" content="/images/community-cheers-1280.webp" />
+    <meta name="twitter:image" content="https://cofeeshop-kappa.vercel.app/images/community-cheers-1280.webp" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
-      /* Brand boot screen: painted from the first HTML byte, before JS arrives.
-         The React Suspense fallback reuses the same classes so the hand-off is seamless. */
       .sara-boot {
         display: flex;
         min-height: 100svh;
@@ -104,7 +102,6 @@
     </style>
     <script>
       (function () {
-        // Apply the saved colour theme before first paint to avoid a flash.
         try {
           var raw = localStorage.getItem('sara-ui');
           if (raw) {
@@ -115,8 +112,6 @@
           }
         } catch (e) {}
 
-        // The hero photo belongs to the home route only. Queue it at parse time
-        // on "/" (and nowhere else) so other pages never download it.
         var path = window.location.pathname;
         if (path === '/' || path === '/index.html') {
           var link = document.createElement('link');

@@ -28,7 +28,6 @@ function validateNewsletter(values: NewsletterValues): NewsletterErrors {
   return errors;
 }
 
-/** Newsletter sign-up with validation, local persistence and coupon reveal. */
 export function Newsletter() {
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -42,7 +41,6 @@ export function Newsletter() {
     try {
       setSubscribedEmail(window.localStorage.getItem(STORAGE_KEY));
     } catch {
-      // Local storage can be unavailable in privacy-restricted contexts.
     }
   }, []);
 
@@ -73,7 +71,6 @@ export function Newsletter() {
       try {
         window.localStorage.setItem(STORAGE_KEY, cleanEmail);
       } catch {
-        // Still confirm in-session if storage is unavailable.
       }
       setSubscribedEmail(cleanEmail);
       setSubmitting(false);

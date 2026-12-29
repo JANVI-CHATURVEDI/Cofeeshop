@@ -10,7 +10,6 @@ import { FREE_DELIVERY_THRESHOLD, calculateTotals } from '@/lib/commerce';
 import { clamp, formatINR } from '@/lib/utils';
 import { useCartStore } from '@/store/cartStore';
 
-/** The persistent bag drawer, opened from the header, quick view and add-to-bag. */
 export function CartDrawer() {
   const items = useCartStore((state) => state.items);
   const couponCode = useCartStore((state) => state.couponCode);

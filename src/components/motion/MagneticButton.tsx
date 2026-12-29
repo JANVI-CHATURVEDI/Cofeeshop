@@ -7,11 +7,6 @@ interface MagneticButtonProps {
   strength?: number;
 }
 
-/**
- * Subtle cursor-following magnetic wrapper for high-intent CTAs.
- * Built with plain pointer events + CSS transitions so it can be used in the
- * hero without pulling Framer Motion onto the critical path.
- */
 export function MagneticButton({ children, className, strength = 0.22 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
 

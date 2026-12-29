@@ -28,7 +28,6 @@ const NotFoundPage = lazy(pageLoaders.notFound);
 const QuickViewModal = lazy(() => loadQuickViewModal().then((module) => ({ default: module.QuickViewModal })));
 const CartDrawer = lazy(() => loadCartDrawer().then((module) => ({ default: module.CartDrawer })));
 
-/** Matches the inline boot screen in index.html so the hand-off is invisible. */
 function PageLoader() {
   return (
     <div role="status" aria-live="polite" aria-label="Loading page" className="sara-boot">
@@ -50,7 +49,6 @@ function PageLoader() {
 const NAV_PREFETCH: PageKey[] = ['shop', 'product', 'story', 'journal', 'article', 'help'];
 const SECONDARY_PREFETCH: PageKey[] = ['cart', 'wishlist', 'account', 'checkout', 'confirmation'];
 
-/** Warm page chunks on intent (hover, focus, touch) and during idle time. */
 function RoutePrefetch() {
   useEffect(() => {
     const onIntent = (event: Event) => {
@@ -84,9 +82,6 @@ function RoutePrefetch() {
       }
     };
 
-    // Background prefetching is a fast-connection luxury. On slow or
-    // data-saving connections it competes with fonts and the hero image,
-    // which are what visitors are actually waiting for.
     const connection = (navigator as Navigator & {
       connection?: { effectiveType?: string; saveData?: boolean; downlink?: number };
     }).connection;
@@ -132,9 +127,6 @@ function RoutePrefetch() {
 function AnimatedRoutes() {
   const location = useLocation();
   const lastPathname = useRef(location.pathname);
-  // Only animate when the path itself changes: hash-only jumps (e.g. "Find your
-  // brew") reuse the same page and must not re-run the 14px slide-in, which
-  // would throw off the scroll landing position on full-viewport sections.
   const entering = lastPathname.current !== location.pathname;
 
   useEffect(() => {

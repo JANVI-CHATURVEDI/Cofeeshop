@@ -13,7 +13,6 @@ const SIZE_CLASS: Record<GalleryItem['size'], string> = {
   standard: 'lg:w-[min(26vw,380px)]',
 };
 
-/** Horizontal film strip of bar scenes: draggable, swipeable and arrow-navigable at every size. */
 export function Gallery() {
   const { ref: trackRef, dragProps } = useDragScroll<HTMLDivElement>();
   const [progress, setProgress] = useState(0);

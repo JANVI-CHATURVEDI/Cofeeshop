@@ -175,7 +175,6 @@ export default function CheckoutPage() {
 
   const onSubmit = async (values: CheckoutValues) => {
     if (items.length === 0) return;
-    // Small pause so the demo feels like a real hand-off; nothing leaves the browser.
     await new Promise((resolve) => window.setTimeout(resolve, 650));
     const method = DELIVERY_METHODS.find((entry) => entry.id === deliveryMethod) ?? DELIVERY_METHODS[0];
     const customer: CustomerDetails = {

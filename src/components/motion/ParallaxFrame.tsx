@@ -5,11 +5,9 @@ import { cn } from '@/lib/utils';
 interface ParallaxFrameProps {
   children: ReactNode;
   className?: string;
-  /** Vertical drift percentage inside the frame (e.g. 6 -> -6% to +6%). */
   offset?: number;
 }
 
-/** Scroll-linked vertical parallax window for editorial photography. */
 export function ParallaxFrame({ children, className, offset = 6 }: ParallaxFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();

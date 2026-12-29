@@ -1,6 +1,5 @@
 import type { KeyboardEvent } from 'react';
 
-/** Move focus and activate the matching tab in a single-select tab list. */
 export function navigateTabs(event: KeyboardEvent<HTMLDivElement>) {
   const list = event.currentTarget;
   const vertical = list.getAttribute('aria-orientation') === 'vertical';

@@ -2,8 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Hero } from '@/components/home/Hero';
 import { useSeo } from '@/hooks/useSeo';
 
-// Below-the-fold sections are their own chunk so the first screen never waits
-// for them. The import starts after the hero has had a chance to paint.
 const HomeSections = lazy(() => import('@/components/home/HomeSections'));
 
 export default function HomePage() {
@@ -22,7 +20,6 @@ export default function HomePage() {
       setSectionsRequested(true);
       setMountAll(true);
     };
-    // A deep link needs its anchor target in the DOM, so render everything.
     if (window.location.hash) mountRest();
     window.addEventListener('sara:home-mount-rest', mountRest);
     return () => window.removeEventListener('sara:home-mount-rest', mountRest);

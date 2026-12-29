@@ -57,7 +57,6 @@ export default function HelpPage() {
         description="Sāra is a fictional café. You can try the shop, but no money changes hands and nothing ships."
       />
 
-      {/* Quick facts */}
       <section aria-label="Quick answers" className="pb-4 pt-12 sm:pt-14 lg:pt-16">
         <div className="wrap grid gap-6 md:grid-cols-3 lg:gap-12">
           {QUICK_FACTS.map((fact, index) => (
@@ -81,7 +80,6 @@ export default function HelpPage() {
         </div>
       </section>
 
-      {/* FAQ + contact */}
       <section aria-labelledby="faq-heading" className="py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
@@ -89,7 +87,6 @@ export default function HelpPage() {
               <h2 id="faq-heading" className="display mt-4 text-[clamp(2.5rem,4.6vw,4.1rem)]">
                 Frequently asked questions
               </h2>
-
 
               <div className="receipt-note mt-8 border border-line bg-surface p-5 sm:p-6">
                 <p className="eyebrow text-muted">Sāra Coffee</p>
