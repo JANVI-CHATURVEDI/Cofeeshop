@@ -16,8 +16,8 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-espresso text-ivory">
       <div className="wrap relative z-10 border-b border-ivory/12 pt-16 pb-14 sm:pt-20 lg:pt-24">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr] lg:gap-10 xl:gap-16">
-          <div>
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr] lg:gap-10 xl:gap-16">
+          <div className="md:col-start-1 md:row-start-1">
             <Logo className="text-ivory" />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ivory/70">
               Small-batch Indian coffee, roasted slowly in Bengaluru. We buy fewer lots, know each one by name, and
@@ -30,7 +30,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Shop">
+          <nav aria-label="Shop" className="md:col-start-1 md:row-start-2 lg:col-start-auto lg:row-start-auto">
             <p className="eyebrow text-ivory/45">Shop</p>
             <ul className="mt-4 flex flex-col">
               {CATEGORY_ORDER.map((category) => (
@@ -46,7 +46,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Explore">
+          <nav aria-label="Explore" className="md:col-start-2 md:row-start-2 lg:col-start-auto lg:row-start-auto">
             <p className="eyebrow text-ivory/45">Explore</p>
             <ul className="mt-4 flex flex-col">
               {exploreLinks.map((link) => (
@@ -62,7 +62,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="md:col-start-2 md:row-start-1 lg:col-start-auto lg:row-start-auto">
             <p className="eyebrow text-ivory/45">Visit the roastery</p>
             <address className="mt-4 not-italic">
               <p className="font-serif text-[1.7rem] leading-[1.15] text-ivory">
@@ -76,28 +76,30 @@ export function Footer() {
                 7:30 am – 9:00 pm
               </p>
             </address>
-            <a
-              href="mailto:hello@saracoffee.example"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-ivory/78 underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ivory"
-            >
-              <Mail size={15} aria-hidden="true" />
-              hello@saracoffee.example
-            </a>
-            <Link to="/help" className="link-line mt-3 w-fit whitespace-nowrap text-ivory/70 hover:text-ivory">
-              Questions? Start here
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
+            <div className="mt-5 flex flex-col items-start gap-3">
+              <a
+                href="mailto:hello@saracoffee.example"
+                className="inline-flex min-h-11 items-center gap-2 text-sm text-ivory/78 underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ivory"
+              >
+                <Mail size={15} aria-hidden="true" />
+                hello@saracoffee.example
+              </a>
+              <Link to="/help" className="link-line w-fit whitespace-nowrap text-ivory/70 hover:text-ivory">
+                Questions? Start here
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
 
       <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-        <p className="mt-2 text-center font-serif text-[25vw] leading-[0.68] tracking-[-0.02em] text-ivory/[0.075]">
+        <p className="-mb-[0.19em] mt-4 text-center font-serif text-[25vw] leading-[1.1] tracking-[-0.02em] text-ivory/[0.075]">
           SĀRA
         </p>
       </div>
 
-      <div className="wrap relative z-10 flex flex-col gap-3 border-t border-ivory/12 py-6 text-[11px] leading-relaxed text-ivory/45 sm:flex-row sm:items-center sm:justify-between">
+      <div className="wrap relative z-10 flex flex-col gap-3 border-t border-ivory/12 py-6 pr-16 text-[11px] leading-relaxed text-ivory/45 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
         <p>© 2026 Sāra Coffee Roasters. Fictional brand — portfolio concept.</p>
         <p className="max-w-xl sm:text-right">
           Photography via Unsplash, Pexels &amp; StockSnap, plus original project artwork. No real orders, payments or
