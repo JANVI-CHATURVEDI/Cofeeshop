@@ -1,10 +1,10 @@
 # Sāra Coffee Roasters
 
-[Visit the live site](https://cofeeshop-kappa.vercel.app/) · [Browse the shop](https://cofeeshop-kappa.vercel.app/shop) · [Read the journal](https://cofeeshop-kappa.vercel.app/journal)
+[Visit the live site](https://sara-roasters.vercel.app/) · [Browse the shop](https://sara-roasters.vercel.app/shop) · [Read the journal](https://sara-roasters.vercel.app/journal)
 
 Sāra is a fictional coffee shop in Bengaluru. Pick a bag of Indian coffee, choose a grind for your brewer and follow a timed recipe. Or skip the brewing and put a jaggery cappuccino and a butter croissant in your bag.
 
-[![Sāra homepage with illustrated coffee beans, taped café photographs and handwritten lettering](docs/redesign/home.jpg)](https://cofeeshop-kappa.vercel.app/)
+[![Sāra homepage with illustrated coffee beans, taped café photographs and handwritten lettering](docs/redesign/home.jpg)](https://sara-roasters.vercel.app/)
 
 **This is an interactive storefront demo.** Use made-up details at checkout. Profiles, orders, saved items and the bag stay in the current browser. Sign-in is simulated. The site takes no payments, sends no order emails and ships no goods.
 
