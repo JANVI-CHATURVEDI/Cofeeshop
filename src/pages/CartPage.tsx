@@ -18,7 +18,7 @@ export default function CartPage() {
   useSeo({
     title: 'Your Bag',
     description:
-      'Review the pieces in your Sāra bag, adjust quantities and customisations, apply a promo code and continue to a demo checkout. No real payment is taken.',
+      'Review the items in your Sāra bag, adjust quantities and customisations, apply a promo code and continue to a demo checkout. No real payment is taken.',
   });
 
   const items = useCartStore((state) => state.items);
@@ -38,26 +38,9 @@ export default function CartPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Your bag · Step 1 of 2"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Bag' }]}
-        title={
-          items.length ? (
-            <>
-              Your bag, <em className="italic text-accent">almost ready.</em>
-            </>
-          ) : (
-            <>
-              Your bag is <em className="italic text-accent">waiting.</em>
-            </>
-          )
-        }
-        description={
-          <p>
-            {items.length
-              ? `${totals.itemCount} ${totals.itemCount === 1 ? 'piece' : 'pieces'} set aside for you. Nothing is charged until you complete the demo checkout — and nothing is ever really charged.`
-              : 'Nothing in here yet. Explore single-estate coffee, brew-bar classics, bakery and tools for the morning ritual.'}
-          </p>
-        }
+        title="Your bag"
+        description={items.length ? <p>{totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'} · Demo checkout only. No payment will be taken.</p> : null}
       />
 
       <section aria-label="Bag contents" className="pb-24 pt-10 sm:pt-12 lg:pb-32 lg:pt-14">
@@ -97,7 +80,7 @@ export default function CartPage() {
                           : 'Complimentary standard delivery unlocked'}
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-muted">
-                        Standard delivery is ₹79, or free on payable goods over ₹999. Sample policy.
+                        Standard delivery is ₹79, or free on orders over ₹999.
                       </p>
                     </div>
                   </div>
@@ -112,7 +95,7 @@ export default function CartPage() {
                       <div>
                         <p className="eyebrow text-muted">One more thing?</p>
                         <h2 className="mt-2 font-serif text-[1.9rem] leading-none sm:text-[2.2rem]">
-                          A little something <em className="italic text-accent">extra.</em>
+                          Add to your order
                         </h2>
                       </div>
                     </div>
@@ -157,15 +140,15 @@ export default function CartPage() {
 
               <aside className="lg:col-span-5 xl:col-span-4" aria-label="Order summary">
                 <div className="lg:sticky lg:top-28">
-                  <div className="border border-line bg-surface p-5 sm:p-7">
+                  <div className="receipt-note border border-line bg-bg p-5 sm:p-7">
                     <h2 className="font-serif text-[2rem] leading-none">Order summary</h2>
-                    <p className="mt-1.5 text-xs text-muted">Prices include GST. Sample totals only.</p>
+                    <p className="mt-1.5 text-xs text-muted">Prices include GST.</p>
 
                     <CouponForm className="mt-6" />
 
                     <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
                       <div className="flex items-center justify-between gap-4">
-                        <dt className="text-muted">Subtotal ({totals.itemCount} {totals.itemCount === 1 ? 'piece' : 'pieces'})</dt>
+                        <dt className="text-muted">Subtotal ({totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'})</dt>
                         <dd className="font-semibold tabular-nums">{formatINR(totals.subtotal)}</dd>
                       </div>
                       {totals.discount > 0 && (
@@ -198,7 +181,7 @@ export default function CartPage() {
                       <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                     <Link to="/shop" className="btn btn-outline mt-2.5 w-full">
-                      Add more pieces
+                      Add more items
                     </Link>
 
                     <p className="mt-4 flex items-start justify-center gap-2 text-center text-[11px] leading-relaxed text-muted">

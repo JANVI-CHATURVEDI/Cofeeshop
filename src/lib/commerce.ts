@@ -18,30 +18,30 @@ export const CATEGORY_META: Record<
   coffee: {
     label: 'Coffee Beans',
     shortLabel: 'Coffee',
-    description: 'Single-estate lots and house blends, roasted to order in small batches.',
+    description: 'We roast on Tuesdays and Fridays. Choose whole beans or tell us how you make your coffee and we’ll grind it for you.',
     image: 'beans-macro',
     imageAlt: 'Close-up of freshly roasted coffee beans',
   },
   'brew-bar': {
-    label: 'Brew Bar',
-    shortLabel: 'Brew bar',
-    description: 'The drinks we make behind the counter, with every detail in your hands.',
+    label: 'Drinks',
+    shortLabel: 'Drinks',
+    description: 'A tumbler of filter coffee, a frothy cappuccino or something cold? Here’s what we’re pouring.',
     image: 'signature-latte',
     imageAlt: 'A freshly poured latte with leaf-pattern latte art',
   },
   bakery: {
     label: 'Bakery',
     shortLabel: 'Bakery',
-    description: 'Butter-forward, not-too-sweet things baked to sit beside a cup.',
+    description: 'Our croissants take three days to make. The cardamom buns rarely last the morning.',
     image: 'butter-croissant',
     imageAlt: 'Golden butter croissants dusted with flour',
   },
   tools: {
-    label: 'Brewing Tools',
+    label: 'Cups & Kits',
     shortLabel: 'Tools',
-    description: 'Quiet, durable objects for the morning ritual — nothing you have to replace.',
-    image: 'copper-kettle',
-    imageAlt: 'A warm copper gooseneck kettle for slow pour-over brewing',
+    description: 'The pour-over kit we use at the bar and our favourite cups, made here in Bengaluru.',
+    image: 'brew-kit',
+    imageAlt: 'Glass pour-over drippers and servers',
   },
 };
 
@@ -55,14 +55,14 @@ export const DELIVERY_METHODS: DeliveryMethod[] = [
   {
     id: 'standard',
     name: 'Standard delivery',
-    description: 'Roasted and packed on the next roast day, then on its way.',
+    description: 'We pack coffee on the next roast day.',
     price: STANDARD_DELIVERY_FEE,
     eta: '3–5 working days',
   },
   {
     id: 'express',
     name: 'Express delivery',
-    description: 'Priority dispatch by courier for when the tin is already empty.',
+    description: 'We send your order by express courier.',
     price: EXPRESS_DELIVERY_FEE,
     eta: '1–2 working days',
   },
@@ -71,7 +71,7 @@ export const DELIVERY_METHODS: DeliveryMethod[] = [
 const COUPONS: Coupon[] = [
   {
     code: 'WELCOME15',
-    label: 'Welcome to Sāra — 15% off your first bag',
+    label: '15% off your first order',
     percent: 15,
     minSubtotal: 500,
   },

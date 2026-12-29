@@ -1,3 +1,4 @@
+import { Doodle } from '@/components/ui/Doodle';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
@@ -20,7 +21,7 @@ export function Breadcrumbs({ items, className, tone = 'default' }: BreadcrumbsP
     <nav aria-label="Breadcrumb" className={cn('min-w-0', className)}>
       <ol
         className={cn(
-          'flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-bold uppercase tracking-[0.16em]',
+          'flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium',
           light ? 'text-ivory/55' : 'text-muted',
         )}
       >
@@ -50,32 +51,39 @@ export function Breadcrumbs({ items, className, tone = 'default' }: BreadcrumbsP
 }
 
 interface PageIntroProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   crumbs?: Crumb[];
   children?: ReactNode;
   aside?: ReactNode;
+  photo?: string;
   className?: string;
 }
 
-export function PageIntro({ eyebrow, title, description, crumbs, children, aside, className }: PageIntroProps) {
+export function PageIntro({ eyebrow, title, description, crumbs, children, aside, photo, className }: PageIntroProps) {
   return (
-    <section className={cn('relative overflow-hidden border-b border-line bg-surface/65', className)}>
-      <div className="wrap relative pb-12 pt-32 sm:pb-16 sm:pt-36 lg:pb-18 lg:pt-40">
-        {crumbs && <Breadcrumbs items={crumbs} className="mb-8 sm:mb-10" />}
-        <div className="flex flex-col gap-6 border-t border-line pt-7 sm:pt-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-8">
-            <p className="eyebrow text-accent">{eyebrow}</p>
-            <h1 className="display mt-4 text-[clamp(2.9rem,6.8vw,6.2rem)]">{title}</h1>
-          </div>
-          {(description || aside) && (
-            <div className="max-w-[410px] text-[14.5px] leading-[1.78] text-muted lg:col-span-4 lg:justify-self-end lg:pb-1">
-              {description}
-              {aside}
+    <section className={cn('page-intro border-b border-line', className)}>
+      <div className="pt-[65px] lg:pt-[81px]">
+        {photo ? (
+          <div className="relative isolate flex min-h-[265px] items-end overflow-hidden bg-forest text-white md:min-h-[360px]">
+            <img src={`/images/${photo}-1280.webp`} className="absolute inset-0 -z-20 h-full w-full object-cover" alt="" fetchPriority="high" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
+            <div className="wrap relative py-9 md:py-12">
+              <Doodle kind="cup" className="page-cup" />
+              <Doodle kind="heart" className="page-heart" />
+              <h1 className="display text-[clamp(2.8rem,5.2vw,5.5rem)]">{title}</h1>
+              <div className="mt-4 max-w-2xl text-base sm:text-lg">{description}{aside}</div>
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="wrap py-9 text-center lg:py-12">
+            {crumbs && <Breadcrumbs items={crumbs} className="sr-only focus-within:not-sr-only" />}
+            {eyebrow && <p className="mb-3 text-sm text-muted">{eyebrow}</p>}
+            <h1 className="display text-[clamp(2.6rem,4.2vw,4.2rem)]">{title}</h1>
+            {(description || aside) && <div className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">{description}{aside}</div>}
+          </div>
+        )}
         {children}
       </div>
     </section>

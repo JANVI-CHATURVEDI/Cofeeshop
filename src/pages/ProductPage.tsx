@@ -34,11 +34,11 @@ import { useAddToBag, useToggleWishlist } from '@/hooks/useCommerceActions';
 import { useSeo } from '@/hooks/useSeo';
 import { useWishlistStore } from '@/store/wishlistStore';
 
-const STORY_HEADINGS: Record<Product['type'], { lead: string; em: string }> = {
-  beans: { lead: 'From the hills,', em: 'to your cup.' },
-  drink: { lead: 'Made at the bar,', em: 'your way.' },
-  food: { lead: 'Baked this morning,', em: 'gone by noon.' },
-  tool: { lead: 'Made to be used,', em: 'not admired.' },
+const STORY_HEADINGS: Record<Product['type'], string> = {
+  beans: 'Roaster’s notes',
+  drink: 'How we make it',
+  food: 'In the bakery',
+  tool: 'About this piece',
 };
 
 const PERKS = [
@@ -55,7 +55,7 @@ export default function ProductPage() {
     title: product ? `${product.name} — ${CATEGORY_META[product.category].label}` : 'Product not found',
     description: product
       ? `${product.tagline} ${product.description}`.slice(0, 158)
-      : 'The piece you were looking for could not be found.',
+      : 'The item you were looking for could not be found.',
     image: product ? `/images/${product.images[0].name}-1280.webp` : undefined,
     type: 'product',
   });
@@ -117,7 +117,7 @@ function ProductDetail({ product }: { product: Product }) {
 
   return (
     <>
-      <div className="wrap pt-28 sm:pt-36 lg:pt-40">
+      <div className="wrap pt-20 lg:pt-28">
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
@@ -128,11 +128,11 @@ function ProductDetail({ product }: { product: Product }) {
         />
       </div>
 
-      <section aria-labelledby="product-heading" className="pb-16 pt-6 sm:pt-8 lg:pb-20 lg:pt-9">
+      <section aria-labelledby="product-heading" className="pb-16 pt-4 lg:pb-20 lg:pt-6">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
           {/* Gallery */}
-          <div className="grid gap-3 sm:grid-cols-[82px_minmax(0,1fr)] lg:col-span-7 xl:grid-cols-[92px_minmax(0,1fr)]">
-            <div className="order-2 flex gap-2.5 sm:order-1 sm:flex-col">
+          <div className="grid self-start gap-3 lg:sticky lg:top-24 lg:col-span-6">
+            <div className="order-2 flex gap-2.5 items-center">
               {product.images.map((img, index) => (
                 <button
                   key={img.name}
@@ -141,7 +141,7 @@ function ProductDetail({ product }: { product: Product }) {
                   aria-label={`Show image ${index + 1} of ${product.images.length}: ${img.alt}`}
                   aria-pressed={activeImage === index}
                   className={cn(
-                    'relative aspect-square w-[72px] shrink-0 overflow-hidden border bg-surface2 transition-all duration-300 sm:aspect-[4/5] sm:w-full',
+                    'relative rounded-lg aspect-square w-[72px] shrink-0 overflow-hidden border bg-surface2 transition-all duration-300 sm:w-[82px]',
                     activeImage === index
                       ? 'border-fg opacity-100'
                       : 'border-transparent opacity-55 hover:opacity-100',
@@ -150,12 +150,12 @@ function ProductDetail({ product }: { product: Product }) {
                   <ResponsiveImage name={img.name} alt="" sizes="96px" />
                 </button>
               ))}
-              <span className="ml-auto hidden self-end text-[10px] font-bold uppercase tracking-[0.16em] text-muted sm:ml-0 sm:block sm:text-center">
+              <span className="ml-auto hidden self-end text-[10px] font-bold uppercase tracking-[0.16em] text-muted sm:block sm:text-center">
                 {String(activeImage + 1).padStart(2, '0')} / {String(product.images.length).padStart(2, '0')}
               </span>
             </div>
 
-            <div className="relative order-1 aspect-[4/5] overflow-hidden bg-surface2 sm:order-2">
+            <div className="product-print relative order-1 aspect-[6/5] overflow-hidden bg-surface2 lg:aspect-square">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={image.name}
@@ -185,16 +185,7 @@ function ProductDetail({ product }: { product: Product }) {
                     Limited lot
                   </span>
                 )}
-                {product.badges.includes('bestseller') && (
-                  <span className="bg-espresso px-3 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-ivory">
-                    Bestseller
-                  </span>
-                )}
-                {product.badges.includes('new') && (
-                  <span className="bg-caramel px-3 py-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-espresso">
-                    New
-                  </span>
-                )}
+
               </div>
 
               <button
@@ -202,7 +193,7 @@ function ProductDetail({ product }: { product: Product }) {
                 onClick={() => toggleWishlist(product.id)}
                 aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
                 aria-pressed={saved}
-                className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center border border-line bg-bg/92 text-fg shadow-[0_6px_18px_rgba(20,12,8,0.12)] transition-all duration-300 hover:border-fg hover:bg-bg active:scale-95"
+                className="absolute rounded-full right-4 top-4 z-10 flex h-11 w-11 items-center justify-center border border-line bg-bg/92 text-fg shadow-[0_6px_18px_rgba(20,12,8,0.12)] transition-all duration-300 hover:border-fg hover:bg-bg active:scale-95"
               >
                 <Heart
                   size={19}
@@ -212,15 +203,13 @@ function ProductDetail({ product }: { product: Product }) {
                 />
               </button>
 
-              <p className="pointer-events-none absolute bottom-4 left-4 right-4 hidden text-[10.5px] leading-relaxed text-ivory/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] sm:block">
-                {image.alt} · sample image
-              </p>
+
             </div>
           </div>
 
           {/* Buy box */}
-          <div className="lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] font-bold uppercase tracking-[0.17em] text-muted">
+          <div className="lg:col-span-6">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted">
               <Link to={`/shop?category=${product.category}`} className="text-accent transition-colors hover:text-fg">
                 {category.label}
               </Link>
@@ -238,43 +227,31 @@ function ProductDetail({ product }: { product: Product }) {
               )}
             </div>
 
-            <h1 id="product-heading" className="display mt-3 text-[clamp(2.9rem,5vw,4.5rem)]">
+            <h1 id="product-heading" className="display mt-3 text-[clamp(2.7rem,4.7vw,4.3rem)]">
               {product.name}
             </h1>
-            <p className="mt-3 font-serif text-[1.45rem] italic leading-[1.25] text-fg/75 sm:text-[1.65rem]">
-              {product.tagline}
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <StarRating rating={product.rating} size={14} showValue />
-              <a
-                href="#reviews"
-                className="min-h-8 text-xs text-muted underline decoration-line underline-offset-4 transition-colors hover:text-fg"
-              >
-                {reviewCount} sample {reviewCount === 1 ? 'review' : 'reviews'}
-              </a>
-              <span className="info-dot text-muted" />
-              <span className={cn('text-xs font-semibold', product.inStock ? 'text-accent' : 'text-muted')}>
-                {product.inStock ? 'In stock · roasted to order' : 'Sold out'}
+            <div className="mt-3">
+              <span className={cn('text-sm font-bold', product.inStock ? 'text-accent' : 'text-muted')}>
+                {product.inStock ? (product.type === 'beans' ? 'Roasted to order' : 'In stock') : 'Sold out'}
               </span>
             </div>
 
             <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-y border-line py-4">
-              <p className="font-serif text-[2.5rem] leading-none tabular-nums">{formatINR(unitPrice)}</p>
+              <p className="font-serif text-[1.8rem] leading-none tabular-nums">{formatINR(unitPrice)}</p>
               <p className="text-xs text-muted">
-                {hasCustomPrice ? 'for your selection' : product.type === 'beans' ? 'per 250 g bag' : 'incl. all options'}
+                {hasCustomPrice ? 'for your selection' : product.type === 'beans' ? 'per 250 g bag' : ''}
               </p>
             </div>
 
-            <p className="mt-5 text-[15px] leading-[1.8] text-fg/82">{product.description}</p>
+            <p className="mt-5 text-[17px] leading-[1.65] text-fg/90">{product.description}</p>
 
             {product.notes && product.notes.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-[9.5px] font-bold uppercase tracking-[0.17em] text-muted">Tasting notes</span>
+                <span className="mr-1 text-sm text-muted">Tasting notes</span>
                 {product.notes.map((note) => (
                   <span
                     key={note}
-                    className="inline-flex min-h-8 items-center border border-line px-3 py-1 text-[11px] font-semibold text-fg"
+                    className="inline-flex min-h-8 rounded-full items-center bg-surface px-3 py-1 text-sm font-semibold text-fg"
                   >
                     {note}
                   </span>
@@ -289,7 +266,7 @@ function ProductDetail({ product }: { product: Product }) {
             )}
 
             <div className="mt-6 border-y border-line py-4">
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">Your selection</p>
+              <p className="text-sm text-muted">Your selection</p>
               <p className="mt-1 text-[13.5px] font-medium leading-relaxed text-fg">
                 {describeOptions(product, selected)}
               </p>
@@ -333,7 +310,7 @@ function ProductDetail({ product }: { product: Product }) {
                   <perk.icon size={17} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
                   <div>
                     <p className="text-[13px] font-semibold leading-snug text-fg">{perk.title}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-muted">{perk.body} Sample policy.</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted">{perk.body}</p>
                   </div>
                 </li>
               ))}
@@ -346,9 +323,8 @@ function ProductDetail({ product }: { product: Product }) {
       <section aria-labelledby="story-heading" className="border-t border-line bg-surface py-16 sm:py-20 lg:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-6 xl:col-span-6">
-            <p className="eyebrow text-muted">The story</p>
-            <h2 id="story-heading" className="display mt-4 text-[clamp(2.5rem,4.6vw,4.4rem)]">
-              {heading.lead} {heading.em}
+            <h2 id="story-heading" className="section-title">
+              {heading}
             </h2>
             <p className="mt-6 text-[17px] font-light leading-[1.7] text-fg sm:text-[19px]">{product.story}</p>
             {product.origin && (
@@ -377,7 +353,7 @@ function ProductDetail({ product }: { product: Product }) {
 
           <Reveal delay={0.08} className="lg:col-span-6">
             <div className="border border-line bg-bg p-6 sm:p-8">
-              <p className="eyebrow text-muted">The fine print</p>
+              <p className="eyebrow text-muted">Details</p>
               <dl className="mt-5 divide-y divide-line border-y border-line">
                 {product.details.map((row) => (
                   <div key={row.label} className="grid gap-1 py-3.5 sm:grid-cols-[148px_1fr] sm:gap-5">
@@ -410,7 +386,7 @@ function ProductDetail({ product }: { product: Product }) {
               )}
               <p className="mt-6 flex items-start gap-2 text-[11px] leading-relaxed text-muted">
                 <Check size={13} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
-                Sample product information for a fictional brand. Always check real-world packaging for allergens.
+                For allergens, check the product packaging.
               </p>
             </div>
           </Reveal>
@@ -421,9 +397,8 @@ function ProductDetail({ product }: { product: Product }) {
             <Reveal>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="eyebrow text-muted">Brew it at home</p>
-                  <h3 className="mt-3 font-serif text-[2.2rem] leading-none sm:text-[2.7rem]">
-                    Starting recipes for <em className="italic text-accent">{product.name}.</em>
+                      <h3 className="mt-3 font-serif text-[2.2rem] leading-none sm:text-[2.7rem]">
+                    Brew recipes
                   </h3>
                 </div>
                 <p className="max-w-xs text-xs leading-relaxed text-muted sm:text-right">
@@ -463,13 +438,13 @@ function ProductDetail({ product }: { product: Product }) {
       </section>
 
       {/* Reviews */}
-      <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <details id="reviews" className="wrap group scroll-mt-24 py-7">
+        <summary className="flex items-center justify-between font-semibold">
+          Sample reviews ({reviewCount})
+          <span aria-hidden="true" className="text-xl group-open:rotate-45">+</span>
+        </summary>
+        <div className="mt-7 grid gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-4">
-            <p className="eyebrow text-muted">Sample reviews</p>
-            <h2 id="reviews-heading" className="display mt-4 text-[clamp(2.5rem,4.4vw,4.1rem)]">
-              What the regulars <em className="italic text-accent">say.</em>
-            </h2>
             <div className="mt-7 flex items-end gap-5 border-y border-line py-6">
               <p className="font-serif text-[4.4rem] leading-[0.8] tabular-nums">{product.rating.toFixed(1)}</p>
               <div className="pb-1">
@@ -497,8 +472,7 @@ function ProductDetail({ product }: { product: Product }) {
               ))}
             </div>
             <p className="mt-6 text-xs leading-relaxed text-muted">
-              These reviews are fictional sample content written for this portfolio project. They are not verified
-              purchases or real customer endorsements.
+              These examples are fictional.
             </p>
           </Reveal>
 
@@ -519,7 +493,7 @@ function ProductDetail({ product }: { product: Product }) {
                           <div>
                             <p className="text-sm font-semibold leading-tight text-fg">{review.author}</p>
                             <p className="mt-0.5 text-[11px] text-muted">
-                              Sample reviewer · {formatDate(review.date)}
+                              {formatDate(review.date)}
                             </p>
                           </div>
                         </div>
@@ -539,16 +513,15 @@ function ProductDetail({ product }: { product: Product }) {
             </ul>
           </div>
         </div>
-      </section>
+      </details>
 
       {/* Related */}
       <section aria-labelledby="related-heading" className="border-t border-line bg-surface py-16 sm:py-20 lg:py-24">
         <div className="wrap">
           <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
             <div>
-              <p className="eyebrow text-muted">Pairs well with</p>
-              <h2 id="related-heading" className="display mt-4 text-[clamp(2.5rem,4.6vw,4.3rem)]">
-                One more thing for <em className="italic text-accent">the table.</em>
+              <h2 id="related-heading" className="section-title">
+                You might also like
               </h2>
             </div>
             <Link to="/shop" className="link-line w-fit shrink-0">
@@ -566,7 +539,7 @@ function ProductDetail({ product }: { product: Product }) {
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7">
             <Link to="/shop" className="inline-flex min-h-11 items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.16em] text-fg transition-colors hover:text-accent">
               <ArrowLeft size={14} aria-hidden="true" />
-              All pieces
+              All items
             </Link>
             <Link
               to={`/shop?category=${product.category}`}

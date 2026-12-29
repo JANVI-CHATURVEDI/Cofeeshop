@@ -1,3 +1,4 @@
+import { Doodle } from '@/components/ui/Doodle';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
@@ -13,11 +14,10 @@ import {
 } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
-import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { CATEGORY_META, CATEGORY_ORDER } from '@/lib/commerce';
 import { loadMobileMenu, loadSearchOverlay } from '@/lib/overlayLoaders';
 import { products } from '@/data/products';
-import { cn } from '@/lib/utils';
+import { cn, formatINR } from '@/lib/utils';
 import { useScrolled } from '@/hooks/useScrolled';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
@@ -26,6 +26,11 @@ import { useAuthStore } from '@/store/authStore';
 
 const PRIMARY_LINKS = [
   { to: '/shop', label: 'Shop' },
+  { to: '/shop?category=coffee', label: 'Coffee Beans' },
+  { to: '/shop?category=brew-bar', label: 'Drinks' },
+  { to: '/shop?category=bakery', label: 'Bakery' },
+  { to: '/shop?category=tools', label: 'Cups & Kits' },
+  { to: '/#visit', label: 'Opening Hours' },
   { to: '/story', label: 'Our Story' },
   { to: '/journal', label: 'Journal' },
 ];
@@ -36,9 +41,6 @@ const SearchOverlay = lazy(() => loadSearchOverlay().then((module) => ({ default
 export function Header() {
   const location = useLocation();
   const scrolled = useScrolled(36);
-  const isHome = location.pathname === '/';
-  const transparent = isHome && !scrolled;
-
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuMounted, setMenuMounted] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -59,6 +61,7 @@ export function Header() {
   const cartCount = useCartStore((state) =>
     state.items.reduce((count, item) => count + item.quantity, 0),
   );
+  const subtotal = useCartStore(state => state.items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0));
   const openCart = useCartStore((state) => state.openCart);
   const wishlistCount = useWishlistStore((state) => state.ids.length);
   const theme = useUIStore((state) => state.theme);
@@ -79,32 +82,24 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  const iconButtonTone = transparent ? 'text-ivory' : 'text-fg';
-
   return (
     <>
-      <header
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-colors duration-500',
-          transparent ? 'text-ivory' : 'text-fg',
-        )}
-      >
-        <AnnouncementBar collapsed={scrolled} />
-        <div
-          className={cn(
-            'border-b transition-[background-color,border-color,backdrop-filter] duration-500',
-            transparent ? 'border-ivory/12 bg-espresso/20 backdrop-blur-[2px]' : 'border-line bg-bg/96 backdrop-blur-md',
-          )}
-        >
-          <div className="wrap flex h-16 items-center justify-between gap-5 lg:h-20">
-            <Logo className="relative z-10 shrink-0" />
-
-            <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex xl:gap-12">
+      <header data-scrolled={scrolled} className="cafe-header fixed inset-x-0 top-0 z-50 bg-forest text-[#fff4e8]">
+        <div className="border-b border-white/10">
+          <div className="wrap cafe-head flex h-16 items-center justify-between lg:h-20">
+            <div className="masthead flex items-center gap-2"><Logo /><Doodle kind="flower" className="logo-flower" /></div>
+            <nav aria-label="Primary" className="cafe-links hidden items-center lg:flex">
               {PRIMARY_LINKS.map((link) =>
                 link.label === 'Shop' ? (
                   <div
                     key={link.to}
                     className="group relative"
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape') {
+                        event.currentTarget.querySelector('a')?.focus();
+                        setShopMenuOpen(false);
+                      }
+                    }}
                     onMouseEnter={() => setShopMenuOpen(true)}
                     onMouseLeave={() => setShopMenuOpen(false)}
                     onFocusCapture={() => setShopMenuOpen(true)}
@@ -129,11 +124,11 @@ export function Header() {
                     </NavLink>
                     <div
                       className={cn(
-                        'absolute left-1/2 top-full z-50 w-[580px] -translate-x-1/2 pt-5 transition-[opacity,visibility] duration-300',
+                        'absolute -left-5 top-full z-50 w-[580px] pt-5 transition-[opacity,visibility] duration-300',
                         shopMenuOpen ? 'visible opacity-100' : 'invisible opacity-0',
                       )}
                     >
-                      <div className="grid grid-cols-[1fr_210px] gap-7 border border-line bg-bg p-6 text-fg shadow-[0_28px_70px_rgba(20,12,8,0.22)]">
+                      <div className="grid max-h-[calc(100dvh-90px)] overflow-y-auto grid-cols-[1fr_210px] gap-7 border border-line bg-bg p-6 text-fg shadow-[0_28px_70px_rgba(20,12,8,0.22)]">
                         <div>
                           <p className="eyebrow mb-4 text-muted">Shop by category</p>
                           <ul className="divide-y divide-line">
@@ -170,7 +165,7 @@ export function Header() {
                         </div>
                         <Link
                           to="/shop/winter-bloom"
-                          className="group/feature block bg-butter p-3 text-espresso"
+                          className="group/feature block self-start rounded-lg bg-butter p-3 text-espresso"
                         >
                           <div className="relative aspect-[4/3] overflow-hidden">
                             <ResponsiveImage
@@ -183,13 +178,9 @@ export function Header() {
                               Limited lot
                             </span>
                           </div>
-                          <p className="mt-3 text-[9.5px] font-bold uppercase tracking-[0.18em] text-bronze">
-
-                            Winter 2026 · 240 bags
-                          </p>
-                          <p className="mt-1 font-serif text-[1.6rem] leading-none">Winter Bloom</p>
+                          <p className="mt-3 font-display text-[1.5rem] leading-none">Winter Bloom</p>
                           <span className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em]">
-                            Discover the lot
+                            Shop this coffee
                             <ArrowUpRight size={12} aria-hidden="true" />
                           </span>
                         </Link>
@@ -197,14 +188,15 @@ export function Header() {
                     </div>
                   </div>
                 ) : (
-                  <NavLink key={link.to} to={link.to} className="nav-link">
+                  <Link key={link.to} to={link.to} className="nav-link">
                     {link.label}
-                  </NavLink>
+                  </Link>
                 ),
               )}
+              <Link to="/#brew-compass" className="nav-link">Brew Guide</Link>
             </nav>
 
-            <div className={cn('flex items-center gap-0.5', iconButtonTone)}>
+            <div className="utilities flex items-center gap-0.5">
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -222,7 +214,7 @@ export function Header() {
                 onPointerEnter={() => void loadSearchOverlay()}
                 aria-label="Search the shop"
                 title="Search"
-                className="icon-btn hidden sm:inline-flex"
+                className="icon-btn search-trigger"
               >
                 <Search size={19} aria-hidden="true" />
               </button>
@@ -230,9 +222,9 @@ export function Header() {
                 to="/account"
                 aria-label={user ? `Account — signed in as ${user.name}` : 'Account — sign in'}
                 title="Account"
-                className="icon-btn relative hidden lg:inline-flex"
+                className="account-link hidden lg:inline-flex items-center rounded-full border border-current gap-2 px-5 h-11 relative ml-3"
               >
-                <UserRound size={19} aria-hidden="true" />
+                <UserRound size={19} aria-hidden="true" /> Account
                 {user && (
                   <span className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-caramel" aria-hidden="true" />
                 )}
@@ -241,7 +233,7 @@ export function Header() {
                 to="/wishlist"
                 aria-label={`Wishlist, ${wishlistCount} ${wishlistCount === 1 ? 'item' : 'items'}`}
                 title="Wishlist"
-                className="icon-btn relative hidden lg:inline-flex"
+                className="icon-btn relative hidden lg:inline-flex lg:order-first"
               >
                 <Heart size={19} aria-hidden="true" />
                 {wishlistCount > 0 && (
@@ -255,17 +247,11 @@ export function Header() {
                 onClick={openCart}
                 aria-label={`Open bag, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
                 title="Your bag"
-                className="icon-btn relative"
+                className="icon-btn relative lg:ml-3 lg:w-auto lg:rounded-full lg:bg-[#fff4e8] lg:px-5 lg:text-forest"
               >
-                <ShoppingBag size={19} aria-hidden="true" />
-                {cartCount > 0 && (
-                  <span
-                    key={cartCount}
-                    className="badge-pop absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-caramel px-1 text-[9.5px] font-bold leading-none text-espresso"
-                  >
-                    {cartCount}
-                  </span>
-                )}
+                <ShoppingBag size={20} aria-hidden="true" />
+                <span className="ml-2 hidden text-sm font-semibold lg:inline"><span className="bag-price">{formatINR(subtotal)} </span>({cartCount})</span>
+                {cartCount > 0 && <span className="absolute right-0 top-0 bg-fg px-1 text-xs text-bg lg:hidden">{cartCount}</span>}
               </button>
               <button
                 type="button"
@@ -275,7 +261,7 @@ export function Header() {
                 aria-label="Open menu"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
-                className="icon-btn lg:hidden"
+                className="icon-btn menu-trigger lg:hidden"
               >
                 <Menu size={21} aria-hidden="true" />
               </button>

@@ -13,7 +13,7 @@ export function Seal({
   tone = 'current',
 }: SealProps) {
   const id = useId().replace(/:/g, '');
-  const color = tone === 'ivory' ? '#f4eee2' : tone === 'espresso' ? '#1a100b' : 'currentColor';
+  const color = tone === 'ivory' ? '#ffffff' : tone === 'espresso' ? '#1a100b' : 'currentColor';
 
   return (
     <svg

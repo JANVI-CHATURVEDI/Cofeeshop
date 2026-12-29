@@ -35,27 +35,13 @@ export default function JournalPage() {
   return (
     <>
       <PageIntro
-        eyebrow="The Sāra Journal"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Journal' }]}
-        title={
-          <>
-            Notes on coffee, <em className="italic text-accent">written slowly.</em>
-          </>
-        }
-        description={
-          <>
-            <p>
-              Brewing guides, roasting notes, stories from the hills and small observations from the bar. Seven
-              long reads for a quiet ten minutes.
-            </p>
-            <p className="mt-3 text-xs text-muted/85">
-              All articles and contributor profiles are sample content for this fictional brand.
-            </p>
-          </>
-        }
+        photo="pour-over-ritual"
+        title="Our journal"
+        description="How we brew at the café, what we’re roasting and who grows our coffee."
       />
 
-      <section aria-label="Journal stories" className="pb-24 pt-12 sm:pt-14 lg:pb-32">
+      <section aria-label="Journal stories" className="pb-24 pt-5 lg:pb-32">
         <div className="wrap">
           <div
             className="no-scrollbar -mx-1 flex items-center gap-6 overflow-x-auto border-b border-line px-1 sm:gap-8"
@@ -105,7 +91,7 @@ export default function JournalPage() {
           >
             {featured && (
               <div className="mt-10 lg:mt-12">
-                <article className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <article className="grid overflow-hidden rounded-3xl gap-6 bg-surface lg:grid-cols-12 lg:items-center lg:gap-0">
                 <Link
                   to={`/journal/${featured.slug}`}
                   aria-label={`Read ${featured.title}`}
@@ -122,7 +108,7 @@ export default function JournalPage() {
                     Featured story
                   </span>
                 </Link>
-                <div className="lg:col-span-5">
+                <div className="px-6 pb-8 lg:col-span-5 lg:p-10">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
                     <span className="text-accent">{featured.category}</span>
                     <span className="info-dot" />
@@ -193,7 +179,7 @@ export default function JournalPage() {
             <div>
               <p className="eyebrow text-muted">Put the reading into practice</p>
               <p className="mt-2 font-serif text-[1.8rem] leading-tight sm:text-[2.1rem]">
-                Find a coffee worth <em className="italic text-accent">paying attention to.</em>
+                Shop the coffees
               </p>
             </div>
             <Link to="/shop?category=coffee" className="btn btn-ink shrink-0">

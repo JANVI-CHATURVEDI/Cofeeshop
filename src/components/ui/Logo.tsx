@@ -11,19 +11,15 @@ export function Logo({ className, compact = false }: LogoProps) {
   return (
     <Link
       to="/"
+      onClick={(event) => {
+        if (window.location.pathname === '/' && !event.ctrlKey && !event.metaKey) {
+          window.scrollTo({ top: 0 });
+        }
+      }}
       aria-label="Sāra Coffee Roasters — home"
       className={cn('group inline-flex items-baseline gap-2.5 leading-none', className)}
     >
-      <span className="font-serif text-[2rem] leading-[0.8] tracking-[0.055em] transition-opacity duration-300 group-hover:opacity-75">
-        SĀRA
-      </span>
-      {!compact && (
-        <span className="hidden text-[8.5px] font-bold uppercase leading-[1.45] tracking-[0.24em] opacity-70 sm:block">
-          Coffee
-          <br />
-          Roasters
-        </span>
-      )}
+      <span className="cafe-logo">Sāra{!compact && ' Coffee'}</span>
     </Link>
   );
 }

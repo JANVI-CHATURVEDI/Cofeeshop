@@ -1,3 +1,4 @@
+import { Doodle } from '@/components/ui/Doodle';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, Home, ShoppingBag } from 'lucide-react';
 import { ProductCard } from '@/components/products/ProductCard';
@@ -15,29 +16,25 @@ export default function NotFoundPage() {
 
   return (
     <>
-      <section aria-labelledby="not-found-heading" className="relative overflow-hidden border-b border-line bg-surface/65">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-10 h-[420px] w-[420px] rounded-full bg-accent/[0.07] blur-[110px]"
-        />
-        <div className="wrap relative pb-16 pt-32 sm:pb-20 sm:pt-38 lg:pb-24 lg:pt-44">
+      <section aria-labelledby="not-found-heading" className="lost-page relative overflow-hidden border-b border-line bg-surface">
+
+        <div className="wrap relative pb-16 pt-24 sm:pb-20 sm:pt-30 lg:pb-24 lg:pt-36">
           <p className="eyebrow text-muted">Error 404 · Page not found</p>
           <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
               <p
                 aria-hidden="true"
-                className="select-none font-serif text-[clamp(7rem,21vw,17rem)] italic leading-[0.74] tracking-[-0.04em] text-accent"
+                className="select-none font-display font-extrabold text-[clamp(7rem,21vw,17rem)] italic leading-[0.74] tracking-[-0.04em] text-accent"
               >
-                404
+                4<Doodle kind="cup" className="missing-cup" />4
               </p>
             </div>
             <div className="lg:col-span-5 lg:pb-3">
               <h1 id="not-found-heading" className="display text-[clamp(2.6rem,5vw,4.6rem)]">
-                This page has <em className="italic text-accent">wandered off.</em>
+                Page not found
               </h1>
               <p className="mt-5 max-w-md text-[15px] leading-[1.8] text-muted">
-                Maybe the link is old, or the address has a typo. The coffee is still where you left it — pick a
-                route back below and we will pour you something.
+                The link may have changed. Your bag and saved coffees are still here.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/" className="btn btn-ink">
@@ -55,7 +52,7 @@ export default function NotFoundPage() {
           <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-line pt-6 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
             <span className="inline-flex items-center gap-2 text-fg">
               <Compass size={14} aria-hidden="true" className="text-accent" />
-              Popular routes
+              Explore
             </span>
             <Link to="/journal" className="min-h-8 transition-colors hover:text-fg">
               The Journal
@@ -82,7 +79,7 @@ export default function NotFoundPage() {
             <div>
               <p className="eyebrow text-muted">While you are here</p>
               <h2 id="not-found-picks" className="mt-3 font-serif text-[2.2rem] leading-[1.02] sm:text-[2.7rem]">
-                Three cups worth <em className="italic text-accent">finding.</em>
+                Bestsellers
               </h2>
             </div>
             <Link to="/shop" className="link-line w-fit shrink-0">

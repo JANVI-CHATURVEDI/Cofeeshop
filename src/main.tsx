@@ -5,8 +5,8 @@ import './index.css';
 import App from './App';
 import { useUIStore } from '@/store/uiStore';
 
-const DARK_THEME_COLOR = '#150d09';
-const LIGHT_THEME_COLOR = '#f4eee2';
+const DARK_THEME_COLOR = '#170d09';
+const LIGHT_THEME_COLOR = '#ffffff';
 
 
 function applyTheme(theme: 'light' | 'dark') {

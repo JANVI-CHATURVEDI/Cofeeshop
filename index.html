@@ -3,35 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#160e09" />
+    <meta name="theme-color" content="#261007" />
     <meta name="color-scheme" content="light dark" />
-    <title>Sāra Coffee Roasters — Small-batch Indian coffee, roasted slowly</title>
+    <title>Sāra Coffee Roasters — South Indian coffee roasted in Bengaluru</title>
     <meta
       name="description"
-      content="Sāra Coffee Roasters is a fictional specialty coffee house in Bengaluru. Shop single-estate Indian coffee, brew-bar classics, bakery and brewing tools — roasted in small batches, poured without hurry."
+      content="Sāra Coffee Roasters is a fictional specialty coffee house in Bengaluru. Shop single-estate Indian coffee, brew-bar classics, bakery and brewing tools."
     />
     <meta name="author" content="Sāra Coffee Roasters (portfolio concept)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sāra Coffee Roasters" />
-    <meta property="og:title" content="Sāra Coffee Roasters — Slow mornings, poured properly." />
+    <meta property="og:title" content="Sāra Coffee Roasters — South Indian coffee roasted in Bengaluru" />
     <meta
       property="og:description"
       content="Small-batch Indian coffee, roasted in Bengaluru. Explore single-estate lots, brew-bar classics and the Sāra Journal."
     />
-    <meta property="og:image" content="/images/hero-espresso-960.webp" />
+    <meta property="og:image" content="/images/community-cheers-1280.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sāra Coffee Roasters — Slow mornings, poured properly." />
+    <meta name="twitter:title" content="Sāra Coffee Roasters — South Indian coffee roasted in Bengaluru" />
     <meta
       name="twitter:description"
       content="Small-batch Indian coffee, roasted in Bengaluru. A fictional coffee house, built as a portfolio concept."
     />
-    <meta name="twitter:image" content="/images/hero-espresso-960.webp" />
+    <meta name="twitter:image" content="/images/community-cheers-1280.webp" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       /* Brand boot screen: painted from the first HTML byte, before JS arrives.
          The React Suspense fallback reuses the same classes so the hand-off is seamless. */
@@ -42,12 +37,12 @@
         align-items: center;
         justify-content: center;
         gap: 1.5rem;
-        background: #fcfaf6;
+        background: #ffffff;
         color: #18100b;
       }
       html.dark .sara-boot {
-        background: #140c08;
-        color: #f3eadb;
+        background: #170d09;
+        color: #ffffff;
       }
       .sara-boot-lockup {
         display: flex;
@@ -56,13 +51,13 @@
         line-height: 1;
       }
       .sara-boot-mark {
-        font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+        font-family: 'Baloo 2 Variable', Georgia, serif;
         font-size: 2.25rem;
         line-height: 0.8;
         letter-spacing: 0.06em;
       }
       .sara-boot-sub {
-        font-family: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-family: 'Nunito Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
         font-size: 8.5px;
         font-weight: 700;
         line-height: 1.45;
@@ -85,11 +80,11 @@
         position: absolute;
         inset: 0 auto 0 0;
         width: 42%;
-        background: #b86b35;
+        background: #97461c;
         animation: sara-boot-slide 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
       }
       html.dark .sara-boot-bar > span {
-        background: #d79862;
+        background: #ffbe83;
       }
       @keyframes sara-boot-slide {
         0% {
@@ -128,16 +123,7 @@
           link.rel = 'preload';
           link.as = 'image';
           link.setAttribute('fetchpriority', 'high');
-          if (window.matchMedia('(max-width: 767px)').matches) {
-            link.href = '/images/hero-espresso-mobile-720.webp';
-          } else {
-            link.href = '/images/hero-espresso-1920.webp';
-            link.setAttribute(
-              'imagesrcset',
-              '/images/hero-espresso-960.webp 960w, /images/hero-espresso-1440.webp 1440w, /images/hero-espresso-1920.webp 1920w',
-            );
-            link.setAttribute('imagesizes', '100vw');
-          }
+          link.href = '/images/community-cheers-1280.webp';
           document.head.appendChild(link);
         }
       })();
@@ -147,135 +133,13 @@
     <div id="root">
       <div class="sara-boot" role="status" aria-label="Loading Sāra Coffee Roasters">
         <div class="sara-boot-lockup" aria-hidden="true">
-          <span class="sara-boot-mark">SĀRA</span>
+          <span class="sara-boot-mark">Sāra</span>
           <span class="sara-boot-sub">Coffee<br />Roasters</span>
         </div>
         <span class="sara-boot-bar" aria-hidden="true"><span></span></span>
       </div>
     </div>
 
-    <!--
-      First-paint home shell: on small screens the real hero is painted as soon
-      as the stylesheet arrives, instead of waiting for the React bundle. React
-      replaces it in place and skips the entrance animation (see Hero.tsx).
-      Only used for "/" in production builds, where a stylesheet link exists.
-    -->
-    <template id="sara-home-shell">
-      <header class="fixed inset-x-0 top-0 z-50 text-ivory transition-colors duration-500">
-        <div class="max-h-10 overflow-hidden bg-espresso text-ivory opacity-100 transition-[max-height,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
-          <div class="wrap flex h-9 items-center justify-between gap-4 text-[9.5px] font-semibold uppercase tracking-[0.19em] text-ivory/78">
-            <span class="truncate">Complimentary shipping over ₹999</span>
-            <span class="hidden shrink-0 items-center gap-2.5 whitespace-nowrap lg:inline-flex">
-              <span class="info-dot"></span>
-              Roasted Tuesdays &amp; Fridays in Bengaluru
-              <span class="info-dot"></span>
-            </span>
-            <span class="hidden shrink-0 whitespace-nowrap md:inline">Small-batch · Single-estate · Slow</span>
-          </div>
-        </div>
-        <div class="border-b border-ivory/12 bg-espresso/20 backdrop-blur-[2px] transition-[background-color,border-color,backdrop-filter] duration-500">
-          <div class="wrap flex h-16 items-center justify-between gap-5 lg:h-20">
-            <a href="/" aria-label="Sāra Coffee Roasters — home" class="group relative z-10 inline-flex shrink-0 items-baseline gap-2.5 leading-none">
-              <span class="font-serif text-[2rem] leading-[0.8] tracking-[0.055em] transition-opacity duration-300 group-hover:opacity-75">SĀRA</span>
-              <span class="hidden text-[8.5px] font-bold uppercase leading-[1.45] tracking-[0.24em] opacity-70 sm:block">Coffee<br />Roasters</span>
-            </a>
-            <nav aria-label="Primary" class="hidden items-center gap-9 lg:flex xl:gap-12">
-              <a href="/shop" class="nav-link gap-1.5">Shop
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-              </a>
-              <a href="/story" class="nav-link">Our Story</a>
-              <a href="/journal" class="nav-link">Journal</a>
-            </nav>
-            <div class="flex items-center gap-0.5 text-ivory">
-              <a href="/account" aria-label="Account — sign in" title="Account" class="icon-btn relative hidden lg:inline-flex">
-                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
-              </a>
-              <a href="/wishlist" aria-label="Wishlist, 0 items" title="Wishlist" class="icon-btn relative hidden lg:inline-flex">
-                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
-              </a>
-              <button type="button" aria-label="Open bag, 0 items" title="Your bag" class="icon-btn relative">
-                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
-              </button>
-              <button type="button" aria-label="Open menu" class="icon-btn lg:hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <section aria-labelledby="hero-heading" class="relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-espresso text-ivory">
-        <div aria-hidden="true" class="absolute inset-0 -z-20 will-change-transform">
-          <div class="hero-image-in absolute inset-0">
-            <picture>
-              <source media="(max-width: 767px)" srcset="/images/hero-espresso-mobile-720.webp" />
-              <img
-                src="/images/hero-espresso-1920.webp"
-                srcset="/images/hero-espresso-960.webp 960w, /images/hero-espresso-1440.webp 1440w, /images/hero-espresso-1920.webp 1920w"
-                sizes="100vw"
-                alt="Fresh espresso pouring slowly into a warm ceramic cup"
-                width="1920"
-                height="3022"
-                fetchpriority="high"
-                decoding="async"
-                class="h-full w-full object-cover object-[58%_46%]"
-              />
-            </picture>
-          </div>
-        </div>
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,11,7,0.78)_0%,rgba(18,11,7,0.46)_48%,rgba(18,11,7,0.12)_100%)]"></div>
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,11,7,0.45)_0%,rgba(18,11,7,0.06)_28%,rgba(18,11,7,0.38)_100%)]"></div>
-
-        <div class="hero-copy wrap relative z-10 w-full max-w-full pb-16 pt-36 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
-          <div class="max-w-[660px]">
-            <p class="hero-fade-up eyebrow text-ivory/80" style="--hero-delay: 40ms">
-              Bengaluru · Small-batch Indian coffee
-            </p>
-
-            <h1 id="hero-heading" class="display mt-5 text-[clamp(3.35rem,7.8vw,6.8rem)] leading-[0.94] tracking-[-0.025em] text-ivory">
-              <span class="block overflow-hidden pb-[0.04em]">
-                <span class="hero-line block" style="--hero-delay: 110ms">Slow mornings,</span>
-              </span>
-              <span class="block overflow-hidden pb-[0.06em]">
-                <span class="hero-line block italic text-[#e4b88d]" style="--hero-delay: 170ms">poured properly.</span>
-              </span>
-            </h1>
-
-            <p class="hero-lead hero-rise mt-6 max-w-[460px] text-[15.5px] leading-[1.72] text-ivory/84 sm:text-[17px]" style="--hero-delay: 230ms">
-              Single-estate harvests from four southern Indian hills, roasted in small batches and sent to your door
-              within forty-eight hours.
-            </p>
-
-            <div class="hero-actions hero-fade-up mt-8 flex flex-wrap items-center gap-6 sm:mt-9" style="--hero-delay: 290ms">
-              <a href="/shop?category=coffee" class="btn btn-caramel px-7 py-4 text-[11px] font-bold">
-                Shop the coffee
-              </a>
-              <a href="#brew-compass" class="group inline-flex items-center gap-2 border-b border-ivory/65 pb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-ivory transition-colors hover:border-ivory hover:text-[#e4b88d]">
-                Find your brew
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </template>
-    <script>
-      (function () {
-        try {
-          var path = window.location.pathname;
-          if (path !== '/' && path !== '/index.html') return;
-          if (!window.matchMedia('(max-width: 1023px)').matches) return;
-          // Production builds ship a render-blocking stylesheet link; the dev
-          // server injects CSS through JS, so the shell is production-only.
-          if (!document.querySelector('link[rel="stylesheet"]')) return;
-          var tpl = document.getElementById('sara-home-shell');
-          var root = document.getElementById('root');
-          if (!tpl || !root || !('content' in tpl)) return;
-          root.replaceChildren(tpl.content.cloneNode(true));
-          document.documentElement.dataset.staticHero = '1';
-        } catch (e) {}
-      })();
-    </script>
     <noscript>This experience needs JavaScript enabled to let you browse the shop, customise drinks and build a bag.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

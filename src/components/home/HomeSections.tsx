@@ -1,13 +1,10 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
-import { Manifesto } from '@/components/home/Manifesto';
-import { CollectionsCarousel } from '@/components/home/CollectionsCarousel';
+import { Cafe, Counter } from './Cafe';
 import { Shelf } from '@/components/home/Shelf';
 import { LimitedLot } from '@/components/home/LimitedLot';
 import { BrewCompass } from '@/components/home/BrewCompass';
 import { JournalPreview } from '@/components/home/JournalPreview';
-import { OriginSection } from '@/components/home/OriginSection';
 import { Gallery } from '@/components/home/Gallery';
-import { Testimonials } from '@/components/home/Testimonials';
 import { Newsletter } from '@/components/home/Newsletter';
 
 /**
@@ -16,33 +13,15 @@ import { Newsletter } from '@/components/home/Newsletter';
  * page is built in slices that never block the main thread for long.
  */
 const DEFERRED_BATCHES: Array<() => ReactNode> = [
+  () => <Cafe />,
+  () => <Counter />,
+  () => <Shelf />,
+  () => <LimitedLot />,
+  () => <BrewCompass />,
   () => (
     <>
-      <Manifesto />
-      <CollectionsCarousel />
-    </>
-  ),
-  () => (
-    <>
-      <Shelf />
-      <LimitedLot />
-    </>
-  ),
-  () => (
-    <>
-      <BrewCompass />
       <JournalPreview />
-    </>
-  ),
-  () => (
-    <>
-      <OriginSection />
       <Gallery />
-    </>
-  ),
-  () => (
-    <>
-      <Testimonials />
       <Newsletter />
     </>
   ),
@@ -51,7 +30,7 @@ const DEFERRED_BATCHES: Array<() => ReactNode> = [
 const TOTAL_BATCHES = DEFERRED_BATCHES.length;
 
 interface HomeSectionsProps {
-    eager?: boolean;
+  eager?: boolean;
 }
 
 export default function HomeSections({ eager = false }: HomeSectionsProps) {

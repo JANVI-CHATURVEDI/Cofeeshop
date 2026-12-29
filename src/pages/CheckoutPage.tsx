@@ -8,8 +8,8 @@ import {
   ArrowRight,
   Check,
   CreditCard,
-  Loader2,
   LockKeyhole,
+  Loader2,
   MapPin,
   ShieldCheck,
   UserRound,
@@ -83,7 +83,7 @@ function etaFor(method: DeliveryMethodId) {
   const max = method === 'express' ? 2 : 5;
   return {
     range: `${formatShortDate(addDays(now, min).toISOString())} – ${formatShortDate(addDays(now, max).toISOString())}`,
-    label: `Estimated arrival ${formatShortDate(addDays(now, max).toISOString())} (sample)`,
+    label: `Estimated arrival ${formatShortDate(addDays(now, max).toISOString())}`,
   };
 }
 
@@ -110,15 +110,15 @@ function FormSection({
   children: ReactNode;
 }) {
   return (
-    <section className="border border-line bg-bg p-5 sm:p-7">
+    <section className="border-t border-line-strong pt-6">
       <div className="flex items-start gap-4 border-b border-line pb-5">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-line-strong text-fg">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-accent">
           {icon}
         </span>
         <div>
-          <p className="text-[9.5px] font-bold uppercase tracking-[0.19em] text-muted">Step {step}</p>
+          <p className="handwritten text-2xl leading-none text-accent">Step {step}</p>
           <h2 className="mt-1 font-serif text-[1.85rem] leading-none sm:text-[2.1rem]">{title}</h2>
-          {description && <p className="mt-2 text-xs leading-relaxed text-muted">{description}</p>}
+          {description && <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>}
         </div>
       </div>
       <div className="pt-6">{children}</div>
@@ -213,21 +213,9 @@ export default function CheckoutPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Checkout · Step 2 of 2"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Bag', to: '/cart' }, { label: 'Checkout' }]}
-        title={
-          <>
-            The last few <em className="italic text-accent">details.</em>
-          </>
-        }
-        description={
-          <>
-            <p>
-              This is a frontend-only demonstration checkout. No payment details are requested, nothing is charged
-              and no order is shipped.
-            </p>
-          </>
-        }
+        title="Checkout"
+        description="Demo checkout. No payment details are needed and no orders will ship."
       />
 
       <section aria-label="Checkout" className="pb-24 pt-10 sm:pt-12 lg:pb-32 lg:pt-14">
@@ -252,7 +240,7 @@ export default function CheckoutPage() {
                 <FormSection
                   step="01"
                   title="Contact"
-                  description="We would send the receipt and roast updates here in a real shop. Nothing is sent in this demo."
+                  description="Use sample details. Nothing will be sent."
                   icon={<UserRound size={19} strokeWidth={1.6} aria-hidden="true" />}
                 >
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -309,7 +297,7 @@ export default function CheckoutPage() {
                 <FormSection
                   step="02"
                   title="Delivery address"
-                  description="Sample address fields — stored only in this browser with your demo order."
+                  description="This address stays in your browser."
                   icon={<MapPin size={19} strokeWidth={1.6} aria-hidden="true" />}
                 >
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -453,7 +441,7 @@ export default function CheckoutPage() {
                 <FormSection
                   step="03"
                   title="Delivery method"
-                  description="Both options are sample services. Express delivery is always ₹149; standard is complimentary on payable goods over ₹999."
+                  description="Standard delivery is free on orders of ₹999 or more."
                   icon={<ArrowRight size={19} strokeWidth={1.6} aria-hidden="true" />}
                 >
                   <fieldset className="border-0 p-0">
@@ -507,27 +495,16 @@ export default function CheckoutPage() {
                   <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted">
                     <MapPin size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
                     Estimated arrival for this selection: <span className="font-semibold text-fg">{eta.range}</span>{' '}
-                    (sample).
+                   .
                   </p>
                 </FormSection>
 
                 <FormSection
                   step="04"
-                  title="Payment"
-                  description="There is no payment step. This build never asks for card details and has no payment gateway connected."
+                  title="Confirm your order"
+                  description="We’ll save the receipt in this browser and empty your bag."
                   icon={<CreditCard size={19} strokeWidth={1.6} aria-hidden="true" />}
                 >
-                  <div className="flex items-start gap-3 border border-dashed border-accent/60 bg-accent/[0.06] p-4">
-                    <LockKeyhole size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
-                    <div>
-                      <p className="text-sm font-semibold text-fg">Demo order — no payment required</p>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">
-                        Pressing the button below records a sample order in this browser, clears your bag and shows
-                        a confirmation. No money changes hands and no product is dispatched.
-                      </p>
-                    </div>
-                  </div>
-
                   <div className="mt-5">
                     <label htmlFor="checkout-terms" className="flex cursor-pointer items-start gap-3">
                       <input
@@ -539,8 +516,7 @@ export default function CheckoutPage() {
                         className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent)]"
                       />
                       <span className="text-[13px] leading-relaxed text-fg/85">
-                        I understand that Sāra is a fictional brand, this is a frontend demo, and no real order,
-                        payment, delivery or return will take place.
+                        I understand this is a demo. Nothing will be charged or shipped.
                       </span>
                     </label>
                     <FieldError id="checkout-terms-error" message={errors.terms?.message} />
@@ -573,11 +549,11 @@ export default function CheckoutPage() {
 
               <aside className="lg:col-span-5" aria-label="Order summary">
                 <div className="lg:sticky lg:top-28">
-                  <div className="border border-line bg-surface p-5 sm:p-7">
+                  <div className="receipt-note border border-line bg-bg p-5 sm:p-7">
                     <div className="flex items-baseline justify-between gap-4">
                       <h2 className="font-serif text-[2rem] leading-none">Order summary</h2>
                       <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
-                        {totals.itemCount} {totals.itemCount === 1 ? 'piece' : 'pieces'}
+                        {totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'}
                       </span>
                     </div>
 
@@ -641,8 +617,8 @@ export default function CheckoutPage() {
                       <p className="flex items-start gap-2">
                         <Check size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
                         {deliveryMethod === 'express'
-                          ? 'Express delivery in 1–2 working days (sample).'
-                          : 'Standard delivery in 3–5 working days (sample).'}
+                          ? 'Express delivery in 1–2 working days.'
+                          : 'Standard delivery in 3–5 working days.'}
                       </p>
                       <p className="mt-1.5 pl-[22px]">Estimated arrival: {eta.range}.</p>
                     </div>

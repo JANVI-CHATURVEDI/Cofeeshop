@@ -1,4 +1,5 @@
-﻿import { useCallback, useEffect, useState } from 'react';
+import { Doodle } from '@/components/ui/Doodle';
+﻿import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -10,13 +11,15 @@ import { CATEGORY_META, CATEGORY_ORDER } from '@/lib/commerce';
 import { products } from '@/data/products';
 import { cn } from '@/lib/utils';
 
+const CoffeeFinder = lazy(() => import('./CoffeeFinder'));
+
 type ShelfFilter = 'all' | CategoryId;
 
 const CURATED_ALL = [
   'house-blend',
-  'signature-latte',
-  'winter-bloom',
-  'butter-croissant',
+  'cold-brew-tonic',
+  'cardamom-bun',
+  'stoneware-cup',
   'baba-budangiri-washed',
   'cardamom-filter-coffee',
   'slow-morning-brew-kit',
@@ -24,7 +27,7 @@ const CURATED_ALL = [
 ];
 
 const FILTERS: { id: ShelfFilter; label: string }[] = [
-  { id: 'all', label: 'Most loved' },
+  { id: 'all', label: 'Featured' },
   ...CATEGORY_ORDER.map((category) => ({ id: category as ShelfFilter, label: CATEGORY_META[category].shortLabel })),
 ];
 
@@ -38,6 +41,8 @@ function productsFor(filter: ShelfFilter) {
 }
 
 export function Shelf() {
+  const [finder, setFinder] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [filter, setFilter] = useState<ShelfFilter>('all');
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
@@ -89,26 +94,18 @@ export function Shelf() {
   };
 
   return (
-    <section aria-labelledby="shelf-heading" className="home-panel">
+    <section aria-labelledby="shelf-heading" className="home-panel bg-surface">
       <div className="wrap flex flex-1 flex-col justify-center">
         <Reveal>
-          <div className="flex items-center justify-between gap-4">
-            <p className="eyebrow text-muted">On the shelf</p>
-            <Link to="/shop" className="link-line w-fit shrink-0">
-              View all fifteen
-              <ArrowRight size={13} aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-center">
+            <h2 id="shelf-heading" className="section-title w-full"><span className="relative inline-block">The Sāra shop<Doodle kind="star" className="shelf-star" /></span></h2>
+            <p className="w-full">Taking coffee home? We’ll grind it for your filter, French press or espresso machine.</p>
+            <button type="button" className="btn btn-outline" aria-haspopup="dialog"
+              onClick={() => { setMounted(true); setFinder(true); }}>Help me choose</button>
+            <Link to={filter === 'all' ? '/shop' : `/shop?category=${filter}`} className="btn btn-ink shrink-0">
+              {filter === 'all' ? 'Shop all' : `All ${CATEGORY_META[filter].shortLabel.toLowerCase()}`}
+              <ArrowRight size={15} aria-hidden="true" />
             </Link>
-          </div>
-          <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-            <h2
-              id="shelf-heading"
-              className="shelf-heading display text-[clamp(2.45rem,min(4.9vw,8.2svh),4.6rem)]"
-            >
-              What we are pouring <em className="italic text-accent">this week.</em>
-            </h2>
-            <p className="hidden max-w-[290px] shrink-0 text-sm leading-relaxed text-muted lg:block lg:pb-1 lg:text-right">
-              Fifteen considered things, from single-estate beans to the cup you pour them into.
-            </p>
           </div>
         </Reveal>
 
@@ -130,14 +127,11 @@ export function Shelf() {
                     onClick={() => changeFilter(item.id)}
                     aria-pressed={active}
                     className={cn(
-                      'relative inline-flex shrink-0 items-baseline gap-2 pb-3.5 pt-2 text-[11px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors',
+                      'relative inline-flex shrink-0 items-baseline gap-2 pb-3.5 pt-2 text-sm font-semibold whitespace-nowrap transition-colors',
                       active ? 'text-fg' : 'text-muted hover:text-fg',
                     )}
                   >
                     {item.label}
-                    <span className="text-[9.5px] tabular-nums opacity-55">
-                      {String(productsFor(item.id).length).padStart(2, '0')}
-                    </span>
                     {active && (
                       <motion.span
                         layoutId="shelf-active-underline"
@@ -200,6 +194,7 @@ export function Shelf() {
           </div>
         </motion.div>
       </div>
+      {mounted && <Suspense fallback={null}><CoffeeFinder open={finder} onClose={() => setFinder(false)} /></Suspense>}
     </section>
   );
 }

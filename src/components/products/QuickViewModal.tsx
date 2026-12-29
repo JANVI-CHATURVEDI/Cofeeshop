@@ -5,7 +5,6 @@ import { ArrowUpRight, Heart, ShoppingBag } from 'lucide-react';
 import type { Product, SelectedOptions } from '@/types/commerce';
 import { Dialog } from '@/components/ui/Dialog';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
-import { StarRating } from '@/components/ui/StarRating';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { OptionsSelector } from '@/components/products/OptionsSelector';
 import { productById } from '@/data/products';
@@ -123,11 +122,6 @@ function QuickViewContent({ product, onClose }: { product: Product; onClose: () 
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{product.tagline}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <StarRating rating={product.rating} showValue />
-          <span className="text-xs text-muted">
-            {product.reviews.length} sample {product.reviews.length === 1 ? 'review' : 'reviews'}
-          </span>
-          <span className="info-dot text-muted" />
           <span className={cn('text-xs font-semibold', product.inStock ? 'text-accent' : 'text-muted')}>
             {availability}
           </span>
@@ -189,7 +183,7 @@ function QuickViewContent({ product, onClose }: { product: Product; onClose: () 
         </div>
 
         <Link to={`/shop/${product.slug}`} onClick={onClose} className="link-line mt-6">
-          Full details &amp; reviews
+          View product
           <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
       </div>

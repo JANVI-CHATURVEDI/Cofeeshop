@@ -1,3 +1,4 @@
+import { Doodle } from '@/components/ui/Doodle';
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
@@ -57,22 +58,13 @@ export function Gallery() {
   const current = Math.min(count, Math.round(progress * (count - 1)) + 1);
 
   return (
-    <section aria-labelledby="gallery-heading" className="home-panel bg-bg">
+    <section aria-labelledby="gallery-heading" className="home-panel bg-surface">
       <div className="wrap flex flex-1 flex-col justify-center">
-        <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <Reveal className="flex justify-center text-center">
           <div className="max-w-[680px]">
-            <p className="eyebrow text-muted">At the bar</p>
-            <h2
-              id="gallery-heading"
-              className="display mt-3 text-[clamp(2.45rem,min(4.9vw,8.2svh),4.6rem)]"
-            >
-              Between the cups.
-            </h2>
+            <h2 id="gallery-heading" className="section-title">Around the café</h2>
           </div>
-          <p className="hidden max-w-[300px] text-[12.5px] leading-[1.6] text-muted sm:block sm:text-sm lg:pb-1 lg:text-right">
-            The rooms, the regulars, the steam before the first sip — a handful of frames from the bar on Church
-            Street.
-          </p>
+
         </Reveal>
 
         <Reveal delay={0.06} y={24}>
@@ -89,7 +81,7 @@ export function Gallery() {
                 key={item.name}
                 data-gallery-frame
                 className={cn(
-                  'gallery-card group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface sm:w-[46%] md:w-[38%] lg:aspect-auto lg:h-[clamp(280px,52svh,540px)]',
+                  'gallery-card group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden bg-surface sm:w-[46%] md:w-[38%] lg:aspect-auto lg:h-[clamp(280px,52svh,540px)]',
                   SIZE_CLASS[item.size],
                 )}
               >
@@ -99,16 +91,8 @@ export function Gallery() {
                   sizes="(min-width: 1024px) 46vw, (min-width: 768px) 38vw, (min-width: 640px) 46vw, 78vw"
                   imgClassName="transition-transform duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(18,10,6,0.72)_100%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3.5 text-ivory sm:p-4">
-                  <span className="text-[11px] font-semibold leading-snug sm:text-xs">{item.caption}</span>
-                  <span className="hidden text-[8.5px] font-bold uppercase tracking-[0.18em] text-ivory/55 sm:block">
-                    0{index + 1}
-                  </span>
-                </figcaption>
+                <figcaption className="handwritten">{item.caption}</figcaption>
+                <Doodle kind={index % 2 ? 'heart' : 'star'} className="snap-mark" />
               </figure>
             ))}
           </div>

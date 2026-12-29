@@ -1,95 +1,68 @@
 export interface BrewMethod {
   id: string;
   label: string;
-  shortLabel: string;
-  tagline: string;
-  ratio: string;
-  coffee: string;
-  water: string;
-  time: string;
-  temp: string;
-  grind: string;
+  title: string;
+  image: string;
+  alt: string;
+  timer?: string;
   steps: string[];
   recommendedSlug: string;
-  recommendedLabel: string;
 }
 
 export const brewMethods: BrewMethod[] = [
   {
     id: 'pour-over',
     label: 'Pour-over',
-    shortLabel: 'Pour-over',
-    tagline: 'Clean, bright and quietly demanding.',
-    ratio: '1 : 16.7',
-    coffee: '15 g',
-    water: '250 g',
-    time: '2:45',
-    temp: '92°C',
-    grind: 'Medium-fine',
+    title: 'A pour-over for one',
+    image: 'pour-over-ritual',
+    alt: 'A kettle pouring hot water into a paper coffee filter',
+    timer: '2:45',
     steps: [
-      'Bloom with 30 g of water and wait 40 seconds.',
-      'Pour in slow circles to 150 g, pause, then finish to 250 g.',
-      'Swirl the server and let the cup cool for a minute.',
+      'Rinse the paper filter and tip out the rinse water. Add 15 g of medium-fine coffee.',
+      'Heat 250 g of water to 92°C. Pour just 30 g over the grounds, then wait 40 seconds. You’ll see the coffee puff up.',
+      'Pour in little circles until the scale reads 150 g. Pause, then pour up to 250 g. Once the last drops fall, give the coffee a swirl.',
     ],
     recommendedSlug: 'baba-budangiri-washed',
-    recommendedLabel: 'Baba Budangiri Washed',
   },
   {
     id: 'filter',
     label: 'South Indian filter',
-    shortLabel: 'Filter',
-    tagline: 'Strong decoction, hot milk, no hurry.',
-    ratio: '1 : 10',
-    coffee: '18 g',
-    water: '180 ml',
-    time: '4–5 hrs drip',
-    temp: '95°C',
-    grind: 'Fine-medium',
+    title: 'Our morning kaapi',
+    image: 'cardamom-filter',
+    alt: 'Black coffee in a cup beside green leaves',
     steps: [
-      'Press the coffee lightly into the filter drum and pour hot water in a slow circle.',
-      'Let the decoction drip for four to five hours — overnight is easiest.',
-      'Cut two tablespoons of decoction with hot milk and pour between tumbler and davara.',
+      'Spoon 18 g of medium-fine coffee into the top of the filter. Level it gently with the pressing disc.',
+      'Pour in 180 ml of water at 95°C and put the lid on. Our decoction takes four to five hours to drip through.',
+      'Start with two tablespoons of decoction in a tumbler. Add hot milk to taste, then pour back and forth between the tumbler and davara for a frothy top.',
     ],
     recommendedSlug: 'house-blend-no-1',
-    recommendedLabel: 'House Blend No. 1',
   },
   {
     id: 'french-press',
     label: 'French press',
-    shortLabel: 'French press',
-    tagline: 'Full-bodied, forgiving, deeply fruity.',
-    ratio: '1 : 16.7',
-    coffee: '18 g',
-    water: '300 g',
-    time: '4:00',
-    temp: '94°C',
-    grind: 'Coarse',
+    title: 'A small pot of coffee',
+    image: 'cafe-window',
+    alt: 'A French press on a café table by the window',
+    timer: '4:00',
     steps: [
-      'Add coffee, pour all the water, and stir once gently.',
-      'Place the lid on with the plunger raised and wait four minutes.',
-      'Press slowly. Pour immediately so the coffee stops extracting.',
+      'Put 18 g of coarsely ground coffee in the press. Heat 300 g of water to 94°C.',
+      'Pour in all the water and stir once. Pop the lid on and leave the plunger up for four minutes.',
+      'Press down slowly and pour straight away. If you’re saving the second cup for later, pour it into a jug so it doesn’t sit on the grounds.',
     ],
     recommendedSlug: 'araku-valley-natural',
-    recommendedLabel: 'Araku Valley Natural',
   },
   {
     id: 'cold-brew',
     label: 'Cold brew',
-    shortLabel: 'Cold brew',
-    tagline: 'A slow steep for warm afternoons.',
-    ratio: '1 : 13.3',
-    coffee: '75 g',
-    water: '1 litre',
-    time: '18 hrs',
-    temp: 'Fridge cold',
-    grind: 'Coarse',
+    title: 'Cold brew by the litre',
+    image: 'iced-pour',
+    alt: 'Iced coffee in a tall glass',
     steps: [
-      'Stir coffee into cold filtered water until every ground is wet.',
-      'Cover and steep in the fridge for eighteen hours.',
-      'Strain through a paper filter without squeezing. Keeps for five days.',
+      'Put 75 g of coarsely ground coffee in a large jar. Add a litre of cold filtered water and stir until all the grounds are wet.',
+      'Cover the jar and refrigerate for 18 hours. Start at 4 pm and it’ll be ready at 10 the next morning.',
+      'Strain through a paper filter and pour over ice. At the café we add tonic water and a strip of orange peel.',
     ],
     recommendedSlug: 'araku-valley-natural',
-    recommendedLabel: 'Araku Valley Natural',
   },
 ];
 
@@ -146,15 +119,9 @@ export interface GalleryItem {
 
 export const galleryItems: GalleryItem[] = [
   {
-    name: 'lifestyle-flare',
-    alt: 'A person holding a coffee cup in warm afternoon sunlight',
-    caption: 'Golden hour, Church Street',
-    size: 'feature',
-  },
-  {
-    name: 'community-cheers',
-    alt: 'Three friends bringing their coffee cups together over a table',
-    caption: 'Three cups, one table',
+    name: 'cafe-tiles',
+    alt: 'A barista behind the tiled café counter',
+    caption: 'At the counter',
     size: 'wide',
   },
   {
@@ -178,7 +145,7 @@ export const galleryItems: GalleryItem[] = [
   {
     name: 'lifestyle-steam',
     alt: 'A hand holding a steaming cup of coffee beside a window',
-    caption: 'Steam before the first sip',
+    caption: 'By the window',
     size: 'standard',
   },
   {
@@ -204,22 +171,22 @@ export const storyTimeline: TimelineEntry[] = [
   {
     year: '2021',
     title: 'The first roastery',
-    body: 'A second-hand 15 kg drum roaster found a home in a converted garage off Church Street. We started stamping the roast date on every bag, because freshness is a fact, not a slogan.',
+    body: 'We moved a second-hand 15 kg drum roaster into a converted garage in Ashok Nagar. That’s when we started stamping the roast date on each bag.',
   },
   {
     year: '2022',
-    title: 'Direct from the hills',
+    title: 'Our first Araku harvest',
     body: 'Our first forward contract with a smallholder collective in Araku Valley. We have bought the same lot every harvest since, and we taste it together with the growers before it ships.',
   },
   {
     year: '2024',
     title: 'The brew bar opens',
-    body: 'Six seats, a brass filter, a pastry kitchen and one house rule: nobody gets rushed. The bar became the place where our coffee gets explained, questioned and occasionally improved by regulars.',
+    body: 'We opened the pastry kitchen and put six stools at the counter. You can watch the barista make filter coffee from any of them.',
   },
   {
     year: '2026',
     title: 'Winter Bloom',
-    body: 'Our first anaerobic natural lot: 240 numbered bags, fermented with wild rose petals for 72 hours. It is the most ambitious thing we have put our name on — and the quickest to sell out.',
+    body: 'Three growers in Baba Budangiri fermented coffee cherries with wild rose petals for 72 hours. We packed 240 bags of that first harvest.',
   },
 ];
 
@@ -255,7 +222,7 @@ export const sourcingRegions: SourcingRegion[] = [
     altitude: '900–1,100 m',
     process: 'Natural, raised beds',
     notes: 'Strawberry · dark cocoa · black cherry',
-    body: 'Smallholder plots on forested plateau land. Cherries dry whole for eighteen days, turned by hand, until the fruit settles into something vivid and dry.',
+    body: 'Smallholder plots on forested plateau land. Cherries dry whole for eighteen days, turned by hand, on raised beds.',
   },
   {
     name: 'Wayanad',
@@ -277,27 +244,27 @@ export const valuePillars: ValuePillar[] = [
   {
     icon: 'coins',
     title: 'Pay for quality',
-    body: 'We pay a premium above the local market rate for cherry that meets our ripeness and moisture standards — and we agree on it before harvest, not after.',
+    body: 'We pay a premium above the local market rate for cherry that meets our ripeness and moisture standards. We agree on the price before harvest.',
   },
   {
     icon: 'package',
-    title: 'Plastic-free by default',
+    title: 'How we pack the beans',
     body: 'Bags are kraft with a compostable liner. Orders leave in paper tape and moulded pulp, with no plastic fill or branded tape.',
   },
   {
     icon: 'sprout',
-    title: 'Waste becomes soil',
+    title: 'Coffee grounds for compost',
     body: 'Spent grounds from the brew bar go to a community garden in Ashok Nagar every Friday. Chaff from roasting goes to a nearby mushroom farm.',
   },
   {
     icon: 'leaf',
-    title: 'Less, better',
-    body: 'We buy fewer lots and know each one by name. Roasting to order means less inventory, less waste and a fresher cup in your kitchen.',
+    title: 'Roast to order',
+    body: 'We plan each roast around the orders we have, so fewer bags sit on the shelf.',
   },
 ];
 
 export const brandStats = [
-  { value: 12, suffix: '', label: 'Partner growers across four southern states' },
+  { value: 12, suffix: '', label: 'Partner growers across three southern states' },
   { value: 15, suffix: ' kg', label: 'Maximum batch size on our drum roaster' },
   { value: 48, suffix: ' hrs', label: 'From roast day to courier hand-off' },
   { value: 100, suffix: '%', label: 'Plastic-free packaging on every order' },
@@ -321,41 +288,41 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Is Sāra a real coffee shop?',
     answer:
-      'No. Sāra Coffee Roasters is a fictional brand designed and built as a portfolio project. Products, prices, reviews, journal articles, team profiles and business claims on this site are sample content. No real orders are fulfilled and no payments are taken.',
+      'Sāra is a fictional café. The products, stories and reviews are examples. You can try checkout without paying or placing a real order.',
   },
   {
     question: 'Where do you deliver, and how long does it take?',
     answer:
-      'In this demonstration, delivery is calculated across India. Standard delivery takes 3–5 working days and costs ₹79, or is complimentary on orders of ₹999 and above after discounts. Express delivery takes 1–2 working days and costs ₹149. All delivery promises are sample content.',
+      'Our demo covers India. Standard delivery takes 3–5 working days and costs ₹79, or it’s free if you spend ₹999 or more after discounts. Express costs ₹149 and takes 1–2 working days.',
   },
   {
     question: 'When is coffee roasted and dispatched?',
     answer:
-      'Our sample roast schedule is every Tuesday and Friday. Coffee is packed within 24 hours of roasting and handed to the courier by the next working day. Every bag carries a roast date and a suggested rest-until date.',
+      'We roast on Tuesdays and Fridays and pack the beans within 24 hours. Look for the roast date and the suggested opening date on your bag.',
   },
   {
     question: 'Can I return coffee or bakery items?',
     answer:
-      'Because coffee and food are perishable, opened bags and bakery items cannot be returned. If something arrives damaged or incorrect, contact hello@saracoffee.example within 48 hours and we will make it right. This is a demonstration policy and no real returns can be processed.',
+      'We can’t take back opened bags or baked goods. If we packed the wrong item or it arrived damaged, we’d ask you to let us know within 48 hours.',
   },
   {
     question: 'How should I store my beans?',
     answer:
-      'Keep them whole bean, sealed, away from light and heat. For bags you will not finish within three weeks, freeze them sealed and thaw fully before opening. Avoid the fridge, where condensation meets the beans every time the door opens.',
+      'Seal the bag after each brew and keep it in a cool, dark cupboard. For more than three weeks, freeze the beans in small sealed batches. Let each batch thaw before opening.',
   },
   {
     question: 'How do coupons work?',
     answer:
-      'Join the newsletter to reveal WELCOME15 for 15% off orders over ₹500, or use BREW10 for 10% off orders over ₹900. Enter a code in the bag or at checkout. Coupons apply to the merchandise subtotal and are stored only in your browser.',
+      'Enter one code in your bag. WELCOME15 takes 15% off when you spend ₹500 or more. BREW10 takes 10% off from ₹900.',
   },
   {
     question: 'Can I order brew-bar drinks for delivery?',
     answer:
-      'The Brew Bar menu is a sample menu for our Church Street bar. In this demo, drinks can be added to the same bag as beans, bakery and tools so you can experience product customisation and checkout end to end.',
+      'You can add a drink to your demo bag to try the milk and size choices. We don’t deliver drinks.',
   },
   {
     question: 'How does the account and checkout demo work?',
     answer:
-      'Everything runs in your browser using local storage. Signing in creates a local demo session without contacting a server; use any email and a password you do not reuse anywhere else. Placing an order records it only on this device and clears the bag. Nothing is sent, charged or shipped.',
+      'Use made-up details and a password you don’t use elsewhere. Your profile and order history stay in this browser. Clear the site data to remove them.',
   },
 ];

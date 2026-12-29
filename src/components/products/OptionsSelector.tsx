@@ -37,8 +37,8 @@ export function OptionsSelector({ product, selected, onChange, className }: Opti
         return (
           <fieldset key={group.id} className="min-w-0 border-0 p-0">
             <legend className="mb-0 flex w-full items-baseline justify-between gap-3 p-0">
-              <span className="text-[11px] font-bold uppercase tracking-[0.17em] text-fg">{group.label}</span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">
+              <span className="text-base font-semibold text-fg">{group.label}</span>
+              <span className="text-sm text-muted">
                 {group.type === 'single'
                   ? selected[group.id]
                     ? 'Selected'

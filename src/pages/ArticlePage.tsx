@@ -52,7 +52,7 @@ export default function ArticlePage() {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      pushToast('Story link copied', { description: 'Share a slow read with someone.', variant: 'success' });
+      pushToast('Story link copied', { variant: 'success' });
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       pushToast('Could not copy automatically', {
@@ -70,9 +70,9 @@ export default function ArticlePage() {
         style={{ scaleX: scrollYProgress }}
       />
 
-      <div className="border-b border-line bg-surface">
-        <div className="wrap pb-14 pt-28 sm:pb-16 sm:pt-36 lg:pb-20 lg:pt-40">
-          <Breadcrumbs
+      <div className="journal-mast border-b border-line bg-bg">
+        <div className="wrap pb-10 pt-20 sm:pt-24 lg:pb-14 lg:pt-28 lg:grid lg:grid-cols-[3fr_2fr] lg:gap-x-16">
+          <Breadcrumbs className="lg:col-span-full"
             items={[
               { label: 'Home', to: '/' },
               { label: 'Journal', to: '/journal' },
@@ -80,15 +80,15 @@ export default function ArticlePage() {
             ]}
           />
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] font-bold uppercase tracking-[0.17em] text-muted">
-            <span className="border border-line-strong px-2.5 py-1 text-fg">{article.category}</span>
+          <div className="lg:col-span-full mt-8 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] font-bold uppercase tracking-[0.17em] text-muted">
+            <span className="rounded-full bg-surface px-3 py-1 text-accent">{article.category}</span>
             <time dateTime={article.date}>{formatDate(article.date)}</time>
             <span className="info-dot" />
             <span>{article.readTime}</span>
           </div>
 
-          <h1 className="display mt-5 max-w-[1040px] text-[clamp(2.6rem,6vw,5.5rem)]">{article.title}</h1>
-          <p className="mt-6 max-w-[720px] font-serif text-[1.4rem] italic leading-[1.35] text-fg/72 sm:text-[1.65rem]">
+          <h1 className="display mt-5 lg:row-span-2 text-[clamp(2.6rem,6vw,5.5rem)]">{article.title}</h1>
+          <p className="mt-6 max-w-[720px] handwritten text-[1.65rem] leading-[1.22] text-accent sm:text-[2rem]">
             {article.excerpt}
           </p>
 
@@ -108,7 +108,7 @@ export default function ArticlePage() {
       </div>
 
       <article>
-        <div className="wrap pt-8 sm:pt-10">
+        <div className="mx-auto max-w-[1600px]">
           <figure>
             <div className="relative aspect-[16/10] max-h-[720px] w-full overflow-hidden bg-surface2 sm:aspect-[16/8.5]">
               <ResponsiveImage
@@ -118,8 +118,8 @@ export default function ArticlePage() {
                 priority
               />
             </div>
-            <figcaption className="mt-2.5 text-[10.5px] leading-relaxed text-muted">
-              {article.imageAlt}. Styled sample photograph via our licensed stock library.
+            <figcaption className="mx-5 mt-2.5 text-xs leading-relaxed text-muted">
+              {article.imageAlt}.
             </figcaption>
           </figure>
         </div>
@@ -223,7 +223,7 @@ export default function ArticlePage() {
             ))}
 
             {article.takeaways && article.takeaways.length > 0 && (
-              <aside aria-label="Key takeaways" className="mt-12 border border-line bg-surface p-6 sm:p-8">
+              <aside aria-label="Key takeaways" className="receipt-note mt-12 border border-line bg-surface p-6 sm:p-8">
                 <p className="eyebrow text-muted">Take it with you</p>
                 <h2 className="mt-3 font-serif text-[1.9rem] leading-none">
                   The short <em className="italic text-accent">version.</em>

@@ -1,3 +1,5 @@
+import { Doodle } from '@/components/ui/Doodle';
+import { navigateTabs } from '@/lib/tabNavigation';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm, type UseFormRegisterReturn } from 'react-hook-form';
@@ -12,17 +14,13 @@ import {
   EyeOff,
   Heart,
   Info,
-  KeyRound,
-  LockKeyhole,
   LogOut,
   Mail,
   MapPin,
-  Package,
   Pencil,
   ShieldCheck,
   ShoppingBag,
   Truck,
-  UserRound,
 } from 'lucide-react';
 import type { Order } from '@/types/commerce';
 import { PageIntro } from '@/components/layout/PageIntro';
@@ -37,24 +35,18 @@ import { pushToast } from '@/store/toastStore';
 
 type AuthMode = 'signin' | 'register' | 'forgot';
 
-const MODE_COPY: Record<AuthMode, { tab: string; title: string; blurb: string; action: string }> = {
+const MODE_COPY: Record<AuthMode, { tab: string; blurb: string }> = {
   signin: {
     tab: 'Sign in',
-    title: 'Welcome back.',
-    blurb: 'Pick up where you left off. Use any email you like — this demo keeps everything in your browser.',
-    action: 'Sign in locally',
+    blurb: 'Sign in to see orders saved on this device.',
   },
   register: {
     tab: 'Create account',
-    title: 'Pull up a chair.',
-    blurb: 'A local profile remembers your name and shows your demo orders. No email is ever sent.',
-    action: 'Create local account',
+    blurb: 'Your name and email will be saved in this browser.',
   },
   forgot: {
     tab: 'Forgot password',
-    title: 'Happens to the best of us.',
-    blurb: 'Enter your email and we will pretend to send a reset link. Nothing leaves this device.',
-    action: 'Simulate reset email',
+    blurb: 'Enter your email to see how to sign back in.',
   },
 };
 
@@ -221,7 +213,7 @@ function SignInForm({ onSwitch }: { onSwitch: (mode: AuthMode) => void }) {
       </p>
 
       <div className="mt-6 border border-dashed border-line bg-surface/60 p-4">
-        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Try the sample regular</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Sample account</p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-fg/85">
           Sign in as <span className="font-semibold">{SAMPLE_EMAIL}</span> with any password to see a sample order
           in your history.
@@ -379,16 +371,11 @@ function ForgotForm({ onSwitch }: { onSwitch: (mode: AuthMode) => void }) {
         <span className="flex h-12 w-12 items-center justify-center bg-accent text-accent-ink">
           <Mail size={20} strokeWidth={1.8} aria-hidden="true" />
         </span>
-        <h3 className="mt-5 font-serif text-[2rem] leading-[1.05]">Reset link “sent”.</h3>
+        <h3 className="mt-5 font-serif text-[2rem] leading-[1.05]">No reset needed</h3>
         <p className="mt-3 text-sm leading-[1.75] text-muted">
-          If this were a real storefront, a reset link would be on its way to{' '}
-          <span className="font-semibold text-fg">{sentTo}</span>. In this frontend-only demo, no email is sent and
-          no reset is needed — any password of six characters or more signs you in.
+          Sign in with <span className="font-semibold text-fg">{sentTo}</span> and any six characters. No email was sent.
         </p>
-        <div className="mt-6 border border-dashed border-line bg-surface/60 p-4 text-xs leading-relaxed text-muted">
-          <span className="font-semibold text-fg">Why?</span> There are no accounts on a server, so there is nothing
-          to recover. Passwords are never stored.
-        </div>
+
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
           <button type="button" onClick={() => onSwitch('signin')} className="btn btn-ink flex-1">
             Back to sign in
@@ -433,7 +420,7 @@ function ForgotForm({ onSwitch }: { onSwitch: (mode: AuthMode) => void }) {
       </div>
 
       <button type="submit" disabled={isSubmitting} className="btn btn-ink mt-7 w-full">
-        {isSubmitting ? 'Pretending to send…' : 'Simulate reset email'}
+        {isSubmitting ? 'Checking…' : 'Continue'}
         <ArrowRight size={15} aria-hidden="true" />
       </button>
 
@@ -458,82 +445,23 @@ function AuthPanel() {
   return (
     <>
       <PageIntro
-        eyebrow="Account · local demo"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Account' }]}
-        title={
-          <>
-            Your corner of <em className="italic text-accent">the bar.</em>
-          </>
-        }
-        description={
-          <p>
-            Keep your wishlist, profile and demo orders together. Accounts here are a frontend demonstration — a
-            local profile stored in this browser, not a secure login.
-          </p>
-        }
+        title="Your account"
+        description="Use made-up details for this demo. Anyone who uses this browser can see your profile and orders."
       />
 
       <section aria-label="Account access" className="pb-24 pt-10 sm:pt-12 lg:pb-32 lg:pt-14">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-          <div className="lg:col-span-5">
-            <p className="eyebrow text-muted">How this works</p>
-            <h2 className="display mt-4 text-[clamp(2.4rem,4.4vw,3.8rem)]">
-              A real welcome,
-              <br />
-              <em className="italic text-accent">a pretend account.</em>
-            </h2>
-            <p className="mt-5 max-w-md text-[15px] leading-[1.8] text-muted">
-              There is no login server behind this page. Signing in creates a profile in local storage so you can
-              try the account area, see order history and pick up a saved name at checkout.
-            </p>
-
-            <ul className="mt-8 divide-y divide-line border-y border-line">
-              {[
-                {
-                  icon: ShieldCheck,
-                  title: 'No password is ever kept',
-                  body: 'The password field only checks length in your browser. Nothing is stored, sent or verified.',
-                },
-                {
-                  icon: Package,
-                  title: 'Demo orders, kept locally',
-                  body: 'Orders placed in the demo checkout appear in your history on this device only.',
-                },
-                {
-                  icon: Heart,
-                  title: 'Wishlist stays yours',
-                  body: 'Saved pieces live in this browser and follow you between visits — no sign-in required.',
-                },
-                {
-                  icon: Info,
-                  title: 'Not real authentication',
-                  body: 'Anyone with access to this browser can open the account. Never use a real password.',
-                },
-              ].map((item) => (
-                <li key={item.title} className="flex items-start gap-3.5 py-4.5">
-                  <item.icon size={18} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
-                  <div>
-                    <p className="text-sm font-semibold leading-snug">{item.title}</p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-muted">{item.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-7 flex items-start gap-3 border-l-2 border-accent pl-4 text-[12px] leading-relaxed text-muted">
-              <Info size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
-              <p>
-                <span className="font-semibold text-fg">Frontend-only demo.</span> This is not secure
-                authentication. Clearing site data removes your profile, wishlist and orders.
-              </p>
-            </div>
+          <div className="account-photo relative hidden min-h-96 lg:col-span-6 lg:block">
+            <img src="/images/cafe-window-1280.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <Doodle kind="cat" className="account-cat" />
           </div>
-
-          <div className="lg:col-span-7">
-            <div className="border border-line bg-surface">
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-line bg-bg">
               <div
                 role="tablist"
                 aria-label="Account options"
+                onKeyDown={navigateTabs}
                 className="grid grid-cols-3 border-b border-line"
               >
                 {(['signin', 'register', 'forgot'] as AuthMode[]).map((item) => {
@@ -546,6 +474,7 @@ function AuthPanel() {
                       id={`auth-tab-${item}`}
                       aria-selected={active}
                       aria-controls="auth-panel"
+                      tabIndex={active ? 0 : -1}
                       onClick={() => setMode(item)}
                       className={cn(
                         'relative min-h-13 px-2 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.13em] transition-colors sm:text-[11.5px]',
@@ -571,31 +500,7 @@ function AuthPanel() {
                 aria-labelledby={`auth-tab-${mode}`}
                 className="p-5 sm:p-8 lg:p-10"
               >
-                <span className="flex h-11 w-11 items-center justify-center border border-line-strong text-fg">
-                  {mode === 'signin' ? (
-                    <KeyRound size={19} strokeWidth={1.6} aria-hidden="true" />
-                  ) : mode === 'register' ? (
-                    <UserRound size={19} strokeWidth={1.6} aria-hidden="true" />
-                  ) : (
-                    <LockKeyhole size={19} strokeWidth={1.6} aria-hidden="true" />
-                  )}
-                </span>
-                <h2 className="mt-4 font-serif text-[2.2rem] leading-[1.02] sm:text-[2.6rem]">
-                  {mode === 'signin' ? (
-                    <>
-                      Welcome <em className="italic text-accent">back.</em>
-                    </>
-                  ) : mode === 'register' ? (
-                    <>
-                      Pull up <em className="italic text-accent">a chair.</em>
-                    </>
-                  ) : (
-                    <>
-                      Happens to the <em className="italic text-accent">best of us.</em>
-                    </>
-                  )}
-                </h2>
-                <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-muted">{copy.blurb}</p>
+                <p className="mb-6 text-sm leading-relaxed text-muted">{copy.blurb}</p>
 
                 <div className="mt-7">
                   {mode === 'signin' && <SignInForm onSwitch={setMode} />}
@@ -647,7 +552,7 @@ function OrderCard({ order, defaultOpen = false }: { order: Order; defaultOpen?:
                 {order.lines.length > 1 ? ` + ${order.lines.length - 1} more` : ''}
               </p>
               <p className="mt-0.5 text-[11px] text-muted">
-                {formatShortDate(order.createdAt)} · {itemCount} {itemCount === 1 ? 'piece' : 'pieces'}
+                {formatShortDate(order.createdAt)} · {itemCount} {itemCount === 1 ? 'item' : 'items'}
               </p>
             </div>
           </div>
@@ -888,7 +793,7 @@ function ProfileCard() {
             Wishlist
           </span>
           <span className="flex items-center gap-2 text-xs text-muted">
-            {wishlistCount} {wishlistCount === 1 ? 'piece' : 'pieces'}
+            {wishlistCount} {wishlistCount === 1 ? 'item' : 'items'}
             <ArrowUpRight size={14} aria-hidden="true" />
           </span>
         </Link>
@@ -940,7 +845,6 @@ function AccountDashboard() {
   return (
     <>
       <PageIntro
-        eyebrow="Account · local demo"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Account' }]}
         title={
           <>
@@ -957,16 +861,16 @@ function AccountDashboard() {
 
       <section aria-label="Account overview" className="pb-24 pt-10 sm:pt-12 lg:pb-32 lg:pt-14">
         <div className="wrap">
-          <div className="mb-9 flex flex-col gap-3 border border-dashed border-accent/60 bg-accent/[0.06] p-4 text-sm leading-relaxed sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="mb-9 flex flex-col gap-3 border-l-2 border-accent bg-accent/[0.06] p-4 text-sm leading-relaxed sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <p className="flex items-start gap-3">
               <ShieldCheck size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
               <span>
-                <span className="font-semibold">Insecure local demo account.</span> Stored unencrypted in this
+                <span className="font-semibold">Demo account.</span> Stored unencrypted in this
                 browser. No password is kept and no server knows you are signed in.
               </span>
             </p>
             <Link to="/help" className="link-line shrink-0">
-              Read the demo notes
+              How storage works
             </Link>
           </div>
 
@@ -997,10 +901,10 @@ function AccountDashboard() {
                   </span>
                   <p className="eyebrow mt-5 text-muted">No orders yet</p>
                   <h3 className="mt-3 font-serif text-[2rem] leading-[1.05]">
-                    Your first bag is <em className="italic text-accent">waiting.</em>
+                    No orders yet
                   </h3>
                   <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
-                    Complete a sample checkout and it will appear here with its pieces, delivery details and demo
+                    Complete a sample checkout and it will appear here with its items, delivery details and demo
                     total. No payment is ever requested.
                   </p>
                   <Link to="/shop" className="btn btn-ink mt-6">

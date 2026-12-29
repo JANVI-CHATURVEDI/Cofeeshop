@@ -21,7 +21,7 @@ const SORT_OPTIONS: { id: SortId; label: string }[] = [
   { id: 'newest', label: 'Newest first' },
   { id: 'price-asc', label: 'Price: low to high' },
   { id: 'price-desc', label: 'Price: high to low' },
-  { id: 'rating', label: 'Top rated' },
+  { id: 'rating', label: 'Sample rating' },
 ];
 
 const VALID_CATEGORIES = new Set<string>(['all', ...CATEGORY_ORDER]);
@@ -76,7 +76,7 @@ function FilterPanel({
     <div className="space-y-8">
       <fieldset className="border-0 p-0">
         <legend className="eyebrow mb-3 text-muted">Collection</legend>
-        <div className="border-t border-line">
+        <div className="space-y-1">
           {(['all', ...CATEGORY_ORDER] as CategoryFilter[]).map((id) => {
             const selected = category === id;
             const label = id === 'all' ? 'Everything' : CATEGORY_META[id].label;
@@ -86,8 +86,8 @@ function FilterPanel({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onCategory(id)}
-                className={`flex min-h-12 w-full items-center justify-between gap-3 border-b border-line py-2.5 text-left transition-colors ${
-                  selected ? 'text-fg' : 'text-muted hover:text-fg'
+                className={`flex min-h-12 w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors ${
+                  selected ? 'rounded-xl bg-surface text-accent' : 'text-muted hover:text-fg'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -97,10 +97,10 @@ function FilterPanel({
                       selected ? 'bg-accent' : 'bg-transparent'
                     }`}
                   />
-                  <span className={`font-serif text-[1.4rem] leading-none ${selected ? 'italic' : ''}`}>{label}</span>
+                  <span className={`text-base leading-tight ${selected ? 'font-bold' : ''}`}>{label}</span>
                 </span>
-                <span className="text-[10px] font-bold tabular-nums tracking-[0.14em] text-muted">
-                  {String(categoryCounts[id]).padStart(2, '0')}
+                <span className="text-sm font-bold tabular-nums text-muted">
+                  {categoryCounts[id]}
                 </span>
               </button>
             );
@@ -134,7 +134,7 @@ function FilterPanel({
           <span>{formatINR(MAX_PRODUCT_PRICE)}+</span>
         </div>
         <p className="mt-3 text-[11px] leading-relaxed text-muted">
-          Filters by base price; customisations and add-ons are added at the bag.
+          Prices shown before extras.
         </p>
       </div>
 
@@ -288,23 +288,13 @@ export default function ShopPage() {
   return (
     <>
       <PageIntro
-        eyebrow="The shop"
+        photo={category === 'all' ? 'cafe-tiles' : CATEGORY_META[category].image}
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Shop' }]}
-        title="Good coffee, chosen slowly."
-        description={
-          <>
-            <p>
-              Fifteen pieces, made in small batches: single-estate beans, brew-bar classics, bakery from the
-              kitchen and tools for the morning ritual.
-            </p>
-            <p className="mt-3 text-xs text-muted/85">
-              All products, prices and availability are sample content for this fictional shop.
-            </p>
-          </>
-        }
+        title={category === 'all' ? 'The Sāra shop' : CATEGORY_META[category].label}
+        description={category === 'all' ? 'Pick up a bag of our house blend or order a tumbler of filter coffee with a warm bun.' : CATEGORY_META[category].description}
       />
 
-      <section aria-label="Shop catalogue" className="pb-24 pt-10 sm:pt-12 lg:pb-32 lg:pt-14">
+      <section aria-label="Shop catalogue" className="pb-20 pt-6 lg:pt-10">
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
           <aside className="hidden lg:col-span-3 lg:block" aria-label="Shop filters">
             <div className="sticky top-28">
@@ -312,10 +302,10 @@ export default function ShopPage() {
               <div className="mt-9 border-t border-line pt-6">
                 <p className="eyebrow text-muted">Not sure where to start?</p>
                 <p className="mt-2 font-serif text-[1.45rem] italic leading-[1.2]">
-                  House Blend No. 1 is the cup we make for ourselves.
+                  For coffee with milk, try House Blend No. 1.
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-muted">
-                  Milk chocolate, roasted almond and orange peel. Forgiving in every brewer.
+                  A medium roast from Chikmagalur and Araku Valley.
                 </p>
                 <button
                   type="button"
@@ -330,8 +320,8 @@ export default function ShopPage() {
 
           <div className="min-w-0 lg:col-span-9">
             <div className="flex flex-col gap-4 border-b border-line pb-5 xl:flex-row xl:items-center xl:justify-between">
-              <div className="flex flex-1 flex-wrap items-center gap-2.5">
-                <div className="relative min-w-0 flex-1 basis-full sm:basis-[300px] sm:flex-none">
+              <div className="flex flex-1 items-center gap-2.5">
+                <div className="relative min-w-0 flex-1 sm:basis-[300px] sm:flex-none">
                   <label htmlFor="shop-search" className="sr-only">
                     Search the shop
                   </label>
@@ -345,7 +335,7 @@ export default function ShopPage() {
                     type="search"
                     value={query}
                     onChange={(event) => writeParams({ q: event.target.value })}
-                    placeholder="Search beans, notes, tools…"
+                    placeholder="Search shop…"
                     autoComplete="off"
                     className="field min-h-12 w-full py-2.5 pl-10 pr-9 text-sm"
                   />
@@ -379,10 +369,10 @@ export default function ShopPage() {
 
               <div className="flex items-center justify-between gap-3 sm:justify-end">
                 <p className="text-xs text-muted lg:hidden" aria-live="polite">
-                  {results.length} {results.length === 1 ? 'piece' : 'pieces'}
+                  {results.length} {results.length === 1 ? 'item' : 'items'}
                 </p>
                 <div className="flex items-center gap-2">
-                  <label htmlFor="shop-sort" className="hidden text-[10px] font-bold uppercase tracking-[0.16em] text-muted sm:block">
+                  <label htmlFor="shop-sort" className="sr-only text-[10px] font-bold uppercase tracking-[0.16em] text-muted sm:not-sr-only">
                     Sort
                   </label>
                   <select
@@ -403,10 +393,10 @@ export default function ShopPage() {
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p className="hidden text-xs text-muted lg:block" aria-live="polite">
                 Showing <span className="font-semibold text-fg">{String(results.length).padStart(2, '0')}</span> of{' '}
-                {products.length} pieces
+                {products.length} items
                 {query.trim() ? ` for “${query.trim()}”` : ''}
               </p>
               <div className="flex flex-wrap items-center gap-2" aria-label="Active filters">
@@ -447,7 +437,7 @@ export default function ShopPage() {
                 initial={reduce ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8 grid grid-cols-2 gap-x-3 gap-y-11 sm:gap-x-5 sm:gap-y-14 xl:grid-cols-3"
+                className="mt-5 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-5 sm:gap-y-14 xl:grid-cols-3"
               >
                 {results.map((product) => (
                   <ProductCard key={product.id} product={product} />
@@ -460,11 +450,10 @@ export default function ShopPage() {
                 </span>
                 <p className="eyebrow mt-5 text-muted">Nothing on this shelf</p>
                 <h2 className="mt-3 font-serif text-[2.2rem] leading-[1] sm:text-[2.7rem]">
-                  No lots match <em className="italic">that combination.</em>
+                  No products found
                 </h2>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-                  Try a broader search, raise the price ceiling or clear a filter. The full shelf has fifteen
-                  pieces to browse.
+                  Try a different search or remove a filter.
                 </p>
                 <button type="button" onClick={clearAll} className="btn btn-ink mt-6">
                   Clear all filters
@@ -472,18 +461,7 @@ export default function ShopPage() {
               </div>
             )}
 
-            <div className="mt-16 border-t border-line pt-8">
-              <p className="text-xs leading-relaxed text-muted">
-                Looking for something specific?{' '}
-                <a
-                  href="mailto:hello@saracoffee.example"
-                  className="font-semibold text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
-                >
-                  hello@saracoffee.example
-                </a>{' '}
-                — our fictional bar team replies within one working day.
-              </p>
-            </div>
+
           </div>
         </div>
       </section>
@@ -493,7 +471,7 @@ export default function ShopPage() {
           <FilterPanel {...filterProps} idPrefix="mobile-filter" />
           <div className="mt-auto pt-8">
             <button type="button" onClick={() => setFiltersOpen(false)} className="btn btn-ink w-full">
-              Show {results.length} {results.length === 1 ? 'piece' : 'pieces'}
+              Show {results.length} {results.length === 1 ? 'item' : 'items'}
             </button>
             <button
               type="button"

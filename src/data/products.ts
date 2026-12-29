@@ -63,7 +63,7 @@ export const products: Product[] = [
     id: 'house-blend',
     slug: 'house-blend-no-1',
     name: 'House Blend No. 1',
-    tagline: 'The cup we make for ourselves at 7 a.m.',
+    tagline: 'Our house espresso, blended for milk.',
     category: 'coffee',
     type: 'beans',
     price: 520,
@@ -73,9 +73,9 @@ export const products: Product[] = [
       { name: 'pour-over-ritual', alt: 'Coffee being poured through a glass pour-over brewer' },
     ],
     description:
-      'Our everyday blend: soft acidity, deep chocolate sweetness and enough body to stand up to milk. Built on washed Chikmagalur arabica for clarity, with a little natural Araku for ripe fruit and weight.',
+      'This is the coffee we use for our lattes. It’s a blend of Chikmagalur and Araku beans, with plenty of chocolate and a little orange peel. Lovely with milk.',
     story:
-      'We spent four months and thirty-one roast profiles getting House Blend No. 1 to taste like the cup we kept pouring for ourselves at the roastery. It is not the loudest coffee on the shelf. It is the one you will finish without thinking, then make again.',
+      'We tried 31 roasts over four months before settling on this blend. The washed Chikmagalur coffee gives it a chocolate base. A little Araku adds the orange peel you taste at the end.',
     notes: ['Milk chocolate', 'Roasted almond', 'Orange peel'],
     ingredients: ['100% arabica coffee'],
     roast: 'Medium',
@@ -128,7 +128,7 @@ export const products: Product[] = [
     id: 'baba-budangiri-washed',
     slug: 'baba-budangiri-washed',
     name: 'Baba Budangiri Washed',
-    tagline: 'A bright, clean highland cup with a long finish.',
+    tagline: 'A washed coffee for pour-over.',
     category: 'coffee',
     type: 'beans',
     price: 620,
@@ -138,9 +138,9 @@ export const products: Product[] = [
       { name: 'steam-cup', alt: 'A white cup of black coffee with roasted beans on a dark table' },
     ],
     description:
-      'A single-estate washed lot from the misty slopes of Baba Budangiri. Expect a syrupy body, jaggery sweetness and a crisp green-apple acidity that lingers like a good conversation.',
+      'Try this one black and take your time. We taste green apple in the first few sips, then jaggery and cashew as it cools.',
     story:
-      'This lot comes from a 14-acre holding where coffee grows under silver oak and pepper vines. Cherries are hand-picked, floated, then fermented for 36 hours before drying slowly on raised beds. We roast it light-medium to keep that mountain-air clarity.',
+      'The coffee grows under silver oak and pepper vines on a 14-acre farm. After picking, the growers float the cherries in water to sort them, then ferment the coffee and dry it on raised beds.',
     notes: ['Jaggery', 'Green apple', 'Cashew'],
     ingredients: ['100% arabica coffee'],
     roast: 'Light–medium',
@@ -196,9 +196,9 @@ export const products: Product[] = [
       { name: 'coffee-extraction', alt: 'Fresh espresso running into a cup' },
     ],
     description:
-      'A fruit-forward natural from the high plateaus of Araku Valley. Dried whole on raised beds for eighteen days, it lands somewhere between strawberry jam and dark chocolate — vivid, but never cloying.',
+      'The growers in Araku dry the whole coffee cherries on raised beds for 18 days. Brew it in a pour-over and you’ll see why it reminds us of strawberry jam on dark chocolate.',
     story:
-      'Araku is one of those places that rewrites what you think Indian coffee can taste like. Smallholder families here grow on tribal-owned land at 1,000 metres, surrounded by forest. We buy the ripest cherry, dry it slowly, and roast light-medium so the fruit stays lift-off rather than jammy.',
+      'In Araku Valley the growers dry the cherries whole, turning them by hand for 18 days. Try a sip while the coffee is hot, then another as it cools. That’s when the strawberry note comes through.',
     notes: ['Strawberry', 'Dark cocoa', 'Black cherry'],
     ingredients: ['100% arabica coffee'],
     roast: 'Light–medium',
@@ -261,9 +261,9 @@ export const products: Product[] = [
       { name: 'pour-over-ritual', alt: 'Pour-over coffee being prepared on a wooden counter' },
     ],
     description:
-      'A honey-processed lot from a family farm on the edge of the Kodagu forest. The sticky cherry mucilage dries slowly in the shade, leaving wildflower sweetness, toasted pecan and a gentle dried-apricot finish.',
+      'There’s no honey in the bag! The growers leave some of the sticky fruit on the beans while they dry. We get apricot and a lovely toasted pecan flavour.',
     story:
-      'Honey processing here is a patient, tactile thing: the skin is removed, but the sweet mucilage stays on the bean through drying. The result sits between a washed coffee’s clarity and a natural’s lushness. We roast it just into medium to keep the honey note liquid, not caramelised.',
+      'For this lot the growers remove the cherry skin but leave the sticky layer of fruit on the beans as they dry. That’s what “honey process” means. There’s no honey added.',
     notes: ['Wildflower honey', 'Pecan', 'Dried apricot'],
     ingredients: ['100% arabica coffee'],
     roast: 'Light–medium',
@@ -319,9 +319,9 @@ export const products: Product[] = [
       { name: 'steam-cup', alt: 'A white cup of black coffee with beans on a dark surface' },
     ],
     description:
-      'Peaberry is the uncommon single bean that grows inside a coffee cherry instead of a pair. From Wayanad’s shaded slopes, this lot is dense, syrupy and dark-fruited — plum, bitter chocolate and a whisper of clove.',
+      'Most coffee cherries hold two beans. A peaberry has just one round one. We use this Wayanad coffee in our filter blend for its rich, dark chocolate flavour.',
     story:
-      'Peaberries are separated by hand after milling. They roast more evenly than their flat-sided siblings and carry a rounder, denser sweetness. This washed lot is roasted medium-dark for a plush body that holds its own in a strong cup of milk coffee.',
+      'Most coffee cherries contain two seeds. A peaberry forms when just one develops. The growers sort these round beans by hand after milling. We roast them medium-dark for filter coffee with milk.',
     notes: ['Dark plum', 'Bitter chocolate', 'Clove'],
     ingredients: ['100% arabica coffee'],
     roast: 'Medium–dark',
@@ -377,9 +377,9 @@ export const products: Product[] = [
       { name: 'beans-light', alt: 'Macro detail of pale roasted coffee beans' },
     ],
     description:
-      'A 72-hour anaerobic natural from a smallholder lot at 1,400 metres. Fermented in sealed tanks with wild rose petals, then dried slowly under shade. The cup is floral and juicy, with white peach up front and a clean cacao-nib finish.',
+      'Three growers in Baba Budangiri tried fermenting coffee cherries with wild rose petals. We loved the peachy sweetness so much we bought enough for 240 bags.',
     story:
-      'Winter Bloom began as an experiment with three growers in Baba Budangiri: one tank, one recipe, 240 bags. The cherries rest in sealed vessels for 72 hours before drying, drawing out rose-like aromatics without losing the structure of the cup. When this lot is gone, it is gone until next winter.',
+      'We worked with three growers in Baba Budangiri on this batch. They sealed the cherries in a tank with wild rose petals for three days before drying them. The harvest yielded 240 bags.',
     notes: ['White peach', 'Candied rose', 'Cacao nib'],
     ingredients: ['100% arabica coffee'],
     roast: 'Light',
@@ -433,7 +433,7 @@ export const products: Product[] = [
     id: 'signature-latte',
     slug: 'signature-latte',
     name: 'Sāra Signature Latte',
-    tagline: 'Two ristretto shots, velvet milk, a finish of dark cocoa.',
+    tagline: 'Two shots of ristretto with steamed milk and cocoa.',
     category: 'brew-bar',
     type: 'drink',
     price: 240,
@@ -443,9 +443,9 @@ export const products: Product[] = [
       { name: 'latte-saucer', alt: 'A finished latte on a white saucer over a wooden counter' },
     ],
     description:
-      'Our house latte, built on a shorter, sweeter extraction of House Blend No. 1. Steamed milk folds into dark chocolate and toasted hazelnut, with just enough cocoa on top to make the first sip feel like dessert.',
+      'We pull a short shot of House Blend No. 1, add steamed milk and dust the top with cocoa.',
     story:
-      'The trick is in the cut: we pull a ristretto-style shot so the milk sweetens the cup instead of flattening it. Every barista on the bar is trained to steam milk to 60–62°C — hot enough to comfort, cool enough to taste.',
+      'We stop the espresso shot early for a more concentrated ristretto. Then we steam the milk to 60–62°C and pour it over the double shot.',
     notes: ['Dark chocolate', 'Toasted hazelnut', 'Silky milk'],
     ingredients: ['Double ristretto (House Blend No. 1)', 'Milk of your choice', 'Optional syrups and dusts as selected'],
     allergens: DRINK_ALLERGENS,
@@ -526,7 +526,7 @@ export const products: Product[] = [
       { label: 'Espresso', value: '18 g in, 32 g out in 24–27 seconds' },
       { label: 'Milk', value: 'Steamed to 60–62°C for a sweeter, quieter foam' },
       { label: 'Sizes', value: '8 oz · 12 oz · 16 oz' },
-      { label: 'Made at', value: 'The Brew Bar, Church Street, Bengaluru (sample location)' },
+      { label: 'Made at', value: 'Sāra Coffee, Ashok Nagar, Bengaluru' },
     ],
     pairsWith: ['butter-croissant', 'house-blend-no-1', 'cardamom-bun'],
     addedAt: '2026-03-04',
@@ -535,7 +535,7 @@ export const products: Product[] = [
     id: 'cardamom-filter-coffee',
     slug: 'cardamom-filter-coffee',
     name: 'Cardamom Filter Coffee',
-    tagline: 'Slow decoction, green cardamom, jaggery — the South Indian classic, our way.',
+    tagline: 'Filter coffee with green cardamom and jaggery.',
     category: 'brew-bar',
     type: 'drink',
     price: 160,
@@ -545,9 +545,9 @@ export const products: Product[] = [
       { name: 'filter-crema', alt: 'Top-down view of freshly brewed filter coffee with a golden crema' },
     ],
     description:
-      'A five-hour decoction of Wayanad Peaberry and House Blend, cut with hot milk, green cardamom and a little jaggery. Strong, aromatic and served in the traditional tumbler-and-davara set if you are staying in.',
+      'We brew the decoction for five hours, then add hot milk, jaggery and green cardamom. Staying in? We’ll bring yours in a steel tumbler and davara.',
     story:
-      'Our filter coffee is a small homage to the corner restaurants and homes where most of us learned to love coffee. We bloom the grounds with hot water, let the decoction drip slowly through a brass filter, and add cardamom at the end so its perfume stays bright.',
+      'We let the decoction drip through a brass filter for five hours. The cardamom goes in just before serving, while you can still smell the freshly ground spice.',
     notes: ['Green cardamom', 'Jaggery', 'Slow decoction'],
     ingredients: ['Filter decoction (Wayanad Peaberry & House Blend)', 'Hot milk of your choice', 'Green cardamom', 'Jaggery (as selected)'],
     allergens: ['Milk (unless a dairy-free milk is selected)'],
@@ -625,7 +625,7 @@ export const products: Product[] = [
       { label: 'Decoction', value: 'Wayanad Peaberry & House Blend, slow-dripped for 5 hours' },
       { label: 'Cardamom', value: 'Green cardamom, lightly crushed to order' },
       { label: 'Serve', value: 'Traditional 180 ml or heritage tumbler 240 ml' },
-      { label: 'Made at', value: 'The Brew Bar, Church Street, Bengaluru (sample location)' },
+      { label: 'Made at', value: 'Sāra Coffee, Ashok Nagar, Bengaluru' },
     ],
     pairsWith: ['cardamom-bun', 'wayanad-peaberry', 'butter-croissant'],
     addedAt: '2026-02-20',
@@ -644,9 +644,9 @@ export const products: Product[] = [
       { name: 'iced-pour', alt: 'Coffee being poured over ice into a tall glass' },
     ],
     description:
-      'Araku Valley Natural steeped for eighteen hours, poured over clear ice and finished with tonic and orange peel. Sparkling, bittersweet and dangerously easy to finish in one go.',
+      'We steep our Araku beans overnight, then pour the coffee over ice with tonic water and a strip of orange peel.',
     story:
-      'We wanted a cold coffee that did not rely on milk or sugar to be delicious. The natural fruit of the Araku lot does the heavy lifting; tonic adds bitterness and lift; orange peel ties it all together. Every batch of cold brew is steeped in-house for eighteen hours and used within four days.',
+      'We steep Araku Valley Natural for 18 hours. At the bar, we pour it over tonic and ice and twist a strip of orange peel over the glass.',
     notes: ['Bergamot', 'Cane sugar', 'Bright fizz'],
     ingredients: ['18-hour cold brew (Araku Valley Natural)', 'Tonic water', 'Orange peel (if selected)', 'Wildflower honey (if selected)'],
     allergens: ['None declared; tonic water contains quinine'],
@@ -697,7 +697,7 @@ export const products: Product[] = [
       { label: 'Cold brew', value: 'Araku Valley Natural, steeped 18 hours in filtered water' },
       { label: 'Tonic', value: 'A dry, cinchona-forward Indian tonic' },
       { label: 'Serve', value: 'Chilled, over clear ice, no milk' },
-      { label: 'Made at', value: 'The Brew Bar, Church Street, Bengaluru (sample location)' },
+      { label: 'Made at', value: 'Sāra Coffee, Ashok Nagar, Bengaluru' },
     ],
     pairsWith: ['araku-valley-natural', 'dark-chocolate-brownie', 'cardamom-bun'],
     addedAt: '2026-11-15',
@@ -716,9 +716,9 @@ export const products: Product[] = [
       { name: 'takeaway-latte', alt: 'A takeaway latte in a kraft cup on a wooden table' },
     ],
     description:
-      'A little darker and richer than our signature latte, sweetened with organic jaggery that melts into the espresso like caramel. Finished with a fine veil of cocoa. Comfort in a cup, without the sugar rush.',
+      'We stir jaggery straight into the espresso while it’s hot. Then in goes the frothy milk and a dusting of cocoa.',
     story:
-      'Jaggery has a minerally, almost smoky sweetness that plays beautifully with House Blend No. 1. We whisk a small amount into the hot espresso before the milk goes in, so every sip carries that caramel edge rather than a pocket of syrup at the bottom.',
+      'We whisk the jaggery into the espresso while it’s hot so it dissolves before we pour the milk. That keeps it from settling at the bottom of the cup.',
     notes: ['Caramelised jaggery', 'Cocoa', 'Toasted almond'],
     ingredients: ['Double espresso (House Blend No. 1)', 'Milk of your choice', 'Organic jaggery', 'Cocoa dust'],
     allergens: DRINK_ALLERGENS,
@@ -790,7 +790,7 @@ export const products: Product[] = [
       { label: 'Espresso', value: 'House Blend No. 1, 18 g in, 34 g out' },
       { label: 'Jaggery', value: 'Organic, grated to order and whisked into the shot' },
       { label: 'Sizes', value: '8 oz · 12 oz' },
-      { label: 'Made at', value: 'The Brew Bar, Church Street, Bengaluru (sample location)' },
+      { label: 'Made at', value: 'Sāra Coffee, Ashok Nagar, Bengaluru' },
     ],
     pairsWith: ['house-blend-no-1', 'cardamom-bun', 'butter-croissant'],
     addedAt: '2026-06-11',
@@ -799,7 +799,7 @@ export const products: Product[] = [
     id: 'butter-croissant',
     slug: 'butter-croissant',
     name: 'Butter Croissant',
-    tagline: 'Twenty-seven layers, cultured butter, a shatter you can hear.',
+    tagline: 'Twenty-seven layers of dough and cultured butter.',
     category: 'bakery',
     type: 'food',
     price: 170,
@@ -809,9 +809,9 @@ export const products: Product[] = [
       { name: 'lifestyle-flatlay', alt: 'A flat lay of a latte, cookie and coffee beans on a wooden board' },
     ],
     description:
-      'A proper French-style croissant: crisp honeycomb shell, tender open crumb and the clean, cultured-butter flavour that only comes from a slow three-day lamination.',
+      'We spend three days folding cultured butter into the dough. Best eaten warm, preferably over a plate. There will be crumbs.',
     story:
-      'Our pastry team laminates every batch by hand with 82% cultured butter from a small dairy in Karnataka. The dough rests overnight three times before shaping, which is why the layers are distinct rather than bready. Baked at 6 a.m., gone by noon.',
+      'Our butter comes from a dairy in Karnataka. We fold it into the dough by hand and let the dough rest overnight three times before shaping the croissants.',
     notes: ['Cultured butter', 'Toasted wheat', 'Wildflower honey'],
     ingredients: ['Refined wheat flour', 'Cultured butter (28%)', 'Whole milk', 'Cane sugar', 'Fresh yeast', 'Sea salt'],
     allergens: ['Gluten (wheat)', 'Milk'],
@@ -880,9 +880,9 @@ export const products: Product[] = [
       { name: 'cafe-window', alt: 'A small café table beside a window with a coffee pot and plants' },
     ],
     description:
-      'Our take on a Scandinavian kanelbulle, swapped with green cardamom and a pinch of black pepper. Pull-apart soft in the middle, caramelised at the edges, not overly sweet.',
+      'We twist the dough with green cardamom, brown sugar and a pinch of black pepper. Pull it apart while it’s warm.',
     story:
-      'The dough is enriched with brown butter and cardamom, rolled with a cardamom-sugar paste, knotted by hand and finished with pearl sugar. We grind the cardamom fresh each morning because the essential oils fade fast — and you can smell the difference from the door.',
+      'We grind the cardamom each morning. Some goes into the brown butter dough and the rest goes into the sugar paste we spread on it before tying each knot.',
     notes: ['Green cardamom', 'Brown butter', 'Pearl sugar'],
     ingredients: ['Refined wheat flour', 'Butter', 'Whole milk', 'Cane sugar', 'Green cardamom', 'Pearl sugar', 'Fresh yeast', 'Sea salt'],
     allergens: ['Gluten (wheat)', 'Milk'],
@@ -943,9 +943,9 @@ export const products: Product[] = [
       { name: 'steam-cup', alt: 'A white cup of black coffee with beans on a dark surface' },
     ],
     description:
-      'Dense, dark and unapologetically fudgy. We use 70% single-origin chocolate, brown sugar and a little espresso powder to deepen the cocoa, then finish each square with flaky sea salt.',
+      'We make these with 70% chocolate and a spoonful of espresso powder, then scatter flaky salt over the top.',
     story:
-      'A brownie should not need a glass of milk to be edible. Ours is deliberately less sweet, with a deep roasted-cocoa bitterness that makes it a natural partner to a pour-over or a small cup of filter coffee. Baked in small trays so every square gets a crackled edge.',
+      'We add a little espresso powder to the dark chocolate and bake in small trays for more edge pieces. Try one with a cup of filter coffee.',
     notes: ['70% dark chocolate', 'Molasses', 'Sea salt'],
     ingredients: ['Dark chocolate (70% cocoa)', 'Cultured butter', 'Cane sugar', 'Eggs', 'Refined wheat flour', 'Cocoa powder', 'Espresso powder', 'Sea salt'],
     allergens: ['Gluten (wheat)', 'Milk', 'Egg'],
@@ -1003,7 +1003,7 @@ export const products: Product[] = [
     id: 'stoneware-cup',
     slug: 'sara-stoneware-cup',
     name: 'Sāra Stoneware Cup',
-    tagline: 'A quiet, weighty cup with a matte oat glaze and a handle that fits.',
+    tagline: 'Wheel-thrown stoneware with a matte oat glaze.',
     category: 'tools',
     type: 'tool',
     price: 680,
@@ -1013,9 +1013,9 @@ export const products: Product[] = [
       { name: 'steam-cup', alt: 'A white cup of black coffee with beans on a dark surface' },
     ],
     description:
-      'Thrown and fired in a small Bengaluru studio, this stoneware cup is made for long coffees and slow mornings. The matte glaze feels like a river stone in the hand; the thick wall holds heat without burning your palm.',
+      'A pottery studio here in Bengaluru throws and fires these cups for us. The walls are thick enough to keep your coffee warm.',
     story:
-      'We wanted a cup that felt like part of the ritual, not another souvenir. Each one is thrown from high-fired stoneware, dipped in a food-safe matte glaze and fired twice. Small variations in tone and speckle are part of the process.',
+      'The potter throws each cup on a wheel and fires it twice. The speckles and the colour of the glaze vary a little from cup to cup.',
     ingredients: undefined,
     badges: [],
     inStock: true,
@@ -1071,9 +1071,9 @@ export const products: Product[] = [
       { name: 'copper-kettle', alt: 'A barista pouring water from a copper gooseneck kettle into a pour-over dripper' },
     ],
     description:
-      'A considered starter kit for anyone who wants to make excellent filter coffee at home: a glass pour-over dripper, a 600 ml glass server, 100 compostable filters, a walnut collar and a tested recipe card. Add a bag of House Blend and you are ready for tomorrow morning.',
+      'Everything we use for a pour-over at the café. You get a glass dripper, a 600 ml server, a walnut collar, 100 filters and our recipe.',
     story:
-      'We built this kit around the gear we actually reach for on the cupping table: simple, transparent, nothing that needs an app. The recipe card inside is the same one we use to teach our weekend brew classes, scaled for one to four cups.',
+      'The enclosed recipe card comes from our weekend classes. It gives coffee and water measurements for one to four cups.',
     badges: ['new'],
     inStock: true,
     rating: 4.9,

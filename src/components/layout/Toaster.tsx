@@ -15,14 +15,14 @@ export function Toaster() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed inset-x-0 bottom-5 z-[130] flex flex-col items-center gap-2 px-4 sm:bottom-7"
+      className="pointer-events-none fixed inset-x-0 bottom-5 z-[100] flex flex-col items-center gap-2 px-4 sm:bottom-7"
     >
       {toasts.map((toast) => {
         const Icon = ICONS[toast.variant];
         return (
           <div
             key={toast.id}
-            className="toast-in pointer-events-auto flex w-full max-w-[400px] items-start gap-3 border border-ivory/10 bg-espresso px-4 py-3.5 text-ivory shadow-[0_20px_55px_rgba(10,5,2,0.35)]"
+            className="toast-in pointer-events-auto flex w-full max-w-[400px] items-start gap-3 border border-ivory/10 bg-espresso px-4 py-3.5 text-ivory shadow-md"
           >
             <Icon
               size={18}

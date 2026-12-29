@@ -17,12 +17,14 @@ export function MobileMenu({ open, onClose, onSearch }: MobileMenuProps) {
   const toggleTheme = useUIStore((state) => state.toggleTheme);
 
   const links = [
-    { to: '/shop', label: 'Shop', index: '01' },
-    { to: '/story', label: 'Our Story', index: '02' },
-    { to: '/journal', label: 'Journal', index: '03' },
-    { to: '/account', label: user ? 'Account' : 'Sign in', index: '04' },
-    { to: '/wishlist', label: 'Wishlist', index: '05' },
-    { to: '/help', label: 'Help & shipping', index: '06' },
+    { to: '/shop', label: 'Shop' },
+    { to: '/#visit', label: 'Opening Hours' },
+    { to: '/story', label: 'Our Story' },
+    { to: '/journal', label: 'Journal' },
+    { to: '/account', label: user ? 'Account' : 'Sign in' },
+    { to: '/wishlist', label: 'Wishlist' },
+    { to: '/help', label: 'Help & shipping' },
+    { to: '/#brew-compass', label: 'Brew guide' },
   ];
 
   return (
@@ -37,8 +39,7 @@ export function MobileMenu({ open, onClose, onSearch }: MobileMenuProps) {
               className="group flex items-center justify-between border-b border-line py-3.5"
             >
               <span className="flex items-baseline gap-4">
-                <span className="text-[9px] font-bold tracking-[0.18em] text-muted">{link.index}</span>
-                <span className="font-serif text-[2.2rem] leading-none transition-transform duration-300 group-hover:translate-x-1">
+                <span className="font-display text-[1.8rem] leading-none transition-transform duration-300 group-hover:translate-x-1">
                   {link.label}
                 </span>
               </span>
@@ -86,7 +87,7 @@ export function MobileMenu({ open, onClose, onSearch }: MobileMenuProps) {
         </div>
 
         <div className="mt-auto pt-10">
-          <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">Say hello</p>
+          <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">Contact</p>
           <a
             href="mailto:hello@saracoffee.example"
             className="mt-1 inline-flex min-h-11 items-center font-serif text-xl text-fg underline decoration-line underline-offset-4 hover:decoration-fg"
@@ -94,7 +95,7 @@ export function MobileMenu({ open, onClose, onSearch }: MobileMenuProps) {
             hello@saracoffee.example
           </a>
           <p className="mt-2 max-w-xs text-xs leading-relaxed text-muted">
-            Sāra is a fictional coffee house and portfolio concept. Sign-in and checkout run only in this browser.
+            Demo shop · Email is unmonitored.
           </p>
         </div>
       </div>

@@ -180,7 +180,7 @@ export default function App() {
   }, [cartOpen, quickViewProductId]);
 
   return (
-    <div className="flex min-h-svh flex-col overflow-x-clip bg-bg text-fg">
+    <div className="relative flex min-h-svh flex-col overflow-x-clip bg-bg text-fg">
       <a
         href="#main-content"
         className="sr-only z-[200] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:inline-flex focus:min-h-11 focus:items-center focus:bg-espresso focus:px-5 focus:text-sm focus:font-semibold focus:text-ivory focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent"

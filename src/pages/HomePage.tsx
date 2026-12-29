@@ -11,9 +11,9 @@ export default function HomePage() {
   const [mountAll, setMountAll] = useState(false);
 
   useSeo({
-    title: 'Sāra Coffee Roasters — Slow mornings, poured properly.',
+    title: 'Sāra Coffee Roasters — South Indian coffee roasted in Bengaluru',
     description:
-      'Small-batch Indian coffee, roasted slowly in Bengaluru. Explore single-estate lots, brew-bar classics, bakery and the Sāra Journal. A fictional coffee house and portfolio concept.',
+      'Small-batch Indian coffee, roasted in Bengaluru. Explore single-estate lots, brew-bar classics, bakery and the Sāra Journal. A fictional coffee house and portfolio concept.',
     noSuffix: true,
   });
 
