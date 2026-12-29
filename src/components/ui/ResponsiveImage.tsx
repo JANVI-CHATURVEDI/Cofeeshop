@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface ResponsiveImageProps {
@@ -21,12 +21,20 @@ export function ResponsiveImage({
   imgClassName,
   priority = false,
 }: ResponsiveImageProps) {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
+  const imgRef = useRef<HTMLImageElement>(null);
   const largest = widths[widths.length - 1];
   const srcSet = widths.map((width) => `/images/${name}-${width}.webp ${width}w`).join(', ');
 
+  // Cached images can finish before React attaches onLoad, leaving them at opacity 0.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) setLoaded(true);
+  }, [name]);
+
   return (
     <img
+      ref={imgRef}
       src={`/images/${name}-${largest}.webp`}
       srcSet={srcSet}
       sizes={sizes}
@@ -36,6 +44,7 @@ export function ResponsiveImage({
       decoding="async"
       draggable={false}
       onLoad={() => setLoaded(true)}
+      onError={() => setLoaded(true)}
       className={cn(
         'h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out',
         loaded ? 'opacity-100' : 'opacity-0',
