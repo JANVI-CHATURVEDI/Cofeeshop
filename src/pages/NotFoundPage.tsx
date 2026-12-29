@@ -15,8 +15,7 @@ export default function NotFoundPage() {
 
   return (
     <>
-      <section aria-labelledby="not-found-heading" className="relative overflow-hidden border-b border-line bg-surface">
-        <div aria-hidden="true" className="fine-grid pointer-events-none absolute inset-0 opacity-40" />
+      <section aria-labelledby="not-found-heading" className="relative overflow-hidden border-b border-line bg-surface/65">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 top-10 h-[420px] w-[420px] rounded-full bg-accent/[0.07] blur-[110px]"

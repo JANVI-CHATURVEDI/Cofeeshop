@@ -57,7 +57,7 @@ export function Gallery() {
   const current = Math.min(count, Math.round(progress * (count - 1)) + 1);
 
   return (
-    <section aria-labelledby="gallery-heading" className="home-panel border-y border-line bg-surface">
+    <section aria-labelledby="gallery-heading" className="home-panel bg-bg">
       <div className="wrap flex flex-1 flex-col justify-center">
         <Reveal className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="max-w-[680px]">
@@ -89,7 +89,7 @@ export function Gallery() {
                 key={item.name}
                 data-gallery-frame
                 className={cn(
-                  'gallery-card group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden bg-surface2 sm:w-[46%] md:w-[38%] lg:aspect-auto lg:h-[clamp(280px,52svh,540px)]',
+                  'gallery-card group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface sm:w-[46%] md:w-[38%] lg:aspect-auto lg:h-[clamp(280px,52svh,540px)]',
                   SIZE_CLASS[item.size],
                 )}
               >

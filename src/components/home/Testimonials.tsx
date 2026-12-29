@@ -31,7 +31,7 @@ export function Testimonials() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="home-panel overflow-hidden"
+      className="home-panel overflow-hidden border-t border-line bg-surface/55"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}

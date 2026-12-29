@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { ArrowRight, Check, Copy, Mail } from 'lucide-react';
 import { Seal } from '@/components/ui/Seal';
+import { MagneticButton } from '@/components/motion/MagneticButton';
 import { pushToast } from '@/store/toastStore';
 
 const STORAGE_KEY = 'sara-newsletter';
@@ -103,13 +104,15 @@ export function Newsletter() {
     <section
       id="newsletter"
       aria-labelledby="newsletter-heading"
-      className="home-panel overflow-hidden bg-caramel text-espresso"
+      className="bg-bg py-8 sm:py-12 lg:py-16"
     >
-      <Seal
-        tone="espresso"
-        className="pointer-events-none absolute -right-10 -top-6 hidden h-[clamp(220px,36svh,330px)] w-[clamp(220px,36svh,330px)] opacity-[0.16] lg:block"
-      />
-      <div className="wrap relative z-10 flex flex-1 flex-col justify-center">
+      <div className="wrap">
+        <div className="relative overflow-hidden rounded-[24px] bg-caramel px-6 py-12 text-espresso sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+          <Seal
+            tone="espresso"
+            className="pointer-events-none absolute -right-10 -top-6 hidden h-[clamp(220px,36svh,330px)] w-[clamp(220px,36svh,330px)] opacity-[0.14] lg:block"
+          />
+          <div className="relative z-10 flex flex-1 flex-col justify-center">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className="lg:col-span-6 xl:col-span-5">
             <p className="eyebrow text-espresso/70">
@@ -166,7 +169,7 @@ export function Newsletter() {
               <form
                 onSubmit={onSubmit}
                 noValidate
-                className="border border-espresso/25 bg-espresso/[0.05] p-4 sm:p-6 lg:p-8"
+                className="border-t border-espresso/25 pt-6 sm:pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
               >
                 <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5">
                   <div>
@@ -187,7 +190,7 @@ export function Newsletter() {
                       onChange={handleChange('name')}
                       aria-invalid={errors.name ? true : undefined}
                       aria-describedby={errors.name ? 'newsletter-name-error' : undefined}
-                      className="min-h-[48px] w-full border border-espresso/28 bg-ivory/35 px-4 text-[15px] text-espresso outline-none transition-colors placeholder:text-espresso/45 focus:border-espresso focus:bg-ivory/60 sm:min-h-[52px]"
+                      className="min-h-[48px] w-full border-b border-espresso/40 bg-transparent px-0 py-3 text-[15px] text-espresso outline-none transition-colors placeholder:text-espresso/45 focus:border-espresso sm:min-h-[52px]"
                     />
                     {errors.name && (
                       <p
@@ -218,7 +221,7 @@ export function Newsletter() {
                       onChange={handleChange('email')}
                       aria-invalid={errors.email ? true : undefined}
                       aria-describedby={errors.email ? 'newsletter-email-error' : undefined}
-                      className="min-h-[48px] w-full border border-espresso/28 bg-ivory/35 px-4 text-[15px] text-espresso outline-none transition-colors placeholder:text-espresso/45 focus:border-espresso focus:bg-ivory/60 sm:min-h-[52px]"
+                      className="min-h-[48px] w-full border-b border-espresso/40 bg-transparent px-0 py-3 text-[15px] text-espresso outline-none transition-colors placeholder:text-espresso/45 focus:border-espresso sm:min-h-[52px]"
                     />
                     {errors.email && (
                       <p
@@ -232,15 +235,17 @@ export function Newsletter() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="btn btn-ink border-espresso bg-espresso text-ivory hover:border-ivory hover:bg-ivory hover:text-espresso"
-                  >
-                    {submitting ? 'Adding you…' : 'Join the Sunday letter'}
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </button>
+                <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <MagneticButton strength={0.2}>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="btn btn-ink border-espresso bg-espresso text-ivory hover:border-ivory hover:bg-ivory hover:text-espresso"
+                    >
+                      {submitting ? 'Adding you…' : 'Join the Sunday letter'}
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </button>
+                  </MagneticButton>
                   <p className="max-w-[240px] text-[11px] leading-[1.6] text-espresso/65">
                     Sample form — saved in this browser only. No emails are sent.
                   </p>
@@ -248,7 +253,9 @@ export function Newsletter() {
               </form>
             )}
           </div>
+          </div>
         </div>
+      </div>
       </div>
     </section>
   );

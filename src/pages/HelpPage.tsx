@@ -57,11 +57,7 @@ export default function HelpPage() {
       <PageIntro
         eyebrow="Help & FAQ"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Help' }]}
-        title={
-          <>
-            Good questions, <em className="italic text-accent">straight answers.</em>
-          </>
-        }
+        title="Good questions, straight answers."
         description={
           <>
             <p>
@@ -210,7 +206,7 @@ export default function HelpPage() {
               })}
             </div>
 
-            <div className="mt-8 flex items-start gap-3 border border-dashed border-accent/55 bg-accent/[0.05] p-4 text-[13px] leading-relaxed text-muted sm:p-5">
+            <div className="mt-8 flex items-start gap-3 border-l-2 border-accent bg-surface/65 p-4 text-[13px] leading-relaxed text-muted sm:p-5">
               <Info size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
               <p>
                 <span className="font-semibold text-fg">A note on this build.</span> Every product, review, article,

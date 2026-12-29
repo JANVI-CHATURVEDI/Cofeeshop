@@ -113,30 +113,44 @@ export function Shelf() {
         </Reveal>
 
         <Reveal delay={0.04}>
-          <div className="shelf-filters mt-4 flex items-center justify-between gap-3 border-y border-line py-2.5 lg:mt-5 lg:py-3">
+          <div className="shelf-filters mt-6 flex items-center justify-between gap-4 border-b border-line pb-0 lg:mt-8">
             <div
               ref={filterRef}
               {...filterDragProps}
-              className="drag-scroll no-scrollbar -mx-1 flex flex-1 gap-2 overflow-x-auto px-1 outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="drag-scroll no-scrollbar -mb-px flex flex-1 gap-6 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-accent sm:gap-8"
               role="group"
               aria-label="Filter products by collection"
             >
-              {FILTERS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => changeFilter(item.id)}
-                  aria-pressed={filter === item.id}
-                  className="chip"
-                >
-                  {item.label}
-                  <span className={cn('text-[9px] tabular-nums', filter === item.id ? 'opacity-65' : 'opacity-50')}>
-                    {String(productsFor(item.id).length).padStart(2, '0')}
-                  </span>
-                </button>
-              ))}
+              {FILTERS.map((item) => {
+                const active = filter === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => changeFilter(item.id)}
+                    aria-pressed={active}
+                    className={cn(
+                      'relative inline-flex shrink-0 items-baseline gap-2 pb-3.5 pt-2 text-[11px] font-bold uppercase tracking-[0.18em] whitespace-nowrap transition-colors',
+                      active ? 'text-fg' : 'text-muted hover:text-fg',
+                    )}
+                  >
+                    {item.label}
+                    <span className="text-[9.5px] tabular-nums opacity-55">
+                      {String(productsFor(item.id).length).padStart(2, '0')}
+                    </span>
+                    {active && (
+                      <motion.span
+                        layoutId="shelf-active-underline"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="hidden shrink-0 items-center gap-1.5 pb-2 sm:flex">
               <button
                 type="button"
                 onClick={() => scrollByCard(-1)}

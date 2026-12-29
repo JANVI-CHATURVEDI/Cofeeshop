@@ -61,15 +61,16 @@ interface PageIntroProps {
 
 export function PageIntro({ eyebrow, title, description, crumbs, children, aside, className }: PageIntroProps) {
   return (
-    <section className={cn('relative overflow-hidden border-b border-line bg-surface', className)}>
-      <div aria-hidden="true" className="fine-grid pointer-events-none absolute inset-0 opacity-40" />
-      <div className="wrap relative pb-12 pt-32 sm:pb-16 sm:pt-38 lg:pb-20 lg:pt-44">
-        {crumbs && <Breadcrumbs items={crumbs} className="mb-7 sm:mb-9" />}
-        <p className="eyebrow text-muted">{eyebrow}</p>
-        <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <h1 className="display text-[clamp(3rem,7.4vw,6.9rem)] lg:col-span-8">{title}</h1>
+    <section className={cn('relative overflow-hidden border-b border-line bg-surface/65', className)}>
+      <div className="wrap relative pb-12 pt-32 sm:pb-16 sm:pt-36 lg:pb-18 lg:pt-40">
+        {crumbs && <Breadcrumbs items={crumbs} className="mb-8 sm:mb-10" />}
+        <div className="flex flex-col gap-6 border-t border-line pt-7 sm:pt-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-8">
+            <p className="eyebrow text-accent">{eyebrow}</p>
+            <h1 className="display mt-4 text-[clamp(2.9rem,6.8vw,6.2rem)]">{title}</h1>
+          </div>
           {(description || aside) && (
-            <div className="max-w-[430px] text-[15px] leading-[1.75] text-muted lg:col-span-4 lg:justify-self-end lg:pb-1.5">
+            <div className="max-w-[410px] text-[14.5px] leading-[1.78] text-muted lg:col-span-4 lg:justify-self-end lg:pb-1">
               {description}
               {aside}
             </div>

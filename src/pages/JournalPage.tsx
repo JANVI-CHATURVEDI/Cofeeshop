@@ -7,7 +7,7 @@ import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { Reveal } from '@/components/ui/Reveal';
 import { JournalCard } from '@/components/journal/ArticleCard';
 import { JOURNAL_CATEGORIES, journalArticles } from '@/data/journal';
-import { formatShortDate, initialsOf } from '@/lib/utils';
+import { cn, formatShortDate, initialsOf } from '@/lib/utils';
 import { useSeo } from '@/hooks/useSeo';
 
 type JournalCategory = (typeof JOURNAL_CATEGORIES)[number];
@@ -58,7 +58,7 @@ export default function JournalPage() {
       <section aria-label="Journal stories" className="pb-24 pt-12 sm:pt-14 lg:pb-32">
         <div className="wrap">
           <div
-            className="no-scrollbar -mx-1 flex items-center gap-2 overflow-x-auto border-b border-line px-1 pb-6"
+            className="no-scrollbar -mx-1 flex items-center gap-6 overflow-x-auto border-b border-line px-1 sm:gap-8"
             role="group"
             aria-label="Filter stories by category"
           >
@@ -73,10 +73,21 @@ export default function JournalPage() {
                   type="button"
                   onClick={() => setCategory(item)}
                   aria-pressed={category === item}
-                  className="chip"
+                  className={cn(
+                    'relative inline-flex shrink-0 items-baseline gap-2 pb-3 pt-2 text-[11px] font-bold uppercase tracking-[0.17em] whitespace-nowrap transition-colors',
+                    category === item ? 'text-fg' : 'text-muted hover:text-fg',
+                  )}
                 >
                   {item}
                   <span className="text-[9px] tabular-nums opacity-55">{String(count).padStart(2, '0')}</span>
+                  {category === item && (
+                    <motion.span
+                      layoutId="journal-active-underline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-accent"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -93,7 +104,7 @@ export default function JournalPage() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             {featured && (
-              <Reveal className="mt-10 lg:mt-12">
+              <div className="mt-10 lg:mt-12">
                 <article className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
                 <Link
                   to={`/journal/${featured.slug}`}
@@ -146,7 +157,7 @@ export default function JournalPage() {
                   </Link>
                 </div>
                 </article>
-              </Reveal>
+              </div>
             )}
 
             {rest.length > 0 && (

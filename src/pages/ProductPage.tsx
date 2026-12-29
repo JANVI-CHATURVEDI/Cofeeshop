@@ -288,9 +288,9 @@ function ProductDetail({ product }: { product: Product }) {
               </div>
             )}
 
-            <div className="mt-6 border border-line bg-surface/60 p-4">
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.17em] text-muted">Your pick</p>
-              <p className="mt-1 text-[13px] font-medium leading-relaxed text-fg">
+            <div className="mt-6 border-y border-line py-4">
+              <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">Your selection</p>
+              <p className="mt-1 text-[13.5px] font-medium leading-relaxed text-fg">
                 {describeOptions(product, selected)}
               </p>
               {!product.inStock && product.stockMessage && (
@@ -348,7 +348,7 @@ function ProductDetail({ product }: { product: Product }) {
           <Reveal className="lg:col-span-6 xl:col-span-6">
             <p className="eyebrow text-muted">The story</p>
             <h2 id="story-heading" className="display mt-4 text-[clamp(2.5rem,4.6vw,4.4rem)]">
-              {heading.lead} <em className="italic text-accent">{heading.em}</em>
+              {heading.lead} {heading.em}
             </h2>
             <p className="mt-6 text-[17px] font-light leading-[1.7] text-fg sm:text-[19px]">{product.story}</p>
             {product.origin && (

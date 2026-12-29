@@ -33,7 +33,7 @@ export default function StoryPage() {
     title: 'Our Story',
     description:
       'Sāra Coffee Roasters began at a Bengaluru farmers’ market in 2019. Read our fictional story: small batches, direct sourcing from four southern Indian hills, and a slower way of roasting.',
-    image: '/images/team-baristas-1280.webp',
+    image: '/images/roaster-machine-1280.webp',
   });
 
   return (
@@ -78,28 +78,26 @@ export default function StoryPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <Reveal y={30}>
-              <figure className="relative mx-auto max-w-[460px] lg:ml-auto lg:mr-0">
-                <div className="relative aspect-[4/5] overflow-hidden bg-cocoa">
-                  <ResponsiveImage
-                    name="team-baristas"
-                    alt="Two baristas laughing together behind a bright coffee bar"
-                    sizes="(min-width: 1024px) 38vw, 92vw"
-                    priority
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-5 pr-12 text-[11px] leading-relaxed text-ivory/80 sm:pb-6 sm:pl-36 sm:pr-6">
-                    Before service at the Church Street bar. Styled sample image — our team is fictional.
-                  </figcaption>
-                </div>
-                <div className="absolute -bottom-9 -left-4 hidden h-[138px] w-[138px] items-center justify-center rounded-full border border-ivory/18 bg-[#140c08] sm:flex lg:-left-12">
-                  <Seal tone="ivory" className="h-[116px] w-[116px]" />
-                </div>
-              </figure>
-            </Reveal>
+            <figure className="relative mx-auto max-w-[460px] lg:ml-auto lg:mr-0">
+              <div className="relative aspect-[4/5] overflow-hidden bg-cocoa">
+                <ResponsiveImage
+                  name="roaster-machine"
+                  alt="Warm brass and dark steel espresso machine behind the bar"
+                  sizes="(min-width: 1024px) 38vw, 92vw"
+                  priority
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/15 to-transparent"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 p-5 pr-12 text-[11px] leading-relaxed text-ivory/82 sm:pb-6 sm:pl-36 sm:pr-6">
+                  Early calibration on Church Street. Styled sample image for this fictional brand.
+                </figcaption>
+              </div>
+              <div className="absolute -bottom-9 -left-4 hidden h-[138px] w-[138px] items-center justify-center rounded-full border border-ivory/18 bg-[#140c08] sm:flex lg:-left-12">
+                <Seal tone="ivory" className="h-[116px] w-[116px]" />
+              </div>
+            </figure>
           </div>
         </div>
       </section>

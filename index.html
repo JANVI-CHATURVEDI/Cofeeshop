@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1a100b" />
+    <meta name="theme-color" content="#160e09" />
     <meta name="color-scheme" content="light dark" />
     <title>Sāra Coffee Roasters — Small-batch Indian coffee, roasted slowly</title>
     <meta
@@ -42,12 +42,12 @@
         align-items: center;
         justify-content: center;
         gap: 1.5rem;
-        background: #f4eee2;
-        color: #1e1510;
+        background: #fcfaf6;
+        color: #18100b;
       }
       html.dark .sara-boot {
-        background: #150d09;
-        color: #f2e8d8;
+        background: #140c08;
+        color: #f3eadb;
       }
       .sara-boot-lockup {
         display: flex;
@@ -85,11 +85,11 @@
         position: absolute;
         inset: 0 auto 0 0;
         width: 42%;
-        background: #9a4f24;
+        background: #b86b35;
         animation: sara-boot-slide 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
       }
       html.dark .sara-boot-bar > span {
-        background: #d99a63;
+        background: #d79862;
       }
       @keyframes sara-boot-slide {
         0% {
@@ -173,13 +173,13 @@
             <span class="hidden shrink-0 whitespace-nowrap md:inline">Small-batch · Single-estate · Slow</span>
           </div>
         </div>
-        <div class="border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-500">
+        <div class="border-b border-ivory/12 bg-espresso/20 backdrop-blur-[2px] transition-[background-color,border-color,backdrop-filter] duration-500">
           <div class="wrap flex h-16 items-center justify-between gap-5 lg:h-20">
             <a href="/" aria-label="Sāra Coffee Roasters — home" class="group relative z-10 inline-flex shrink-0 items-baseline gap-2.5 leading-none">
               <span class="font-serif text-[2rem] leading-[0.8] tracking-[0.055em] transition-opacity duration-300 group-hover:opacity-75">SĀRA</span>
               <span class="hidden text-[8.5px] font-bold uppercase leading-[1.45] tracking-[0.24em] opacity-70 sm:block">Coffee<br />Roasters</span>
             </a>
-            <nav aria-label="Primary" class="hidden items-center gap-8 lg:flex xl:gap-10">
+            <nav aria-label="Primary" class="hidden items-center gap-9 lg:flex xl:gap-12">
               <a href="/shop" class="nav-link gap-1.5">Shop
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
               </a>
@@ -204,7 +204,7 @@
         </div>
       </header>
 
-      <section aria-labelledby="hero-heading" class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-espresso text-ivory">
+      <section aria-labelledby="hero-heading" class="relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-espresso text-ivory">
         <div aria-hidden="true" class="absolute inset-0 -z-20 will-change-transform">
           <div class="hero-image-in absolute inset-0">
             <picture>
@@ -213,80 +213,47 @@
                 src="/images/hero-espresso-1920.webp"
                 srcset="/images/hero-espresso-960.webp 960w, /images/hero-espresso-1440.webp 1440w, /images/hero-espresso-1920.webp 1920w"
                 sizes="100vw"
-                alt="Espresso being poured slowly into a dark cup"
+                alt="Fresh espresso pouring slowly into a warm ceramic cup"
                 width="1920"
                 height="3022"
                 fetchpriority="high"
                 decoding="async"
-                class="h-full w-full object-cover object-[58%_42%] md:object-[62%_46%]"
+                class="h-full w-full object-cover object-[58%_46%]"
               />
             </picture>
           </div>
         </div>
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,10,6,0.92)_0%,rgba(18,10,6,0.7)_36%,rgba(18,10,6,0.22)_68%,rgba(18,10,6,0.32)_100%)]"></div>
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,10,6,0.58)_0%,rgba(18,10,6,0.06)_26%,rgba(18,10,6,0.12)_55%,rgba(18,10,6,0.92)_100%)]"></div>
-        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,transparent_0%,rgba(18,10,6,0.35)_100%)]"></div>
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,11,7,0.78)_0%,rgba(18,11,7,0.46)_48%,rgba(18,11,7,0.12)_100%)]"></div>
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,11,7,0.45)_0%,rgba(18,11,7,0.06)_28%,rgba(18,11,7,0.38)_100%)]"></div>
 
-        <div class="hero-copy wrap relative z-10 w-full pb-7 pt-32 sm:pb-9 sm:pt-36 lg:pb-[clamp(1.75rem,4.4svh,2.75rem)] lg:pt-[clamp(6.5rem,15.5svh,10rem)]">
-          <div>
-            <div class="flex items-end justify-between gap-6">
-              <p class="hero-fade-up eyebrow text-ivory/78" style="--hero-delay: 40ms">
-                <span class="h-1.5 w-1.5 rounded-full bg-caramel" aria-hidden="true"></span>
-                Small-batch Indian coffee · Bengaluru
-              </p>
-              <p class="hero-fade-up hidden max-w-[190px] text-right text-[10px] font-semibold uppercase leading-[1.7] tracking-[0.19em] text-ivory/55 xl:block" style="--hero-delay: 100ms">
-                Roastery &amp; brew bar<br />Church Street, Bengaluru
-              </p>
-            </div>
+        <div class="hero-copy wrap relative z-10 w-full max-w-full pb-16 pt-36 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
+          <div class="max-w-[660px]">
+            <p class="hero-fade-up eyebrow text-ivory/80" style="--hero-delay: 40ms">
+              Bengaluru · Small-batch Indian coffee
+            </p>
 
-            <h1 id="hero-heading" class="display mt-5 text-[clamp(3.55rem,min(10.6vw,14.5svh),9.6rem)] text-ivory sm:mt-6 lg:mt-[clamp(1rem,2.4svh,1.75rem)]">
-              <span class="block overflow-hidden pb-[0.035em]">
+            <h1 id="hero-heading" class="display mt-5 text-[clamp(3.35rem,7.8vw,6.8rem)] leading-[0.94] tracking-[-0.025em] text-ivory">
+              <span class="block overflow-hidden pb-[0.04em]">
                 <span class="hero-line block" style="--hero-delay: 110ms">Slow mornings,</span>
               </span>
               <span class="block overflow-hidden pb-[0.06em]">
-                <span class="hero-line block italic text-clay" style="--hero-delay: 170ms">poured properly.</span>
+                <span class="hero-line block italic text-[#e4b88d]" style="--hero-delay: 170ms">poured properly.</span>
               </span>
             </h1>
 
-            <div class="hero-body mt-7 flex flex-col gap-7 sm:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:mt-[clamp(1.25rem,3.2svh,2.25rem)]">
-              <div class="hero-rise max-w-[410px]" style="--hero-delay: 230ms">
-                <p class="hero-lead text-[15px] leading-[1.75] text-ivory/78 sm:text-base">
-                  Single-estate coffee from four southern Indian hills, roasted in small batches in Bengaluru and sent
-                  to your kitchen within forty-eight hours.
-                </p>
-                <div class="hero-actions mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-                  <a href="/shop?category=coffee" class="btn btn-caramel">
-                    Shop the coffee
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
-                  </a>
-                  <a href="#brew-compass" class="btn btn-outline-light">Find your brew</a>
-                </div>
-              </div>
-              <div class="hero-fade-up hidden lg:block" style="--hero-delay: 300ms">
-                <svg viewBox="0 0 160 160" class="h-[148px] w-[148px] opacity-90" role="img" aria-label="Sāra Coffee Roasters seal: small batch, slow roasted, Bengaluru" style="color: #f4eee2">
-                  <defs>
-                    <path id="seal-path-static" d="M 80,80 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"></path>
-                  </defs>
-                  <circle cx="80" cy="80" r="77" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"></circle>
-                  <circle cx="80" cy="80" r="41" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"></circle>
-                  <text fill="currentColor" font-size="8.6" font-weight="700" letter-spacing="1.9" font-family="Manrope Variable, Arial, sans-serif"><textPath href="#seal-path-static" startOffset="0">SĀRA COFFEE ROASTERS · BENGALURU · SMALL BATCH · SLOW ROASTED · </textPath></text>
-                  <text x="80" y="94" text-anchor="middle" fill="currentColor" font-size="50" font-family="Instrument Serif, Georgia, serif" font-style="italic">ā</text>
-                  <circle cx="80" cy="34" r="2.2" fill="currentColor"></circle>
-                  <circle cx="80" cy="126" r="2.2" fill="currentColor"></circle>
-                </svg>
-              </div>
-            </div>
+            <p class="hero-lead hero-rise mt-6 max-w-[460px] text-[15.5px] leading-[1.72] text-ivory/84 sm:text-[17px]" style="--hero-delay: 230ms">
+              Single-estate harvests from four southern Indian hills, roasted in small batches and sent to your door
+              within forty-eight hours.
+            </p>
 
-            <div class="hero-meta hero-fade-up mt-9 flex flex-col gap-3 border-t border-ivory/22 pt-5 text-[9.5px] font-bold uppercase tracking-[0.19em] text-ivory/62 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-[clamp(1.5rem,3.4svh,2.75rem)]" style="--hero-delay: 340ms">
-              <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7">
-                <li class="flex items-center gap-2.5"><span class="text-ivory/35">01</span>Single-estate Indian coffee</li>
-                <li class="flex items-center gap-2.5"><span class="text-ivory/35">02</span>Roasted Tuesdays &amp; Fridays</li>
-                <li class="flex items-center gap-2.5"><span class="text-ivory/35">03</span>Plastic-free by default</li>
-              </ul>
-              <span class="hidden items-center gap-2 text-ivory/55 md:inline-flex">
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="animate-bounce"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
-                Scroll to explore
-              </span>
+            <div class="hero-actions hero-fade-up mt-8 flex flex-wrap items-center gap-6 sm:mt-9" style="--hero-delay: 290ms">
+              <a href="/shop?category=coffee" class="btn btn-caramel px-7 py-4 text-[11px] font-bold">
+                Shop the coffee
+              </a>
+              <a href="#brew-compass" class="group inline-flex items-center gap-2 border-b border-ivory/65 pb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-ivory transition-colors hover:border-ivory hover:text-[#e4b88d]">
+                Find your brew
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+              </a>
             </div>
           </div>
         </div>

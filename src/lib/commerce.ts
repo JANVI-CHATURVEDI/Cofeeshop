@@ -40,8 +40,8 @@ export const CATEGORY_META: Record<
     label: 'Brewing Tools',
     shortLabel: 'Tools',
     description: 'Quiet, durable objects for the morning ritual — nothing you have to replace.',
-    image: 'stoneware-cup',
-    imageAlt: 'A plain white stoneware cup on a warm background',
+    image: 'copper-kettle',
+    imageAlt: 'A warm copper gooseneck kettle for slow pour-over brewing',
   },
 };
 

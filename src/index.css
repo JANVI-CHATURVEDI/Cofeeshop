@@ -57,15 +57,16 @@
   --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --color-espresso: #1a100b;
-  --color-cocoa: #281810;
-  --color-chocolate: #4b2e1f;
-  --color-ivory: #f4eee2;
-  --color-cream: #e8dcc6;
-  --color-butter: #efe4d0;
-  --color-caramel: #c07a43;
-  --color-clay: #d8b48d;
-  --color-bronze: #8f5e3b;
+  --color-espresso: #160e09;
+  --color-cocoa: #241710;
+  --color-chocolate: #4a2d1e;
+  --color-ivory: #f5f0e6;
+  --color-cream: #eae0cf;
+  --color-butter: #efe5d3;
+  --color-caramel: #bc763f;
+  --color-clay: #d9b58e;
+  --color-bronze: #8a5a38;
+  --color-sage: #4e5d47;
 
   --ease-sara: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -83,28 +84,28 @@
 }
 
 :root {
-  --bg: #f4eee2;
-  --surface: #ece2d1;
-  --surface-2: #e3d4bd;
-  --fg: #1e1510;
-  --muted: #69584b;
-  --line: rgba(30, 21, 16, 0.16);
-  --line-strong: rgba(30, 21, 16, 0.34);
-  --accent: #9a4f24;
-  --accent-ink: #fff8ee;
+  --bg: #fcfaf6;
+  --surface: #f2ece2;
+  --surface-2: #e6ddd0;
+  --fg: #18100b;
+  --muted: #635447;
+  --line: rgba(24, 16, 11, 0.11);
+  --line-strong: rgba(24, 16, 11, 0.28);
+  --accent: #b86b35;
+  --accent-ink: #fffaf4;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #150d09;
-  --surface: #1f140e;
-  --surface-2: #2a1b13;
-  --fg: #f2e8d8;
-  --muted: #b9a692;
-  --line: rgba(242, 232, 216, 0.15);
-  --line-strong: rgba(242, 232, 216, 0.34);
-  --accent: #d99a63;
-  --accent-ink: #1a100b;
+  --bg: #140c08;
+  --surface: #1d130d;
+  --surface-2: #281a12;
+  --fg: #f3eadb;
+  --muted: #b8a590;
+  --line: rgba(243, 234, 219, 0.13);
+  --line-strong: rgba(243, 234, 219, 0.32);
+  --accent: #d79862;
+  --accent-ink: #160e09;
   color-scheme: dark;
 }
 
@@ -153,7 +154,7 @@
     inset: 0;
     z-index: 90;
     pointer-events: none;
-    opacity: 0.05;
+    opacity: 0.038;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.62'/%3E%3C/svg%3E");
   }
@@ -231,33 +232,27 @@
     padding-inline: 1.25rem;
   }
 
-  /* Full-viewport home chapters. Top padding clears the fixed header when a
-     chapter sits at the top of the screen; the content inside is centred in
-     the remaining space. */
+  /* Full-viewport home chapters that still grow with their content on short
+     or narrow screens. Top padding always clears the fixed header. */
   .home-panel {
-    --panel-top: 5.25rem;
     position: relative;
     display: flex;
     min-height: 100vh;
     min-height: 100svh;
     flex-direction: column;
-    /* Always taller than the scrolled header (64px mobile, 80px desktop) so
-       content never tucks underneath it. */
-    padding-top: var(--panel-top);
-    padding-bottom: 1.25rem;
+    justify-content: center;
+    padding-block: 4.5rem;
   }
 
   @media (min-width: 640px) {
     .home-panel {
-      --panel-top: 5.5rem;
-      padding-bottom: 1.5rem;
+      padding-block: 5.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .home-panel {
-      --panel-top: 6.5rem;
-      padding-bottom: 2rem;
+      padding-block: 6.75rem;
     }
   }
 
@@ -335,7 +330,7 @@
     min-height: 3rem;
     padding: 0.95rem 1.45rem;
     border: 1px solid transparent;
-    border-radius: 0;
+    border-radius: 9999px;
     font-family: var(--font-sans);
     font-size: 0.6875rem;
     font-weight: 700;
@@ -384,9 +379,9 @@
   }
 
   .btn-caramel {
-    background: #c07a43;
-    color: #1a100b;
-    border-color: #c07a43;
+    background: #d49663;
+    color: #18100b;
+    border-color: #d49663;
   }
 
   .btn-caramel:hover:not(:disabled) {
@@ -695,10 +690,9 @@
   }
 
   .fine-grid {
-    background-image:
-      linear-gradient(to right, var(--line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-    background-size: 72px 72px;
+    background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 100% 96px;
+    opacity: 0.22;
   }
 
   .media-zoom img {

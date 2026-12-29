@@ -23,7 +23,7 @@ export function OriginSection() {
   return (
     <section aria-labelledby="origin-heading" className="home-panel">
       <div className="wrap flex flex-1 flex-col justify-center">
-        <div className="origin-panel grid overflow-hidden border border-line bg-espresso text-ivory lg:min-h-[min(72svh,640px)] lg:grid-cols-2">
+        <div className="origin-panel grid overflow-hidden rounded-[24px] bg-espresso text-ivory shadow-[0_24px_70px_rgba(18,11,7,0.14)] lg:min-h-[min(70svh,620px)] lg:grid-cols-2">
           <Reveal
             className="origin-media relative h-[clamp(164px,22svh,210px)] sm:h-[clamp(220px,28svh,320px)] lg:h-auto"
             y={18}

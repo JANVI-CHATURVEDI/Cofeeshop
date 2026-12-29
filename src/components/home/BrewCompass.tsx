@@ -35,9 +35,8 @@ export function BrewCompass() {
     <section
       id="brew-compass"
       aria-labelledby="brew-compass-heading"
-      className="home-panel overflow-hidden bg-surface"
+      className="home-panel overflow-hidden border-y border-line bg-surface"
     >
-      <div aria-hidden="true" className="fine-grid pointer-events-none absolute inset-0 opacity-[0.45]" />
       <div className="wrap relative flex flex-1 flex-col justify-center">
         <Reveal className="flex flex-col gap-2.5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="min-w-0">
@@ -46,7 +45,7 @@ export function BrewCompass() {
               id="brew-compass-heading"
               className="brew-heading display mt-3 text-[clamp(2.25rem,min(4.7vw,8.2svh),4.5rem)]"
             >
-              Find your <em className="italic text-accent">morning</em> method.
+              Find your morning method.
             </h2>
           </div>
           <p className="hidden max-w-[330px] shrink-0 text-[12.5px] leading-[1.65] text-muted sm:line-clamp-2 sm:text-sm lg:pb-1 lg:text-right">
@@ -55,7 +54,7 @@ export function BrewCompass() {
         </Reveal>
 
         <Reveal delay={0.05} y={22}>
-          <div className="brew-panel mt-3 grid border border-line bg-bg sm:mt-5 lg:mt-6 lg:grid-cols-12">
+          <div className="brew-panel mt-6 grid overflow-hidden rounded-2xl border border-line bg-bg shadow-[0_20px_60px_rgba(24,16,11,0.06)] lg:grid-cols-12">
             <div
               ref={tabListRef}
               {...tabDragProps}
@@ -84,18 +83,22 @@ export function BrewCompass() {
                       selected ? 'bg-bg' : 'bg-surface/40 hover:bg-bg/60'
                     } ${index === brewMethods.length - 1 ? 'lg:border-b-0' : ''}`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute bottom-0 left-0 top-0 hidden w-[3px] bg-accent transition-transform duration-500 lg:block ${
-                        selected ? 'scale-y-100' : 'scale-y-0'
-                      }`}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`absolute bottom-0 left-0 h-[2px] w-full bg-accent transition-transform duration-500 lg:hidden ${
-                        selected ? 'scale-x-100' : 'scale-x-0'
-                      }`}
-                    />
+                    {selected && (
+                      <motion.span
+                        layoutId="brew-active-rail"
+                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 top-0 hidden w-[3px] bg-accent lg:block"
+                      />
+                    )}
+                    {selected && (
+                      <motion.span
+                        layoutId="brew-active-bottom"
+                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 h-[2px] w-full bg-accent lg:hidden"
+                      />
+                    )}
                     <span className="flex w-full items-baseline justify-between gap-3">
                       <span className="text-[8.5px] font-bold tracking-[0.2em] text-muted sm:text-[9.5px]">
                         0{index + 1}

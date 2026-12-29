@@ -14,7 +14,6 @@ export function ScrollToTop() {
       return undefined;
     }
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const id = decodeURIComponent(hash.slice(1));
     let cancelled = false;
     let attempts = 0;
@@ -24,11 +23,14 @@ export function ScrollToTop() {
       if (cancelled) return;
       const target = document.getElementById(id);
       if (target) {
-        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        // Deep links should land on the section immediately. Smooth scrolling
+        // from the top can be interrupted while lazy sections and images settle.
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
         return;
       }
       attempts += 1;
-      if (attempts < 30) {
+      // Lazy home sections can take a few seconds on a slow connection.
+      if (attempts < 90) {
         timer = window.setTimeout(tryScroll, 60);
       }
     };

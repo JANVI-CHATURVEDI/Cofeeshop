@@ -1,13 +1,7 @@
 ﻿import { useEffect, useRef, type CSSProperties, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { Seal } from '@/components/ui/Seal';
-
-const heroMeta = [
-  'Single-estate Indian coffee',
-  'Roasted Tuesdays & Fridays',
-  'Plastic-free by default',
-];
+import { ArrowRight } from 'lucide-react';
+import { MagneticButton } from '@/components/motion/MagneticButton';
 
 const delay = (ms: number): CSSProperties => ({ '--hero-delay': `${ms}ms` }) as CSSProperties;
 
@@ -15,8 +9,6 @@ export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  // When the static first-paint shell in index.html has already shown (and
-  // animated) the hero, skip a second entrance so the hand-off is invisible.
   const staticHero = useRef(
     typeof document !== 'undefined' && document.documentElement.dataset.staticHero === '1',
   ).current;
@@ -25,8 +17,6 @@ export function Hero() {
     if (staticHero) delete document.documentElement.dataset.staticHero;
   }, [staticHero]);
 
-  // Lightweight scroll parallax (a passive listener + one rAF per frame)
-  // instead of a motion runtime on the critical path.
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return undefined;
@@ -40,11 +30,11 @@ export function Hero() {
       const image = imageRef.current;
       const content = contentRef.current;
       if (image) {
-        image.style.transform = progress > 0 ? `translate3d(0, ${progress * rect.height * 0.16}px, 0)` : '';
+        image.style.transform = progress > 0 ? `translate3d(0, ${progress * rect.height * 0.14}px, 0)` : '';
       }
       if (content) {
-        content.style.transform = progress > 0 ? `translate3d(0, ${-progress * rect.height * 0.12}px, 0)` : '';
-        content.style.opacity = progress > 0 ? String(1 - Math.min(1, progress / 0.72)) : '';
+        content.style.transform = progress > 0 ? `translate3d(0, ${-progress * rect.height * 0.1}px, 0)` : '';
+        content.style.opacity = progress > 0 ? String(1 - Math.min(1, progress / 0.78)) : '';
       }
     };
     const onScroll = () => {
@@ -81,10 +71,11 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-labelledby="hero-heading"
-      className={`relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-espresso text-ivory${
+      className={`relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-espresso text-ivory${
         staticHero ? ' hero-static' : ''
       }`}
     >
+      {/* Full-bleed edge-to-edge photography with rich natural crema & steam */}
       <div ref={imageRef} aria-hidden="true" className="absolute inset-0 -z-20 will-change-transform">
         <div className="hero-image-in absolute inset-0">
           <picture>
@@ -93,105 +84,74 @@ export function Hero() {
               src="/images/hero-espresso-1920.webp"
               srcSet="/images/hero-espresso-960.webp 960w, /images/hero-espresso-1440.webp 1440w, /images/hero-espresso-1920.webp 1920w"
               sizes="100vw"
-              alt="Espresso being poured slowly into a dark cup"
+              alt="Fresh espresso pouring slowly into a warm ceramic cup"
               width={1920}
               height={3022}
               fetchPriority="high"
               decoding="async"
-              className="h-full w-full object-cover object-[58%_42%] md:object-[62%_46%]"
+              className="h-full w-full object-cover object-[58%_46%]"
             />
           </picture>
         </div>
       </div>
 
-      {/* Layered gradients keep the type legible without flattening the photograph. */}
+      {/* Warm natural scrim: keeps type effortless to read while preserving golden light */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,10,6,0.92)_0%,rgba(18,10,6,0.7)_36%,rgba(18,10,6,0.22)_68%,rgba(18,10,6,0.32)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,11,7,0.78)_0%,rgba(18,11,7,0.46)_48%,rgba(18,11,7,0.12)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,10,6,0.58)_0%,rgba(18,10,6,0.06)_26%,rgba(18,10,6,0.12)_55%,rgba(18,10,6,0.92)_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,transparent_0%,rgba(18,10,6,0.35)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,11,7,0.45)_0%,rgba(18,11,7,0.06)_28%,rgba(18,11,7,0.38)_100%)]"
       />
 
       <div
         ref={contentRef}
-        className="hero-copy wrap relative z-10 w-full pb-7 pt-32 sm:pb-9 sm:pt-36 lg:pb-[clamp(1.75rem,4.4svh,2.75rem)] lg:pt-[clamp(6.5rem,15.5svh,10rem)]"
+        className="hero-copy wrap relative z-10 w-full max-w-full pb-16 pt-36 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44"
       >
-        <div>
-          <div className="flex items-end justify-between gap-6">
-            <p className="hero-fade-up eyebrow text-ivory/78" style={delay(40)}>
-              <span className="h-1.5 w-1.5 rounded-full bg-caramel" aria-hidden="true" />
-              Small-batch Indian coffee · Bengaluru
-            </p>
-            <p
-              className="hero-fade-up hidden max-w-[190px] text-right text-[10px] font-semibold uppercase leading-[1.7] tracking-[0.19em] text-ivory/55 xl:block"
-              style={delay(100)}
-            >
-              Roastery &amp; brew bar
-              <br />
-              Church Street, Bengaluru
-            </p>
-          </div>
+        <div className="max-w-[660px]">
+          <p className="hero-fade-up eyebrow text-ivory/80" style={delay(40)}>
+            Bengaluru · Small-batch Indian coffee
+          </p>
 
           <h1
             id="hero-heading"
-            className="display mt-5 text-[clamp(3.55rem,min(10.6vw,14.5svh),9.6rem)] text-ivory sm:mt-6 lg:mt-[clamp(1rem,2.4svh,1.75rem)]"
+            className="display mt-5 text-[clamp(3.35rem,7.8vw,6.8rem)] leading-[0.94] tracking-[-0.025em] text-ivory"
           >
-            <span className="block overflow-hidden pb-[0.035em]">
+            <span className="block overflow-hidden pb-[0.04em]">
               <span className="hero-line block" style={delay(110)}>
                 Slow mornings,
               </span>
             </span>
             <span className="block overflow-hidden pb-[0.06em]">
-              <span className="hero-line block italic text-clay" style={delay(170)}>
+              <span className="hero-line block italic text-[#e4b88d]" style={delay(170)}>
                 poured properly.
               </span>
             </span>
           </h1>
 
-          <div className="hero-body mt-7 flex flex-col gap-7 sm:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:mt-[clamp(1.25rem,3.2svh,2.25rem)]">
-            <div className="hero-rise max-w-[410px]" style={delay(230)}>
-              <p className="hero-lead text-[15px] leading-[1.75] text-ivory/78 sm:text-base">
-                Single-estate coffee from four southern Indian hills, roasted in small batches in Bengaluru and sent
-                to your kitchen within forty-eight hours.
-              </p>
-              <div className="hero-actions mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-                <Link to="/shop?category=coffee" className="btn btn-caramel">
-                  Shop the coffee
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                <a href="#brew-compass" onClick={goToBrewCompass} className="btn btn-outline-light">
-                  Find your brew
-                </a>
-              </div>
-            </div>
-
-            <div className="hero-fade-up hidden lg:block" style={delay(300)}>
-              <Seal tone="ivory" className="h-[148px] w-[148px] opacity-90" />
-            </div>
-          </div>
-
-          <div
-            className="hero-meta hero-fade-up mt-9 flex flex-col gap-3 border-t border-ivory/22 pt-5 text-[9.5px] font-bold uppercase tracking-[0.19em] text-ivory/62 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-[clamp(1.5rem,3.4svh,2.75rem)]"
-            style={delay(340)}
+          <p
+            className="hero-lead hero-rise mt-6 max-w-[460px] text-[15.5px] leading-[1.72] text-ivory/84 sm:text-[17px]"
+            style={delay(230)}
           >
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-7">
-              {heroMeta.map((item, index) => (
-                <li key={item} className="flex items-center gap-2.5">
-                  <span className="text-ivory/35">0{index + 1}</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <span className="hidden items-center gap-2 text-ivory/55 md:inline-flex">
-              <ArrowDown size={13} aria-hidden="true" className="animate-bounce" />
-              Scroll to explore
-            </span>
+            Single-estate harvests from four southern Indian hills, roasted in small batches and sent to your door
+            within forty-eight hours.
+          </p>
+
+          <div className="hero-actions hero-fade-up mt-8 flex flex-wrap items-center gap-6 sm:mt-9" style={delay(290)}>
+            <MagneticButton strength={0.2}>
+              <Link to="/shop?category=coffee" className="btn btn-caramel px-7 py-4 text-[11px] font-bold">
+                Shop the coffee
+              </Link>
+            </MagneticButton>
+            <a
+              href="#brew-compass"
+              onClick={goToBrewCompass}
+              className="group inline-flex items-center gap-2 border-b border-ivory/65 pb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-ivory transition-colors hover:border-ivory hover:text-[#e4b88d]"
+            >
+              Find your brew
+              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </div>

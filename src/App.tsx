@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { Toaster } from '@/components/layout/Toaster';
+import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import HomePage from '@/pages/HomePage';
 import { pageLoaders, prefetchPage, prefetchPath, type PageKey } from '@/lib/routeModules';
 import { loadCartDrawer, loadQuickViewModal, prefetchOverlays } from '@/lib/overlayLoaders';
@@ -187,6 +188,7 @@ export default function App() {
         Skip to content
       </a>
 
+      <ScrollProgress />
       <ScrollToTop />
       <RoutePrefetch />
       <Header />

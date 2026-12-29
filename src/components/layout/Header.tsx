@@ -92,14 +92,14 @@ export function Header() {
         <AnnouncementBar collapsed={scrolled} />
         <div
           className={cn(
-            'border-b transition-colors duration-500',
-            transparent ? 'border-transparent bg-transparent' : 'border-line bg-bg',
+            'border-b transition-[background-color,border-color,backdrop-filter] duration-500',
+            transparent ? 'border-ivory/12 bg-espresso/20 backdrop-blur-[2px]' : 'border-line bg-bg/96 backdrop-blur-md',
           )}
         >
           <div className="wrap flex h-16 items-center justify-between gap-5 lg:h-20">
             <Logo className="relative z-10 shrink-0" />
 
-            <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex xl:gap-10">
+            <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex xl:gap-12">
               {PRIMARY_LINKS.map((link) =>
                 link.label === 'Shop' ? (
                   <div

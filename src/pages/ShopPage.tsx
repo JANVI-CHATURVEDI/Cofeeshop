@@ -290,11 +290,7 @@ export default function ShopPage() {
       <PageIntro
         eyebrow="The shop"
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Shop' }]}
-        title={
-          <>
-            Good coffee, <em className="italic text-accent">chosen slowly.</em>
-          </>
-        }
+        title="Good coffee, chosen slowly."
         description={
           <>
             <p>
@@ -313,9 +309,9 @@ export default function ShopPage() {
           <aside className="hidden lg:col-span-3 lg:block" aria-label="Shop filters">
             <div className="sticky top-28">
               <FilterPanel {...filterProps} />
-              <div className="mt-9 border border-line bg-surface/55 p-5">
+              <div className="mt-9 border-t border-line pt-6">
                 <p className="eyebrow text-muted">Not sure where to start?</p>
-                <p className="mt-2 font-serif text-[1.5rem] italic leading-[1.15]">
+                <p className="mt-2 font-serif text-[1.45rem] italic leading-[1.2]">
                   House Blend No. 1 is the cup we make for ourselves.
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-muted">

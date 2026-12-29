@@ -25,7 +25,7 @@ export function JournalPreview() {
             id="journal-preview-heading"
             className="display mt-3 text-[clamp(2.45rem,min(4.8vw,8.2svh),4.6rem)]"
           >
-            Notes from the <em className="italic text-accent">roastery.</em>
+            Notes from the roastery.
           </h2>
         </Reveal>
 
