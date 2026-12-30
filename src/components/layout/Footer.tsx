@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { CATEGORY_META, CATEGORY_ORDER } from '@/lib/commerce';
+import { CoffeeMascot } from './CoffeeMascot';
+
+const shopLinks = CATEGORY_ORDER.map(category => ({
+  to: `/shop?category=${category}`,
+  label: CATEGORY_META[category].label,
+}));
 
 const exploreLinks = [
   { to: '/shop', label: 'Shop all' },
@@ -12,84 +18,60 @@ const exploreLinks = [
   { to: '/help', label: 'Help & shipping' },
 ];
 
+function FooterLinks({ title, links }: { title: string; links: typeof exploreLinks }) {
+  return (
+    <nav aria-label={title}>
+      <p className="handwritten text-3xl text-[#fcc896]">{title}</p>
+      <ul className="mt-3">
+        {links.map(link => (
+          <li key={link.to}>
+            <Link to={link.to} className="inline-flex min-h-10 items-center text-sm text-ivory/80 transition-colors hover:text-ivory">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-forest text-ivory cafe-footer">
-      <div className="wrap relative z-10 border-b border-ivory/12 pt-14 pb-12 sm:pt-16">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr] lg:gap-10 xl:gap-16">
-          <div className="col-span-2 md:col-span-1 md:col-start-1 md:row-start-1">
-            <Logo className="text-ivory" />
-            <p className="mt-5 text-sm text-ivory/75">We roast on Tuesdays and Fridays.</p>
+    <footer className="cafe-footer relative isolate overflow-hidden text-ivory">
+      <div className="wrap relative z-10">
+        <div className="footer-invite">
+          <div className="footer-postcard">
+            <h2>One more <em className="handwritten">kaapi?</em></h2>
+            <p>We roast on Tuesdays and Fridays. Pick a bag for home.</p>
+            <Link to="/shop?category=coffee" className="btn">
+              Shop coffee <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
+          <CoffeeMascot />
+        </div>
 
-          <nav aria-label="Shop" className="md:col-start-1 md:row-start-2 lg:col-start-auto lg:row-start-auto">
-            <p className="handwritten text-3xl text-[#fcc896]">Shop</p>
-            <ul className="mt-4 flex flex-col">
-              {CATEGORY_ORDER.map((category) => (
-                <li key={category}>
-                  <Link
-                    to={`/shop?category=${category}`}
-                    className="inline-flex min-h-11 items-center text-sm text-ivory/72 transition-colors hover:text-ivory"
-                  >
-                    {CATEGORY_META[category].label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Explore" className="md:col-start-2 md:row-start-2 lg:col-start-auto lg:row-start-auto">
-            <p className="handwritten text-3xl text-[#fcc896]">Explore</p>
-            <ul className="mt-4 flex flex-col">
-              {exploreLinks.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="inline-flex min-h-11 items-center text-sm text-ivory/72 transition-colors hover:text-ivory"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="col-span-2 md:col-span-1 md:col-start-2 md:row-start-1 lg:col-start-auto lg:row-start-auto">
+        <div className="footer-directory grid grid-cols-2 gap-x-5 gap-y-9 pb-9 md:grid-cols-[1.3fr_.8fr_1fr_1.2fr] md:gap-x-7">
+          <div className="col-span-2 md:col-span-1">
+            <Logo />
+            <a href="mailto:hello@saracoffee.example" className="mt-2 flex min-h-11 items-center gap-2 text-sm text-ivory/80">
+              <Mail size={15} aria-hidden="true" /> hello@saracoffee.example
+            </a>
+          </div>
+          <FooterLinks title="Shop" links={shopLinks} />
+          <FooterLinks title="Explore" links={exploreLinks} />
+          <div className="col-span-2 md:col-span-1">
             <p className="handwritten text-3xl text-[#fcc896]">Our café</p>
             <address className="mt-4 not-italic">
-              <p className="font-serif text-[1.7rem] leading-[1.15] text-ivory">
-                Ashok Nagar
-                <br />
-                Bengaluru
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-ivory/65">
-                Tuesday to Sunday
-                <br />
-                7:30 am – 9:00 pm
-              </p>
+              <p className="font-serif text-2xl leading-tight">Ashok Nagar, Bengaluru</p>
+              <p className="mt-3 text-sm leading-relaxed text-ivory/80">Tuesday to Sunday<br />7:30 am – 9:00 pm</p>
             </address>
-            <div className="mt-5 flex flex-col items-start gap-3">
-              <a
-                href="mailto:hello@saracoffee.example"
-                className="inline-flex min-h-11 items-center gap-2 text-sm text-ivory/78 underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ivory"
-              >
-                <Mail size={15} aria-hidden="true" />
-                hello@saracoffee.example
-              </a>
-              <Link to="/help" className="link-line w-fit whitespace-nowrap text-ivory/70 hover:text-ivory">
-                Help & shipping
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-            </div>
           </div>
         </div>
-      </div>
 
-      <div className="wrap relative z-10 flex flex-col gap-3 border-t border-ivory/12 py-6 pr-16 text-[11px] leading-relaxed text-ivory/70 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
-        <p>© 2026 Sāra Coffee Roasters</p>
-        <p className="max-w-xl sm:text-right">
-          Fictional shop. Orders stay in your browser. No payments or deliveries.
-        </p>
+        <div className="flex flex-col gap-2 border-t border-ivory/20 py-6 pr-14 text-xs leading-relaxed text-ivory/75 sm:flex-row sm:justify-between lg:pr-16">
+          <p>© 2026 Sāra Coffee Roasters</p>
+          <p>Test store. Use made-up details. No orders are shipped.</p>
+        </div>
       </div>
     </footer>
   );

@@ -1017,8 +1017,6 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
 }
 [aria-labelledby="gallery-heading"] { background:var(--bg); }
 .letter-heart { display:inline-block; position:relative; width:1.2em; vertical-align:middle; rotate:12deg; color:#ffc14b; }
-.cafe-footer .cafe-logo { color:var(--latte); }
-.cafe-footer a:hover { text-decoration:underline; text-underline-offset:4px; }
 .page-intro:not(:has(img)) { background:var(--bg); }
 .page-intro h1 { font-weight:750; }
 .page-intro h1::after {
@@ -1147,7 +1145,7 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
 .opening { background-image:linear-gradient(180deg,#fff5e847 46%,#4525152e 100%); }
 .roast-frame { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
 .roast-frame i, .roast-frame b, .page-intro:not(:has(img))::before, .page-intro:not(:has(img))::after,
-.cafe-footer::before, .cafe-footer::after, .hours-note::after, .stickers::before {
+.hours-note::after, .stickers::before {
   content:"";
   position:absolute;
   pointer-events:none;
@@ -1181,8 +1179,6 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
   width:clamp(60px,17vw,310px); height:53%; bottom:-1px; left:0; z-index:-1;
 }
 .page-intro:not(:has(img))::after { left:auto; right:0; transform:scaleX(-1); }
-.cafe-footer::before,.cafe-footer::after { width:22%; height:32%; bottom:0; opacity:.22; }
-.cafe-footer::after { right:0; transform:scaleX(-1); }
 .hours-note::after { right:-3%; bottom:9%; rotate:40deg; }
 #newsletter { background:var(--latte); }
 .dark .roast-frame { opacity:.7; }
@@ -1256,4 +1252,106 @@ main .uppercase:not(.sr-only), [role="dialog"] .uppercase {
 }
 @media (width >= 768px) and (width < 1024px) and (min-aspect-ratio: 4/5) {
   .roast-frame b:nth-of-type(1) { left:15%; }
+}
+
+.cafe-footer {
+  --footer-rise: clamp(54px, 6vw, 96px);
+  padding-top: clamp(2.5rem, 6vw, 6rem);
+  background: var(--bg);
+}
+.cafe-footer::before {
+  content: '';
+  position: absolute;
+  inset: calc(clamp(2.5rem, 6vw, 6rem) + var(--footer-rise)) 0 0;
+  border-radius: clamp(24px, 3vw, 52px) clamp(24px, 3vw, 52px) 0 0;
+  background: #321509;
+}
+.footer-invite {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: min(34vw, 520px);
+  padding-bottom: 3rem;
+}
+.footer-postcard {
+  width: 64%;
+  padding: clamp(2rem, 4vw, 4.5rem) 12% clamp(2rem, 4vw, 4.5rem) 5%;
+  border-radius: clamp(22px, 2.3vw, 40px);
+  background: #fcc896;
+  color: #321509;
+}
+.footer-postcard h2 {
+  font: 800 clamp(2.5rem, 4.6vw, 5.3rem)/1.12 var(--font-display);
+  letter-spacing: -.045em;
+}
+.footer-postcard em {
+  position: relative;
+  display: inline-block;
+  font-size: 1.15em;
+  font-style: normal;
+  letter-spacing: -.04em;
+  rotate: -5deg;
+}
+.footer-postcard em::after {
+  content: '';
+  position: absolute;
+  inset: 94% 2% auto 0;
+  height: .13em;
+  border-top: .055em solid #ab4e20;
+  border-radius: 50%;
+}
+.footer-postcard p {
+  margin: 1.3rem 0 1.6rem;
+  max-width: 36ch;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.45;
+}
+.footer-postcard .btn {
+  color: #fff;
+  border: 2px solid #321509;
+  background: #321509;
+}
+.footer-postcard .btn:hover { background: white; color: #321509; }
+.coffee-mascot {
+  position: absolute;
+  width: 53%;
+  top: -3%;
+  right: -1.8%;
+  overflow: visible;
+}
+.footer-directory .cafe-logo { color: #f9e1ca; white-space: nowrap; font-size: clamp(1.7rem, 2.6vw, 3.2rem); }
+.footer-directory a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (width >= 960px) {
+  .footer-directory { grid-template-columns: 1.2fr .75fr 1.4fr 1fr; }
+  .footer-directory nav[aria-label="Explore"] ul { columns: 2; column-gap: 10px; }
+  .footer-directory li { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cup-steam { animation: footer-steam 3.4s ease-in-out infinite; }
+  .mascot-wave { transform-origin: 455px 126px; animation: footer-wave 5s ease-in-out infinite; }
+  .coffee-mascot:hover .mascot-wave { animation-duration: 1.9s; }
+  @keyframes footer-steam {
+    50% { translate: 0 -10px; opacity: .54; }
+  }
+  @keyframes footer-wave {
+    0%, 32%, 100% { rotate: 0deg; }
+    7%, 21% { rotate: -14deg; }
+    14%, 28% { rotate: 8deg; }
+  }
+}
+@media (width < 960px) {
+  .footer-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-directory > div:last-child { grid-area: 1 / 2; }
+  .footer-invite { align-items: center; }
+  .coffee-mascot { top: auto; }
+}
+@media (width < 768px) {
+  .footer-invite { flex-direction: column; padding-bottom: 1.25rem; }
+  .footer-postcard { width: 100%; padding: 2rem 1.25rem 5.25rem; text-align: center; }
+  .footer-postcard p { margin: 1rem auto 1.25rem; }
+  .coffee-mascot { position: relative; inset: auto; width: min(105%, 440px); margin-top: -4rem; }
+  .footer-directory > div:last-child { grid-area: auto / span 2; }
+  .footer-directory > div:first-child { text-align: center; }
+  .footer-directory > div:first-child a { justify-content: center; }
 }
