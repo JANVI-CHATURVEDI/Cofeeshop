@@ -2,7 +2,7 @@
 
 A storefront for a fictional Bengaluru café. Choose how you brew, find an Indian coffee that suits your taste, and open the matching recipe or order the beans ground for your brewer.
 
-[Live demo](https://sara-roasters.vercel.app/) · [Design notes](docs/design-intelligence.md) · [Checkout setup](docs/test-checkout.md)
+[Live demo](https://sara-roasters.vercel.app/) · [Checkout setup](docs/test-checkout.md)
 
 ![Sāra Coffee homepage with hand-drawn coffee beans and café photographs](docs/redesign/home.jpg)
 
@@ -12,15 +12,18 @@ A storefront for a fictional Bengaluru café. Choose how you brew, find an India
   <img src="docs/showcase/finder-to-timer.gif" width="260" alt="Selecting French press, getting a recommendation for Araku Valley Natural and starting the four-minute timer">
 </p>
 
-- **Coffee finder** recommends an in-stock bean and grind. Shareable links carry the selection to the product page or brew guide.
-- **Brew guide** includes recipes for four methods, with timers for pour-over and French press.
-- **Mobile shopping** keeps the grind, quantity and price in sync as you scroll. Your bag survives a refresh.
+## Features
+
+- **Coffee finder** suggests an in-stock bean and grind for how you brew.
+- **Brew guide** includes four recipes and timers for pour-over and French press.
+- **Shop and bag** let you choose a grind and quantity. Your bag survives a refresh.
+- **Test checkout** checks stock and calculates the total on the server.
+- **WELCOME15** gives customers 15% off their first paid order if the subtotal is at least ₹500.
+- **Payment verification** requires a valid Razorpay webhook signature and a matching amount and currency before an order is marked paid.
 
 ## Test checkout
 
 **Use made-up contact details and a [Razorpay test payment method](https://razorpay.com/docs/payments/payments/test-card-details/).** No money changes hands and nothing ships.
-
-The server checks stock, calculates the total and limits `WELCOME15` to a customer’s first paid order. Only a signed webhook with a matching amount and currency can mark the order paid.
 
 ```mermaid
 flowchart LR
@@ -32,6 +35,16 @@ flowchart LR
 ```
 
 The confirmation page checks status with a private token. Purchased items leave the bag only after payment is confirmed.
+
+## What I learned
+
+- **Payment integration** — I connected Razorpay in Test Mode and followed each order from creation to payment confirmation.
+- **Webhooks** — I verified Razorpay’s signature against the raw request body and handled duplicate events.
+- **Server-side checks** — I used the server’s catalogue to validate stock and calculate prices for each bag.
+- **Database** — I stored orders and tracked payment status in PostgreSQL.
+- **State management** — I used Zustand to restore the bag after a refresh.
+- **Mobile design** — I kept the selected grind, quantity and price in sync as shoppers scrolled.
+- **Testing** — I tested backend pricing and payment logic and used Playwright to check mobile and desktop shopping flows.
 
 ## Local development
 
