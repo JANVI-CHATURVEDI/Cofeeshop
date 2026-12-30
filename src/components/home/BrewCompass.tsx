@@ -1,16 +1,28 @@
 import { Doodle, PhotoInk } from '@/components/ui/Doodle';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
-import { brewMethods } from '@/data/content';
+import { brewMethods, type BrewMethod } from '@/data/content';
 import { productBySlug } from '@/data/products';
 import { navigateTabs } from '@/lib/tabNavigation';
 import { BrewTimer } from './BrewTimer';
 
 export function BrewCompass() {
-  const [active, setActive] = useState(brewMethods[0]);
-  const coffee = productBySlug(active.recommendedSlug);
+  const { key, search } = useLocation();
+  const params = new URLSearchParams(search);
+  const method = brewMethods.find(method => method.id === params.get('method'));
+  const bean = method ? params.get('bean') : null;
+
+  return <BrewGuide key={key} initialMethod={method ?? brewMethods[0]} beanSlug={bean} />;
+}
+
+function BrewGuide({ initialMethod, beanSlug }: { initialMethod: BrewMethod; beanSlug: string | null }) {
+  const [active, setActive] = useState(initialMethod);
+  const requestedCoffee = active === initialMethod && beanSlug ? productBySlug(beanSlug) : undefined;
+  const coffee = requestedCoffee?.type === 'beans' && requestedCoffee.inStock
+    ? requestedCoffee
+    : productBySlug(active.recommendedSlug);
   const reduce = useReducedMotion();
 
   return (
@@ -48,7 +60,7 @@ export function BrewCompass() {
               {coffee && (
                 <p className="mt-6 text-muted">
                   We use <Link className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-current"
-                    to={`/shop/${coffee.slug}`}>{coffee.name}</Link>.
+                    to={`/shop/${coffee.slug}?grind=${active.grindId}`}>{coffee.name}</Link>.
                 </p>
               )}
             </div>

@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const anchorNavigation = hash ? key : null;
 
   useEffect(() => {
     if (!hash) {
@@ -35,7 +36,7 @@ export function ScrollToTop() {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [pathname, hash]);
+  }, [pathname, hash, anchorNavigation]);
 
   return null;
 }

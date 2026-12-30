@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -27,7 +27,7 @@ import {
   CATEGORY_META,
   computeUnitPrice,
   describeOptions,
-  getDefaultOptions,
+  normalizeOptions,
 } from '@/lib/commerce';
 import { cn, formatDate, formatINR } from '@/lib/utils';
 import { useAddToBag, useToggleWishlist } from '@/hooks/useCommerceActions';
@@ -49,6 +49,7 @@ const PERKS = [
 
 export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
+  const [searchParams] = useSearchParams();
   const product = slug ? productBySlug(slug) : undefined;
 
   useSeo({
@@ -64,11 +65,14 @@ export default function ProductPage() {
     return <Navigate to="/404" replace />;
   }
 
-  return <ProductDetail key={product.id} product={product} />;
+  const grind = searchParams.get('grind') ?? '';
+  const initialOptions = normalizeOptions(product, { grind });
+
+  return <ProductDetail key={`${product.id}:${initialOptions.grind ?? ''}`} product={product} initialOptions={initialOptions} />;
 }
 
-function ProductDetail({ product }: { product: Product }) {
-  const [selected, setSelected] = useState<SelectedOptions>(() => getDefaultOptions(product));
+function ProductDetail({ product, initialOptions }: { product: Product; initialOptions: SelectedOptions }) {
+  const [selected, setSelected] = useState(initialOptions);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
   const addToBag = useAddToBag();

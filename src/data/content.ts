@@ -1,6 +1,8 @@
 export interface BrewMethod {
   id: string;
   label: string;
+  grindId: string;
+  grindLabel: string;
   title: string;
   image: string;
   alt: string;
@@ -13,6 +15,8 @@ export const brewMethods: BrewMethod[] = [
   {
     id: 'pour-over',
     label: 'Pour-over',
+    grindId: 'pour-over',
+    grindLabel: 'Medium-fine (Pour-over / filter)',
     title: 'A pour-over for one',
     image: 'pour-over-ritual',
     alt: 'A kettle pouring hot water into a paper coffee filter',
@@ -27,6 +31,8 @@ export const brewMethods: BrewMethod[] = [
   {
     id: 'filter',
     label: 'South Indian filter',
+    grindId: 'south-indian-filter',
+    grindLabel: 'Medium-fine (South Indian filter)',
     title: 'Our morning kaapi',
     image: 'cardamom-filter',
     alt: 'Black coffee in a cup beside green leaves',
@@ -40,6 +46,8 @@ export const brewMethods: BrewMethod[] = [
   {
     id: 'french-press',
     label: 'French press',
+    grindId: 'french-press',
+    grindLabel: 'Coarse (French press)',
     title: 'A small pot of coffee',
     image: 'cafe-window',
     alt: 'A French press on a café table by the window',
@@ -54,6 +62,8 @@ export const brewMethods: BrewMethod[] = [
   {
     id: 'cold-brew',
     label: 'Cold brew',
+    grindId: 'french-press',
+    grindLabel: 'Coarse (French press)',
     title: 'Cold brew by the litre',
     image: 'iced-pour',
     alt: 'Iced coffee in a tall glass',
