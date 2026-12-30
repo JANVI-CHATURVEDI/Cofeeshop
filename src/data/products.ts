@@ -1,5 +1,5 @@
-import type { OptionGroup, Product, Review } from '@/types/commerce';
-import { initialsOf } from '@/lib/utils';
+import type { OptionGroup, Product, Review } from '../types/commerce';
+import { initialsOf } from '../lib/utils';
 
 let reviewSeq = 0;
 function reviews(entries: [author: string, rating: number, date: string, title: string, body: string][]): Review[] {

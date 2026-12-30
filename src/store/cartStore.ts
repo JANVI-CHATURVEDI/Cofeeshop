@@ -20,7 +20,8 @@ interface CartState {
   removeItem: (key: string) => void;
   updateQuantity: (key: string, quantity: number) => void;
   updateOptions: (key: string, productId: string, options: SelectedOptions, quantity: number) => string | null;
-  clearCart: () => void;
+  paidReceipts: string[];
+  settlePaidItems: (receipt: string, lines: { key: string; quantity: number }[]) => void;
   applyCoupon: (code: string) => { ok: boolean; message: string };
   removeCoupon: () => void;
   openCart: () => void;
@@ -93,7 +94,21 @@ export const useCartStore = create<CartState>()(
         return nextKey;
       },
 
-      clearCart: () => set({ items: [], couponCode: null, lastAddedKey: null }),
+      paidReceipts: [],
+      settlePaidItems: (receipt, lines) => set((state) => {
+        if (state.paidReceipts.includes(receipt)) return state;
+        const paid = new Map(lines.map(line => [line.key, line.quantity]));
+        const items = state.items.flatMap(item => {
+          const quantity = item.quantity - (paid.get(item.key) ?? 0);
+          return quantity > 0 ? [{ ...item, quantity }] : [];
+        });
+        return {
+          items,
+          couponCode: items.length ? state.couponCode : null,
+          lastAddedKey: null,
+          paidReceipts: [...state.paidReceipts.slice(-29), receipt],
+        };
+      }),
 
       applyCoupon: (code) => {
         const subtotal = get().items.reduce(
@@ -114,7 +129,7 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: 'sara-cart',
-      partialize: (state) => ({ items: state.items, couponCode: state.couponCode }),
+      partialize: (state) => ({ items: state.items, couponCode: state.couponCode, paidReceipts: state.paidReceipts }),
     },
   ),
 );

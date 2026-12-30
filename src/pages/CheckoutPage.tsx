@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
+import { checkoutSchema, INDIAN_STATES, type CheckoutValues } from '@/lib/checkoutDetails';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   UserRound,
 } from 'lucide-react';
-import type { CustomerDetails, DeliveryMethodId } from '@/types/commerce';
+import type { DeliveryMethodId } from '@/types/commerce';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { EmptyBag } from '@/components/cart/EmptyBag';
@@ -25,57 +25,10 @@ import {
   deliveryPriceFor,
   describeOptions,
 } from '@/lib/commerce';
-import { buildOrderLines } from '@/lib/orders';
 import { addDays, cn, formatINR, formatShortDate } from '@/lib/utils';
+import { checkoutLink, savedCheckout, startCheckout } from '@/lib/testCheckout';
 import { useSeo } from '@/hooks/useSeo';
-import { useAuthStore } from '@/store/authStore';
 import { useCartStore } from '@/store/cartStore';
-import { pushToast } from '@/store/toastStore';
-
-const INDIAN_STATES = [
-  'Andhra Pradesh',
-  'Assam',
-  'Bihar',
-  'Chhattisgarh',
-  'Delhi NCR',
-  'Goa',
-  'Gujarat',
-  'Haryana',
-  'Himachal Pradesh',
-  'Jharkhand',
-  'Karnataka',
-  'Kerala',
-  'Madhya Pradesh',
-  'Maharashtra',
-  'Odisha',
-  'Punjab',
-  'Rajasthan',
-  'Tamil Nadu',
-  'Telangana',
-  'Uttar Pradesh',
-  'Uttarakhand',
-  'West Bengal',
-  'Other',
-];
-
-const checkoutSchema = z.object({
-  email: z.email('Enter a valid email address, like name@example.com.'),
-  phone: z
-    .string()
-    .min(1, 'Enter your mobile number.')
-    .refine((value) => /^[6-9]\d{9}$/.test(value.replace(/[\s-]/g, '')), 'Enter a valid 10-digit Indian mobile number.'),
-  firstName: z.string().min(2, 'Enter your first name (two letters or more).').max(50, 'That name is too long.'),
-  lastName: z.string().min(1, 'Enter your last name.').max(50, 'That name is too long.'),
-  address1: z.string().min(6, 'Enter your street, building and area.').max(160, 'That address is too long.'),
-  address2: z.string().max(160, 'That address is too long.').optional(),
-  city: z.string().min(2, 'Enter your city or town.').max(60, 'That city name is too long.'),
-  state: z.string().min(1, 'Choose your state.'),
-  pincode: z.string().regex(/^[1-9][0-9]{5}$/, 'Enter a valid 6-digit PIN code.'),
-  notes: z.string().max(300, 'Please keep delivery notes under 300 characters.').optional(),
-  terms: z.boolean().refine((value) => value === true, 'Please confirm you understand this is a demo order.'),
-});
-
-type CheckoutValues = z.infer<typeof checkoutSchema>;
 
 function etaFor(method: DeliveryMethodId) {
   const now = new Date();
@@ -83,7 +36,6 @@ function etaFor(method: DeliveryMethodId) {
   const max = method === 'express' ? 2 : 5;
   return {
     range: `${formatShortDate(addDays(now, min).toISOString())} – ${formatShortDate(addDays(now, max).toISOString())}`,
-    label: `Estimated arrival ${formatShortDate(addDays(now, max).toISOString())}`,
   };
 }
 
@@ -136,15 +88,10 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const items = useCartStore((state) => state.items);
   const couponCode = useCartStore((state) => state.couponCode);
-  const clearCart = useCartStore((state) => state.clearCart);
-  const user = useAuthStore((state) => state.user);
-  const placeOrder = useAuthStore((state) => state.placeOrder);
 
+  const [submitError, setSubmitError] = useState('');
+  const activeToken = savedCheckout();
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethodId>('standard');
-
-  const nameParts = (user?.name ?? '').trim().split(/\s+/).filter(Boolean);
-  const defaultFirst = nameParts[0] ?? '';
-  const defaultLast = nameParts.slice(1).join(' ');
 
   const {
     register,
@@ -154,10 +101,10 @@ export default function CheckoutPage() {
     resolver: zodResolver(checkoutSchema),
     mode: 'onTouched',
     defaultValues: {
-      email: user?.email ?? '',
+      email: '',
       phone: '',
-      firstName: defaultFirst,
-      lastName: defaultLast,
+      firstName: '',
+      lastName: '',
       address1: '',
       address2: '',
       city: '',
@@ -173,40 +120,20 @@ export default function CheckoutPage() {
   const eta = etaFor(deliveryMethod);
   const errorCount = Object.keys(errors).length;
 
-  const onSubmit = async (values: CheckoutValues) => {
-    if (items.length === 0) return;
-    await new Promise((resolve) => window.setTimeout(resolve, 650));
-    const method = DELIVERY_METHODS.find((entry) => entry.id === deliveryMethod) ?? DELIVERY_METHODS[0];
-    const customer: CustomerDetails = {
-      firstName: values.firstName.trim(),
-      lastName: values.lastName.trim(),
-      email: values.email.trim().toLowerCase(),
-      phone: values.phone.replace(/[\s-]/g, ''),
-      address1: values.address1.trim(),
-      address2: values.address2?.trim() || undefined,
-      city: values.city.trim(),
-      state: values.state,
-      pincode: values.pincode.trim(),
-      notes: values.notes?.trim() || undefined,
-    };
-    placeOrder({
-      lines: buildOrderLines(items),
-      customer,
-      deliveryMethod,
-      deliveryLabel: `${method.name} · ${method.eta}`,
-      couponCode: couponCode ?? undefined,
-      subtotal: totals.subtotal,
-      discount: totals.discount,
-      delivery: totals.delivery,
-      total: totals.total,
-      eta: eta.label,
-    });
-    pushToast('Demo order placed', {
-      description: 'Recorded only in this browser. Nothing was charged or shipped.',
-      variant: 'success',
-    });
-    clearCart();
-    navigate('/order-confirmation', { replace: true });
+  const onSubmit = async (customer: CheckoutValues) => {
+    if (!items.length) return;
+    setSubmitError('');
+    try {
+      const token = await startCheckout({
+        items: items.map(({ productId, options, quantity }) => ({ productId, options, quantity })),
+        coupon: couponCode,
+        deliveryMethod,
+        customer,
+      });
+      navigate(checkoutLink(token));
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Could not start test checkout.');
+    }
   };
 
   return (
@@ -214,10 +141,11 @@ export default function CheckoutPage() {
       <PageIntro
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Bag', to: '/cart' }, { label: 'Checkout' }]}
         title="Checkout"
-        description="Demo checkout. No payment details are needed and no orders will ship."
+        description="Test store. Use made-up contact and delivery details and a Razorpay test payment method. Nothing will ship."
       />
 
       <section aria-label="Checkout" className="pb-24 pt-10 sm:pt-12 lg:pb-32 lg:pt-14">
+        {activeToken && <div className="wrap mb-6"><Link className="link-line" to={checkoutLink(activeToken)}>Check an existing test payment</Link></div>}
         <div className="wrap">
           {items.length === 0 ? (
             <div className="border border-line bg-surface/40">
@@ -501,7 +429,7 @@ export default function CheckoutPage() {
                 <FormSection
                   step="04"
                   title="Confirm your order"
-                  description="We’ll save the receipt in this browser and empty your bag."
+                  description="Review the server-calculated total before opening Razorpay test checkout."
                   icon={<CreditCard size={19} strokeWidth={1.6} aria-hidden="true" />}
                 >
                   <div className="mt-5">
@@ -521,22 +449,23 @@ export default function CheckoutPage() {
                     <FieldError id="checkout-terms-error" message={errors.terms?.message} />
                   </div>
 
+                  {submitError && <p role="alert" className="field-error mt-3">{submitError}</p>}
                   <button type="submit" disabled={isSubmitting} className="btn btn-ink mt-6 w-full">
                     {isSubmitting ? (
                       <>
                         <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-                        Placing demo order…
+                        Preparing test payment…
                       </>
                     ) : (
                       <>
                         <LockKeyhole size={15} aria-hidden="true" />
-                        Place demo order · {formatINR(totals.total)}
+                        Continue to test payment · {formatINR(totals.total)}
                         <ArrowRight size={15} aria-hidden="true" />
                       </>
                     )}
                   </button>
                   <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
-                    By placing this demo order you agree that nothing will be charged, emailed or shipped.
+                    Razorpay processes this payment in test mode. No money will move.
                   </p>
                 </FormSection>
 

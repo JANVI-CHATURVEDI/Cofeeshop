@@ -1,26 +1,6 @@
-import type { CartItem, Order, OrderLine } from '@/types/commerce';
-import { productById } from '@/data/products';
-import { describeOptions } from '@/lib/commerce';
+import type { Order } from '@/types/commerce';
 
 export const SAMPLE_EMAIL = 'aarav.mehta@example.com';
-
-export function buildOrderLines(items: CartItem[]): OrderLine[] {
-  return items.flatMap((item) => {
-    const product = productById(item.productId);
-    if (!product) return [];
-    return [
-      {
-        key: item.key,
-        productId: item.productId,
-        name: product.name,
-        image: product.images[0]?.name ?? '',
-        quantity: item.quantity,
-        unitPrice: item.unitPrice,
-        optionsLabel: describeOptions(product, item.options),
-      },
-    ];
-  });
-}
 
 export function makeSampleOrder(): Order {
   const created = new Date('2026-12-08T09:30:00+05:30');

@@ -77,7 +77,7 @@ function RoutePrefetch() {
         const id = window.requestIdleCallback(task, { timeout });
         cleanups.push(() => window.cancelIdleCallback(id));
       } else {
-        const id = globalThis.setTimeout(task, Math.min(timeout, 1600));
+        const id = window.setTimeout(task, Math.min(timeout, 1600));
         cleanups.push(() => globalThis.clearTimeout(id));
       }
     };
@@ -98,14 +98,14 @@ function RoutePrefetch() {
       idle(() => {
         prefetchOverlays();
         NAV_PREFETCH.forEach(prefetchPage);
-        secondaryTimer = globalThis.setTimeout(() => {
+        secondaryTimer = window.setTimeout(() => {
           idle(() => SECONDARY_PREFETCH.forEach(prefetchPage), 5000);
         }, 3500);
       }, 3500);
     };
 
     if (document.readyState === 'complete') {
-      navTimer = globalThis.setTimeout(startBackgroundPrefetch, 1200);
+      navTimer = window.setTimeout(startBackgroundPrefetch, 1200);
     } else {
       window.addEventListener('load', startBackgroundPrefetch, { once: true });
     }

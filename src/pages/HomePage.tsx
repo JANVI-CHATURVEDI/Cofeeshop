@@ -34,7 +34,7 @@ export default function HomePage() {
     if (typeof window.requestIdleCallback === 'function') {
       idleId = window.requestIdleCallback(request, { timeout: 600 });
     } else {
-      timerId = globalThis.setTimeout(request, 200);
+      timerId = window.setTimeout(request, 200);
     }
 
     return () => {

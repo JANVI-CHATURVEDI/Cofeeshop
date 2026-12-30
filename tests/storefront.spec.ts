@@ -70,13 +70,55 @@ async function fillCheckout(page: Page) {
   await page.locator('#checkout-terms').check();
 }
 
-test('demo checkout confirms an order and empties the bag', async ({ page }) => {
+test('test checkout leaves the bag intact until payment is confirmed', async ({ page }) => {
   await openBag(page);
+  const lineKey = 'house-blend|size:250g|grind:french-press';
+  let status: 'pending' | 'failed' | 'paid' = 'pending';
+  await page.route('**/api/checkout', async route => {
+    expect(route.request().headers()['authorization']).toMatch(/^Bearer [a-f0-9]{64}$/);
+    if (route.request().method() === 'POST') {
+      const payload = route.request().postDataJSON();
+      expect(payload.items).toEqual([{ productId: 'house-blend', options: { size: '250g', grind: 'french-press' }, quantity: 1 }]);
+      expect(payload.customer.email).toBe('tester@example.com');
+    }
+    await route.fulfill({ json: {
+      receipt: 'sara_test', amount: 59900, currency: 'INR', status,
+      ...(status === 'paid' ? { items: [{ key: lineKey, quantity: 1 }] } : { key: 'rzp_test_fixture', orderId: 'order_fixture' }),
+    } });
+  });
+  await page.route('https://checkout.razorpay.com/v1/checkout.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.Razorpay = class {
+      constructor(options) { this.options = options; }
+      on(name, callback) { this.failed = callback; }
+      open() {
+        window.razorpayAttempt = (window.razorpayAttempt || 0) + 1;
+        if (window.razorpayAttempt === 1) this.options.modal.ondismiss();
+        else if (window.razorpayAttempt === 2) this.failed();
+        else this.options.handler();
+      }
+    };`,
+  }));
   await page.goto('/checkout');
   await fillCheckout(page);
-  await page.getByRole('button', { name: /Place demo order/ }).click();
-  await expect(page).toHaveURL(/\/order-confirmation$/);
-  await expect(page.getByRole('heading', { name: /Thank you, Demo/ })).toBeVisible();
+  await page.getByRole('button', { name: /Continue to test payment/ }).click();
+  await expect(page).toHaveURL(/\/order-confirmation#payment=[a-f0-9]{64}$/);
+  const paymentUrl = page.url();
+  const pay = page.getByRole('button', { name: 'Open Razorpay Test Checkout' });
+  await pay.click();
+  await expect(page.getByRole('status').filter({ hasText: 'closed Razorpay' })).toBeVisible();
+  await pay.click();
+  status = 'failed';
+  await expect(page.getByRole('status').filter({ hasText: 'test payment failed' })).toBeVisible();
+  status = 'pending';
+  await pay.click();
+  await expect(page.getByRole('status').filter({ hasText: 'waiting for the payment webhook' })).toBeVisible();
+  await page.goto('/cart');
+  await expect(page.getByRole('region', { name: 'Bag contents' })).toContainText('French press');
+  await page.goto(paymentUrl);
+  await expect(pay).toBeVisible();
+  status = 'paid';
+  await expect(page.getByRole('heading', { name: 'Test payment confirmed' })).toBeVisible({ timeout: 10000 });
   await page.goto('/cart');
   await expect(page.getByText(/your bag is empty/i).first()).toBeVisible();
 });

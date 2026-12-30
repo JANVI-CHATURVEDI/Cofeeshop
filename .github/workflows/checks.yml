@@ -16,5 +16,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run test:backend
       - run: npx playwright install --with-deps chromium
       - run: npm test

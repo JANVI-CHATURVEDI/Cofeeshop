@@ -48,7 +48,7 @@ export default function HomeSections({ eager = false }: HomeSectionsProps) {
     if (typeof window.requestIdleCallback === 'function') {
       idleId = window.requestIdleCallback(step, { timeout: 320 });
     } else {
-      timerId = globalThis.setTimeout(step, 150);
+      timerId = window.setTimeout(step, 150);
     }
 
     return () => {

@@ -9,7 +9,7 @@ import type {
   Product,
   SelectedOptions,
   Totals,
-} from '@/types/commerce';
+} from '../types/commerce';
 
 export const CATEGORY_META: Record<
   CategoryId,

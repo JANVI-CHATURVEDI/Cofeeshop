@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export function ScrollToTop() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash: fragment, key } = useLocation();
+  const hash = pathname === '/order-confirmation' ? '' : fragment;
   const anchorNavigation = hash ? key : null;
 
   useEffect(() => {
