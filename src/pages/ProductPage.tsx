@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { Product, SelectedOptions } from '@/types/commerce';
 import { Breadcrumbs } from '@/components/layout/PageIntro';
+import { hasProductPhotoInk, PhotoInk } from '@/components/ui/Doodle';
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage';
 import { StarRating } from '@/components/ui/StarRating';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
@@ -75,6 +77,9 @@ function ProductDetail({ product, initialOptions }: { product: Product; initialO
   const [selected, setSelected] = useState(initialOptions);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  const [controlsPassed, setControlsPassed] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
   const addToBag = useAddToBag();
   const toggleWishlist = useToggleWishlist();
   const saved = useWishlistStore((state) => state.ids.includes(product.id));
@@ -82,9 +87,34 @@ function ProductDetail({ product, initialOptions }: { product: Product; initialO
 
   const category = CATEGORY_META[product.category];
   const image = product.images[activeImage] ?? product.images[0];
+  const annotated = hasProductPhotoInk(image.name);
   const unitPrice = useMemo(() => computeUnitPrice(product, selected), [product, selected]);
   const hasCustomPrice = unitPrice !== product.price;
   const heading = STORY_HEADINGS[product.type];
+  const selectedGrind = product.optionGroups.find(group => group.id === 'grind')?.choices
+    .find(choice => choice.id === selected.grind)?.label;
+  const total = formatINR(unitPrice * quantity);
+  const addSelection = () => addToBag(product.id, selected, quantity);
+
+  useEffect(() => {
+    const controls = controlsRef.current;
+    const footer = document.querySelector('footer');
+    if (!controls || !footer) return;
+
+    const controlsObserver = new IntersectionObserver(([entry]) => {
+      setControlsPassed(entry.boundingClientRect.bottom <= 64);
+    }, { rootMargin: '-64px 0px 0px' });
+    const footerObserver = new IntersectionObserver(([entry]) => {
+      setFooterVisible(entry.isIntersecting);
+    });
+    controlsObserver.observe(controls);
+    footerObserver.observe(footer);
+
+    return () => {
+      controlsObserver.disconnect();
+      footerObserver.disconnect();
+    };
+  }, []);
 
   const related = useMemo(() => {
     const picked: Product[] = [];
@@ -121,6 +151,18 @@ function ProductDetail({ product, initialOptions }: { product: Product; initialO
 
   return (
     <>
+      {controlsPassed && !footerVisible && product.inStock && createPortal(
+        <div role="region" aria-label="Quick add to bag" className="mobile-purchase-bar fixed inset-x-0 bottom-0 z-[45] flex items-center justify-between gap-3 border-t border-line bg-bg px-4 pt-2.5 pb-[max(.625rem,env(safe-area-inset-bottom))] shadow-lg lg:hidden">
+          <div className="min-w-0">
+            <p className="text-base font-extrabold tabular-nums">{total}</p>
+            {selectedGrind && <p className="text-xs text-muted">{selectedGrind}</p>}
+          </div>
+          <button type="button" onClick={addSelection} className="btn btn-ink shrink-0">
+            <ShoppingBag size={15} aria-hidden="true" /> Add to bag
+          </button>
+        </div>,
+        document.body,
+      )}
       <div className="wrap pt-20 lg:pt-28">
         <Breadcrumbs
           items={[
@@ -158,7 +200,7 @@ function ProductDetail({ product, initialOptions }: { product: Product; initialO
               </span>
             </div>
 
-            <div className="product-print relative order-1 aspect-[6/5] overflow-hidden bg-surface2 lg:aspect-square">
+            <div className={cn('product-print relative order-1 overflow-hidden bg-surface2', annotated ? 'aspect-square' : 'aspect-[6/5] lg:aspect-square')}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={image.name}
@@ -174,6 +216,7 @@ function ProductDetail({ product, initialOptions }: { product: Product; initialO
                     sizes="(min-width: 1280px) 720px, (min-width: 1024px) 56vw, (min-width: 640px) 82vw, 92vw"
                     priority
                   />
+                  {annotated && <PhotoInk image={image.name} product />}
                 </motion.div>
               </AnimatePresence>
 
@@ -276,7 +319,7 @@ function ProductDetail({ product, initialOptions }: { product: Product; initialO
               )}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div ref={controlsRef} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="flex items-center gap-2.5">
                 <QuantityStepper value={quantity} onChange={setQuantity} label="Quantity" />
                 <button
@@ -296,12 +339,12 @@ function ProductDetail({ product, initialOptions }: { product: Product; initialO
               </div>
               <button
                 type="button"
-                onClick={() => addToBag(product.id, selected, quantity)}
+                onClick={addSelection}
                 disabled={!product.inStock}
                 className="btn btn-ink flex-1"
               >
                 <ShoppingBag size={15} aria-hidden="true" />
-                {product.inStock ? `Add to bag · ${formatINR(unitPrice * quantity)}` : 'Sold out'}
+                {product.inStock ? `Add to bag · ${total}` : 'Sold out'}
               </button>
             </div>
 

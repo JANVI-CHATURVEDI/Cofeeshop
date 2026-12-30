@@ -67,8 +67,19 @@ function Smile({ x, y, angle = 0 }: {x: number; y: number; angle?: number}) {
   );
 }
 
-export function PhotoInk({ image }: {image: string}) {
-  const height = image === 'latte-pour' ? 190 : image === 'butter-croissant' ? 272 : 227;
+const productPhotoDetails: Record<string, { label: string; x: number; y: number; arrow: string }> = {
+  'house-blend': { label: 'Roasted beans', x: 24, y: 44, arrow: 'M103 48Q127 50 146 92m-10-4 10 4 1-11' },
+  'jaggery-cappuccino': { label: 'Latte art', x: 198, y: 278, arrow: 'M220 257Q205 231 164 183m1 11-1-11 11 3' },
+  'butter-croissant': { label: 'Flaky layers', x: 27, y: 106, arrow: 'M108 110Q135 131 143 203m-10-9 10 9 6-11' },
+};
+
+export function hasProductPhotoInk(image: string) {
+  return Object.hasOwn(productPhotoDetails, image);
+}
+
+export function PhotoInk({ image, product = false }: { image: string; product?: boolean }) {
+  const detail = product ? productPhotoDetails[image] : undefined;
+  const height = detail ? 340 : image === 'latte-pour' ? 190 : image === 'butter-croissant' ? 272 : 227;
   return (
     <svg aria-hidden="true" className="photo-ink" viewBox={`0 0 340 ${height}`} preserveAspectRatio="none"
       fill="none" stroke="#ffffff" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
@@ -88,7 +99,11 @@ export function PhotoInk({ image }: {image: string}) {
         <text x="37" y="144" transform="rotate(-9 37 144)">extra froth</text>
         <path d="M69 146q22 7 43-29l-11 4m11-4-1 10M255 48c-21-25-20 5 2 11 22-27 0-23-2-11" />
       </>}
-      {image === 'butter-croissant' && <>
+      {detail && <>
+        <path strokeWidth="2.6" d={detail.arrow} />
+        <text x={detail.x} y={detail.y} style={{ fontSize: 25, paintOrder: 'stroke', stroke: '#30180d', strokeWidth: 3 }}>{detail.label}</text>
+      </>}
+      {!product && image === 'butter-croissant' && <>
         <path d="M116 222C43 204 108 140 165 148Q184 147 197 157Q302 110 324 184Q333 219 271 219M69 174l-17-3m20-8-11-11m19 3-3-17M237 112l7-19m4 21 13-10" />
         <Smile x={146} y={191} angle={-7} />
         <text x="32" y="86" transform="rotate(-9 32 86)">still warm!</text>

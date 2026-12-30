@@ -1,4 +1,4 @@
-import { Doodle } from '@/components/ui/Doodle';
+import { Doodle, hasProductPhotoInk, PhotoInk } from '@/components/ui/Doodle';
 import { Link } from 'react-router-dom';
 import { Eye, Heart, Plus } from 'lucide-react';
 import type { Product } from '@/types/commerce';
@@ -28,6 +28,7 @@ export function ProductCard({
   const openQuickView = useUIStore((state) => state.openQuickView);
 
   const primary = product.images[0];
+  const annotated = hasProductPhotoInk(primary.name);
   const secondary = product.images[1];
   const category = CATEGORY_META[product.category];
   const metaLine = product.origin ?? (product.category === 'coffee' ? category.shortLabel : category.label);
@@ -37,7 +38,7 @@ export function ProductCard({
       <div
         className={cn(
           'product-card-media relative overflow-hidden bg-surface',
-          compact ? 'aspect-square lg:aspect-[4/3]' : 'aspect-[5/6]',
+          annotated ? 'aspect-square' : compact ? 'aspect-square lg:aspect-[4/3]' : 'aspect-[5/6]',
         )}
       >
         <Link
@@ -49,9 +50,9 @@ export function ProductCard({
             name={primary.name}
             alt={primary.alt}
             sizes="(min-width: 1280px) 360px, (min-width: 768px) 32vw, (min-width: 480px) 48vw, 92vw"
-            imgClassName="transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+            imgClassName={annotated ? undefined : 'transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]'}
           />
-          {secondary && (
+          {secondary && !annotated && (
             <ResponsiveImage
               name={secondary.name}
               alt=""
@@ -64,7 +65,9 @@ export function ProductCard({
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-espresso/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
-          <Doodle kind={product.category === 'bakery' ? 'heart' : 'star'} className="product-mark" />
+          {annotated
+            ? <PhotoInk image={primary.name} product />
+            : <Doodle kind={product.category === 'bakery' ? 'heart' : 'star'} className="product-mark" />}
         </Link>
 
         <div className="pointer-events-none absolute left-3 right-12 top-3 z-20 flex flex-wrap gap-1.5">
