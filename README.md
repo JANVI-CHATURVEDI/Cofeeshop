@@ -2,72 +2,91 @@
 
 [Visit the live site](https://sara-roasters.vercel.app/) · [Browse the shop](https://sara-roasters.vercel.app/shop) · [Read the journal](https://sara-roasters.vercel.app/journal)
 
-Sāra is a fictional coffee shop in Bengaluru. Pick a bag of Indian coffee, choose a grind for your brewer and follow a timed recipe. Or skip the brewing and put a jaggery cappuccino and a butter croissant in your bag.
+Sāra is a fictional Bengaluru coffee shop. Find an Indian coffee for your brewer, buy it with the matching grind and make a cup using the recipe and timer.
 
-[![Sāra homepage with illustrated coffee beans, taped café photographs and handwritten lettering](docs/redesign/home.jpg)](https://sara-roasters.vercel.app/)
+![Sāra homepage with illustrated coffee beans, taped café photographs and handwritten lettering](docs/redesign/home.jpg)
 
-**This is an interactive storefront demo.** Use made-up details at checkout. Profiles, orders, saved items and the bag stay in the current browser. Sign-in is simulated. The site takes no payments, sends no order emails and ships no goods.
+**Sāra is a test store.** Use made-up contact details and Razorpay test payment methods. The bag and saved items stay in your browser. Configured deployments record test orders in Postgres. Nothing is shipped.
 
-## A tour of the café
+## What the project demonstrates
 
-| Browse the menu | Choose a roast and grind |
-| --- | --- |
-| ![Shop filters and product grid](docs/redesign/shop.jpg) | ![House Blend product page](docs/redesign/product.jpg) |
-| **Check opening hours** | **Meet the roasters** |
-| ![Café illustration and opening hours](docs/redesign/cafe.jpg) | ![The story of Sāra](docs/redesign/story.jpg) |
+- **A guided coffee purchase.** The finder uses your brew method, taste and serving preference to pick an in-stock bean. The recipe, bean and grind travel in shareable URLs. Pour-over and French press have countdown timers.
+- **A mobile product page that shares its purchase state.** The compact add-to-bag bar uses the same price, grind and quantity as the main controls. Original coffee doodles call out details in the three signature product photos.
+- **A server-owned total.** Vercel Functions check the bag against the catalogue and apply WELCOME15 only to a first paid order. A Razorpay test webhook confirms payment before the browser removes the purchased items.
+- **Repeatable checks.** Playwright covers the finder, grind, bag edits, persistent state, coupons and checkout at 390px and 1280px. Backend tests cover pricing, Postgres order state and signed webhooks.
 
-[Mobile homepage](docs/redesign/home-mobile.jpg) · [Mobile gallery](docs/redesign/mobile.jpg) · [Desktop gallery](docs/redesign/desktop.jpg) · [Design notes and before-and-after views](docs/design-intelligence.md)
+## Finder to timer on mobile
 
-## Try it yourself
+![Three mobile screens showing French press selected in the finder, the four-minute timer in the brew guide and the matching grind selected on the product page](docs/showcase/mobile-finder-to-timer.jpg)
 
-1. Swipe through the homepage photos or use the slide controls. The coffee finder helps narrow down the beans.
-2. Search 15 products across coffee, drinks, bakery and equipment. Save a favourite or customise a bag of House Blend No. 1.
-3. Change the quantity in your bag. Try `WELCOME15` on a subtotal of ₹500 or more, or `BREW10` from ₹900.
-4. Complete the demo checkout to see an order confirmation. Refresh to check what persists.
-5. Return to the brew guide, select your equipment and start the timer.
+### Before and after
+
+Adding the brewer to the finder gives each recommendation a direct path to its recipe and the corresponding grind.
+
+![Finder before and after adding the brewing method, grind suggestion and guide link](docs/showcase/finder-before-after.jpg)
+
+Keeping the selected grind and total within reach lets shoppers add their coffee while reading the roaster’s notes.
+
+![Mobile product notes before and after adding the compact purchase bar](docs/showcase/product-before-after.jpg)
+
+[Desktop gallery](docs/redesign/desktop.jpg) · [Mobile gallery](docs/redesign/mobile.jpg) · [Design notes](docs/design-intelligence.md)
 
 ## Run locally
 
-Use Node.js 24 and npm. The storefront runs from the checked-in catalogue and images without API keys.
+Use Node.js 24 and npm. The catalogue, finder and recipes run without API keys.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. For a production preview, run the following commands in order.
+The production build runs TypeScript checks and writes the site to `dist/`. Use `npm run build` followed by `npm run preview` to inspect it locally.
 
-```sh
-npm run build
-npm run preview
+## Run a test payment
+
+1. Apply the Postgres schema and configure the four environment variables. Follow the [test checkout setup](docs/test-checkout.md).
+2. At checkout, enter made-up details and review the server-calculated total.
+3. Open Razorpay Test Checkout and choose a [test payment method](https://razorpay.com/docs/payments/payments/test-card-details/).
+4. Wait for the confirmation page to show that the test payment is confirmed. The bag stays available while an attempt is pending, failed or cancelled.
+
+```mermaid
+flowchart LR
+  Guest["Guest checkout"] -->|"IDs, options, quantities, coupon and delivery"| API["Vercel checkout function"]
+  API -->|"Create order at the server-calculated total"| Gateway["Razorpay Test Mode"]
+  API -->|"Save pending order"| DB[("Postgres")]
+  Gateway -->|"Send signed payment event"| Webhook["Vercel webhook function"]
+  Webhook -->|"Verify signature, amount and currency before marking paid"| DB
+  Guest -->|"Poll with private token"| API
+  DB -->|"Return payment status"| API
+  API -->|"Confirm payment so the browser can update the bag"| Guest
 ```
 
-The build runs TypeScript checks and writes the production site to `dist/`. Run `npm run typecheck` for a faster check while editing.
+## Run the checks
+
+```sh
+npm run typecheck
+npm run build
+npm run test:backend
+npx playwright install chromium
+npm test
+```
+
+GitHub Actions runs these checks on pushes and pull requests. The browser tests use a Razorpay fixture and the backend tests use an isolated PostgreSQL engine. Both run without payment or database credentials.
 
 ## Where to make changes
 
 | Area | Files |
 | --- | --- |
-| Products, prices, options and stock | [Product catalogue](src/data/products.ts) |
+| Products, options and stock | [Catalogue](src/data/products.ts) |
 | Recipes, gallery, story and FAQs | [Café content](src/data/content.ts) |
-| Articles | [Journal](src/data/journal.ts) |
 | Discounts and delivery | [Commerce calculations](src/lib/commerce.ts) |
-| Page routes and loading | [App](src/App.tsx) and [route modules](src/lib/routeModules.ts) |
-| Colours, typography and motion | [Stylesheet](src/index.css) and [doodles](src/components/ui/Doodle.tsx) |
-| Browser persistence | [Zustand stores](src/store) |
+| Test checkout and payment status | [API functions](api) and [Postgres schema](server/schema.sql) |
+| Typography, colour and motion | [Stylesheet](src/index.css) and [doodles](src/components/ui/Doodle.tsx) |
 
-React 19 and React Router render the pages. Vite splits the routes into separate bundles. Tailwind CSS and Framer Motion handle layout and transitions, with reduced-motion support. React Hook Form and Zod validate the forms.
-
-## Deployment and checks
-
-Vercel serves `dist/` after `npm run build`. [vercel.json](vercel.json) routes direct visits to the React app, caches hashed bundles and revalidates photos that keep the same filename.
-
-The release check covered 34 URLs in Chrome at widths of 360, 390, 768, 1024, 1280 and 1440 pixels. It checked for broken images, missing alt attributes, page errors and horizontal overflow. The checkout test covered a discount and order confirmation.
-
-A real shop would need server-side authentication, secure order storage, inventory and price verification, and a payment provider before accepting purchases.
+React and TypeScript power the storefront, Vite splits the routes into bundles, and Tailwind CSS and Framer Motion handle layout and transitions. Zustand keeps the bag and saved items in the browser.
 
 ## Assets
 
-Photography comes from [Unsplash](https://unsplash.com/license), [Pexels](https://www.pexels.com/license/) and [StockSnap](https://stocksnap.io/license). The [image script](scripts/optimize-images.mjs) maps the sources to local WebP files. Run `npm run optimize:images` only when regenerating the photos. It downloads originals and overwrites the responsive variants.
+The [image script](scripts/optimize-images.mjs) maps photographs from [Unsplash](https://unsplash.com/license), [Pexels](https://www.pexels.com/license/) and [StockSnap](https://stocksnap.io/license) to local WebP files. Run `npm run optimize:images` when regenerating responsive photos. It downloads the sources and overwrites the local variants.
 
 The filter coffee and cardamom bun illustration was AI-generated for Sāra. Baloo 2, Caveat and Nunito are self-hosted through Fontsource under the SIL Open Font License.
