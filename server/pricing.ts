@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { productById } from '../src/data/products';
-import { calculateTotals, computeUnitPrice, createLineKey, normalizeOptions, validateCoupon } from '../src/lib/commerce';
-import type { CartItem } from '../src/types/commerce';
-import { checkoutSchema } from '../src/lib/checkoutDetails';
-import { CheckoutError } from './response';
+import { productById } from '../src/data/products.js';
+import { calculateTotals, computeUnitPrice, createLineKey, normalizeOptions, validateCoupon } from '../src/lib/commerce.js';
+import type { CartItem } from '../src/types/commerce.js';
+import { checkoutSchema } from '../src/lib/checkoutDetails.js';
+import { CheckoutError } from './response.js';
 
 export const orderRequestSchema = z.strictObject({
   items: z.array(z.strictObject({

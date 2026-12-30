@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
-import type { PaymentEvent } from './checkoutStore';
-import { CheckoutError, handleRequest, json } from './response';
+import type { PaymentEvent } from './checkoutStore.js';
+import { CheckoutError, handleRequest, json } from './response.js';
 
 const paymentPayload = z.object({
   payload: z.object({

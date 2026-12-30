@@ -1,7 +1,7 @@
-import { getCheckoutStore, type OrderRow } from '../server/checkoutStore';
-import { orderRequestSchema } from '../server/pricing';
-import { createRazorpayOrder, paymentConfig } from '../server/razorpay';
-import { CheckoutError, handleRequest, json } from '../server/response';
+import { getCheckoutStore, type OrderRow } from '../server/checkoutStore.js';
+import { orderRequestSchema } from '../server/pricing.js';
+import { createRazorpayOrder, paymentConfig } from '../server/razorpay.js';
+import { CheckoutError, handleRequest, json } from '../server/response.js';
 
 function publicOrder(order: OrderRow, key: string) {
   const summary = { status: order.status, receipt: order.receipt, amount: order.amount_paise, currency: order.currency };

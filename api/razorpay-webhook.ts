@@ -1,7 +1,7 @@
-import { getCheckoutStore } from '../server/checkoutStore';
-import { paymentConfig } from '../server/razorpay';
-import { handleRequest } from '../server/response';
-import { receiveWebhook } from '../server/webhook';
+import { getCheckoutStore } from '../server/checkoutStore.js';
+import { paymentConfig } from '../server/razorpay.js';
+import { handleRequest } from '../server/response.js';
+import { receiveWebhook } from '../server/webhook.js';
 
 export default {
   fetch(request: Request) {

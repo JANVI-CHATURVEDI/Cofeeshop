@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CheckoutError } from './response';
+import { CheckoutError } from './response.js';
 
 export function paymentConfig() {
   const { RAZORPAY_KEY_ID: key, RAZORPAY_KEY_SECRET: secret, RAZORPAY_WEBHOOK_SECRET: webhookSecret } = process.env;

@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Pool, type QueryResultRow } from 'pg';
-import type { CartItem } from '../src/types/commerce';
-import { priceOrder, type OrderRequest } from './pricing';
-import { CheckoutError } from './response';
+import type { CartItem } from '../src/types/commerce.js';
+import { priceOrder, type OrderRequest } from './pricing.js';
+import { CheckoutError } from './response.js';
 
 export interface OrderRow {
   receipt: string;
