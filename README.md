@@ -2,7 +2,7 @@
 
 A storefront for a fictional Bengaluru café. Choose how you brew, find an Indian coffee that suits your taste, and open the matching recipe or order the beans ground for your brewer.
 
-[Live demo](https://sara-roasters.vercel.app/) · [Checkout setup](docs/test-checkout.md)
+[Live demo](https://sara-roasters.vercel.app/) · [20-second walkthrough](docs/showcase/final-demo.mp4) · [Checkout setup](docs/test-checkout.md)
 
 ![Sāra Coffee homepage with hand-drawn coffee beans and café photographs](docs/redesign/home.jpg)
 
